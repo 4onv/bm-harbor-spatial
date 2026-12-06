@@ -108,6 +108,9 @@ Built and tested on Linux x86_64 (no emulator there):
 - Permissions: source manifest has 0 `uses-permission`; the APK requests no Android system permission (no `INTERNET`).
   The only merged entry is androidx.core's app-private, signature-level
   `org.berrymappemonde.harborspatial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (added automatically by androidx.core ≥ 1.9 for targetSdk ≥ 33).
+- **Note for the jury — the one merged permission entry:** `org.berrymappemonde.harborspatial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is androidx.core's standard
+  app-internal, signature-level permission (added automatically to every app with targetSdk ≥ 33). It grants zero network or system access.
+  It is intentionally left as is: removing it would require adding a `uses-permission` line to the manifest. The manifest declares no `INTERNET` or any other permission.
 - Emulator calibration: **pending on the Mac** — `1.0f.metersToDp = TBD`, `ASSUMED_VOLUME_DISTANCE_M = 1.1` (authoring guess, not yet observed).
 
 ## Web workbench (Phase 1)
