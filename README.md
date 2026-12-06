@@ -18,7 +18,7 @@ Fully offline: zero Android permissions (no `INTERNET`), no network call, no aud
 | `spatial-workbench-web/` | Phase 1 browser workbench (React + Three.js) used to design and test the scene before the headset. |
 | `scripts/build_bundle.py` | Deterministic bundle builder from the public BM repositories. |
 | `scripts/sync_shared.py` | Copies `shared/` into `pico-android/` and generates `HarborTokens.kt`; `--check` verifies SHA-256. |
-| `backend/`, `frontend/`, `mobile/` | Emergent platform scaffolding only (the preview bridge in `frontend/` hosts the workbench). Not part of the deliverable. |
+| `docs/MAC_EMULATOR_STEP4.md` | Copy-paste run for the PICO OS 6 emulator step on the MacBook Air M2 (calibration + jury screenshots). |
 
 ## Verdict rules (same in Kotlin and TypeScript)
 
@@ -60,11 +60,9 @@ export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 pico-cli emulator start --watch
 ```
 
-The Gradle wrapper JAR is not committed (it could not be fetched in the authoring sandbox). Create it once:
-
-```bash
-cd pico-android && gradle wrapper --gradle-version 8.10.2   # brew install gradle; or open pico-android in Android Studio
-```
+The Gradle 8.10.2 wrapper (`gradle-wrapper.jar`, SHA-256 `2db75c40…8448046`, identical to the official checksum) is committed,
+so `./gradlew` works directly. Full emulator run (install pico-cli + platform-tools, calibration, screenshots):
+[`docs/MAC_EMULATOR_STEP4.md`](docs/MAC_EMULATOR_STEP4.md).
 
 ## Commands
 
@@ -86,6 +84,31 @@ adb logcat -s HarborSpatial    # expect: "1.0f.metersToDp = <N>.dp"
 ```
 
 Note the value in the proof video; the table size (1.6 × 1.0 m) and panel size (0.95 × 0.80 m) follow from it automatically.
+
+## Build status (2026-12-06)
+
+Built and tested on Linux x86_64 (no emulator there):
+
+| Item | Version |
+|---|---|
+| JDK | Eclipse Temurin 17.0.21.1+2 |
+| Gradle (wrapper) | 8.10.2 |
+| Android Gradle Plugin | 8.8.0 |
+| Kotlin (+ Compose compiler, serialization plugins) | 2.0.0 |
+| compileSdk / targetSdk / minSdk | 35 / 35 / 26 (platform android-35 rev 2, build-tools 35.0.0) |
+| PICO Spatial SDK BOM | 6.3.4 (core, foundation, tracking, sense, ui:platform, ui:design, ui:foundation all resolve to 6.3.4) |
+| androidx.lifecycle | 2.10.0 (unchanged — resolves fine with compileSdk 35 / Kotlin 2.0.0) |
+| androidx.core (resolved transitively) | 1.16.0 |
+| kotlinx-serialization-json | 1.7.3 |
+| Web workbench tests | vitest 5.1.2 via yarn 1.22.22 |
+
+- Compile fix: `ui/theme/Theme.kt` read nested token objects through a value (`s.PanelTitle.SIZE`), which Kotlin rejects;
+  replaced by an import alias of `HarborTokens.TypeScale.SpatialPx`. No PICO Spatial SDK 6.3.4 API needed changing.
+- Debug APK: `pico-android/app/build/outputs/apk/debug/app-debug.apk` (~12.5 MB, arm64-v8a, not committed).
+- Permissions: source manifest has 0 `uses-permission`; the APK requests no Android system permission (no `INTERNET`).
+  The only merged entry is androidx.core's app-private, signature-level
+  `org.berrymappemonde.harborspatial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (added automatically by androidx.core ≥ 1.9 for targetSdk ≥ 33).
+- Emulator calibration: **pending on the Mac** — `1.0f.metersToDp = TBD`, `ASSUMED_VOLUME_DISTANCE_M = 1.1` (authoring guess, not yet observed).
 
 ## Web workbench (Phase 1)
 
