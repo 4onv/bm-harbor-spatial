@@ -126,6 +126,26 @@ yarn test       # 23 evaluator tests on the shared vectors
 yarn build
 ```
 
-## Licence
+## Install the APK
 
-Code: MIT, © 2026 Association Berry-Mappemonde (`LICENSE`). Data and fonts keep their own licences: see `DATA_SOURCES.md`.
+Judges: a debug-signed APK (`app-debug.apk`, no extra permission) is attached to the GitHub Release of this repository once published. Install it on the official PICO emulator with `adb install -r app-debug.apk` and launch it with `pico-cli app launch`, or build it yourself with `cd pico-android && ./gradlew assembleDebug`.
+
+## Docs followed (PICO Space Program official documentation)
+
+| Official source | How it is applied here |
+|---|---|
+| [Competition page and rules](https://pico-space-program.devpost.com/rules) | Android Track, PICO Spatial SDK in Kotlin; runs on the official PICO emulator; public repo with a licence in About; APK; testing instructions; demo video under 3 minutes (emulator only). |
+| [Setup prompt, native Kotlin](https://picospaceprogram.com/setup/native-kotlin.md) | `pico-cli` 1.0.0 and the PICO Emulator 6.3.0; SpatialUI inside `PicoTheme`, no Material components. |
+| [Spatial design guidelines](https://developer.picoxr.com/document/spatial-design/) and [Window](https://developer-cn.picoxr.com/en/document/spatial-design/window/) | One Volumetric `WindowContainer`, fixed world scale so the table keeps its physical size; rounded panels; hover cue without sound. |
+| [HoverEffectComponent, Spatial SDK 6.3.4](https://developer.picoxr.com/spatial-api/6.3.4/spatialpack/core/com.pico.spatial.core.ecs/-hover-effect-component/index.html) | Each beacon has `InteractableComponent`, `CollisionComponent` and `HoverEffectComponent`. |
+| [WindowContainer, Spatial SDK 6.3.4](https://developer.picoxr.com/spatial-api/6.3.4/spatialui/foundation/com.pico.spatial.ui.foundation.dsl/-window-container.html) | Manifest metadata plus `Modifier.windowConstraints` from token metres. |
+
+Known gap kept on purpose: no sound (the app is silent and offline by design). The table (1.6 m wide at about 1.1 m) is calibrated for arm's-reach interaction and is wider than PICO's 65 degree clear-view recommendation.
+
+## AI disclosure
+
+This project was built with AI coding agents; see [AGENTIC_WORKFLOW.md](AGENTIC_WORKFLOW.md) section 7 for the tools, the phases and what a human decided. AI-generated content was checked by tests (6 Kotlin, 23 web), by the shared SHA-256 contract and on the PICO emulator.
+
+## Licence & notices
+
+Code: MIT, © 2026 Association Berry-Mappemonde (`LICENSE`, standard MIT text). Third-party data and fonts keep their own licences: see [NOTICE](NOTICE) and `DATA_SOURCES.md`.

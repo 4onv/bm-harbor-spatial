@@ -90,3 +90,20 @@ select with `pico-cli emulator input tap --source controller --hand right --x <0
 
 Note on the APK permission entry: `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is androidx.core's standard app-internal, signature-level permission
 (zero network or system access). It is kept deliberately; no `uses-permission` line is added to the manifest (the source gate stays `0`).
+
+## 7. AI disclosure and docs followed (draft, 2026-12-06)
+
+Disclosure required by the [PICO Space Program rules](https://pico-space-program.devpost.com/rules) (list the AI tools and models used and how; prompt logs may be requested).
+
+| Phase | AI tool | What it did | Human decision |
+|---|---|---|---|
+| Cloud loop (data contract, web workbench, Kotlin project) | Emergent (cloud coding agent) | Generated `shared/`, `spatial-workbench-web/` and the compile-ready `pico-android/` project from the PICO 6.3.4 SDK reference. | Association Berry-Mappemonde set the scope, the verdict rules and the data sources. |
+| Linux build box and repository hygiene | Grok Bot (agent assistant used by the association) | Gradle 8.10.2 wrapper, one compile fix in `Theme.kt`, README verdict rules, tests, docs, secret scan, HoverEffectComponent on the beacons. | Clément Filisetti approved each change. |
+| Emulator step (MacBook Air M2) | Grok Bot driving `pico-cli` 1.0.0 and the PICO Emulator 6.3.0 | Calibration (`1.0f.metersToDp = 1250.0`, `ASSUMED_VOLUME_DISTANCE_M = 1.1`), three screenshots, no crash. | Clément reviewed the result. |
+
+- Exact model names and versions: **to be confirmed by Clément before the Devpost form is filled** (not recorded in this repository). Prompt logs are kept by the association and can be provided if requested.
+- Known weaknesses of AI-generated code here: SDK calls cannot be fully verified without the emulator (one placement constant was calibrated by hand); the 30 s render settle after a click and a first cold-launch ANR were observed on the emulator and are not fixed.
+- The bundle, the test vectors and `spatial-workbench-web/` are the immutable contract; agents may not edit them, and no Android permission may be added.
+
+Official documentation followed: see the "Docs followed" table in [README.md](README.md).
+
