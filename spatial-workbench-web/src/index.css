@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-latin-700-normal.woff2") format("woff2");
+}
+
+/* Colour variables are injected at runtime from shared/design_tokens.json (see src/theme.ts). */
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-m-canvas: var(--m-canvas);
+  --color-m-panel: var(--m-panel);
+  --color-m-raised: var(--m-raised);
+  --color-m-line: var(--m-line);
+  --color-m-line-strong: var(--m-line_strong);
+  --color-m-fg: var(--m-fg);
+  --color-m-fg2: var(--m-fg_2);
+  --color-m-fg3: var(--m-fg_3);
+  --color-m-accent: var(--m-accent);
+  --color-m-accent-fg: var(--m-accent_fg);
+  --color-m-success: var(--m-success);
+  --color-m-danger: var(--m-danger);
+  --color-c-abyss: var(--c-abyss);
+  --color-c-text: var(--c-text);
+  --color-c-muted: var(--c-muted);
+  --color-c-sky: var(--c-sky);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-abyss_deep, #0b1120);
+  color: var(--c-text, #e2e8f0);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(125 211 252 / 0.35);
+}
+
+button {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hud-glass {
+  background: rgb(15 23 42 / 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(148 163 184 / 0.18);
+}
+
+.spatial-panel {
+  animation: panel-in var(--panel-fade-ms, 280ms) cubic-bezier(0.23, 1, 0.32, 1) var(--panel-delay, 0ms) both;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in {
+  animation: fade-in 320ms ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-in {
+  animation: drawer-in 360ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.25);
+  border-radius: 3px;
+}

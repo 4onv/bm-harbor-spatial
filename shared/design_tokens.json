@@ -1,0 +1,286 @@
+{
+  "schema": "bm-harbor-spatial/tokens@1",
+  "tokens_version": "1.0.0",
+  "kotlin_target": "pico-android/app/src/main/java/org/berrymappemonde/harborspatial/ui/theme/HarborTokens.kt",
+  "sources": {
+    "chart_palette": "NAVIGUIDE naviguide-simulator/src/index.css (MIT)",
+    "panel_palette": "Blue Intelligence src/bi/bi.css --m-* Meridian tokens (MIT)",
+    "type_scale": "Blue Intelligence ClearanceSection.jsx (15 / 13 / 12 px)"
+  },
+  "units": {
+    "m": "metres in the virtual room (1 three.js unit = 1 m)",
+    "dp": "PICO Spatial SDK density-independent pixels. Metres are the source of truth; *_dp values are design-time hints only. Kotlin converts metres at runtime with Float.metersToDp / Dp.toMeters (com.pico.spatial.ui.platform, SDK 6.3.4); no fixed dp-per-metre ratio is assumed.",
+    "px": "CSS pixels in the web workbench",
+    "deg": "degrees",
+    "ms": "milliseconds"
+  },
+  "chart_palette": {
+    "abyss": {
+      "hex": "#0f172a",
+      "role": "Chart table surface (NAVIGUIDE slate)"
+    },
+    "abyss_deep": {
+      "hex": "#0b1120",
+      "role": "Room walls and floor"
+    },
+    "bezel": {
+      "hex": "#1e293b",
+      "role": "Table bezel"
+    },
+    "graticule": {
+      "hex": "#334155",
+      "role": "Lat / lon grid on the table"
+    },
+    "text": {
+      "hex": "#e2e8f0",
+      "role": "Chart labels"
+    },
+    "muted": {
+      "hex": "#94a3b8",
+      "role": "Secondary chart labels"
+    },
+    "sky": {
+      "hex": "#7dd3fc",
+      "role": "Route ribbon core"
+    },
+    "sky_strong": {
+      "hex": "#38bdf8",
+      "role": "Ray, route stop marker"
+    },
+    "glow_cyan": {
+      "hex": "#22d3ee",
+      "alpha": 0.35,
+      "role": "Route ribbon glow"
+    },
+    "glow_emerald": {
+      "hex": "#10b981",
+      "alpha": 0.35,
+      "role": "READY beacon glow"
+    },
+    "glow_amber": {
+      "hex": "#facc15",
+      "alpha": 0.35,
+      "role": "Halo, NEEDS_REVIEW glow"
+    },
+    "zone_fr": {
+      "hex": "#4f8cff",
+      "alpha": 0.14,
+      "role": "French EEZ fill / outline"
+    },
+    "zone_uk": {
+      "hex": "#f472b6",
+      "alpha": 0.14,
+      "role": "British EEZ fill / outline"
+    },
+    "border_highlight": {
+      "hex": "#fde047",
+      "role": "Highlighted FR / UK border"
+    }
+  },
+  "panel_palette": {
+    "canvas": {
+      "hex": "#121212",
+      "role": "--m-canvas"
+    },
+    "panel": {
+      "hex": "#191919",
+      "role": "--m-panel"
+    },
+    "raised": {
+      "hex": "#1f1f1f",
+      "role": "--m-raised"
+    },
+    "line": {
+      "hex": "#262626",
+      "role": "--m-line"
+    },
+    "line_strong": {
+      "hex": "#333333",
+      "role": "--m-line-strong"
+    },
+    "fg": {
+      "hex": "#ededed",
+      "role": "--m-fg"
+    },
+    "fg_2": {
+      "hex": "#ababab",
+      "role": "--m-fg-2"
+    },
+    "fg_3": {
+      "hex": "#8f8f8f",
+      "role": "--m-fg-3"
+    },
+    "accent": {
+      "hex": "#4f8cff",
+      "role": "--m-accent"
+    },
+    "accent_fg": {
+      "hex": "#8fb5ff",
+      "role": "--m-accent-fg"
+    },
+    "success": {
+      "hex": "#4fb67f",
+      "role": "--m-success"
+    },
+    "success_fg": {
+      "hex": "#86d2a6",
+      "role": "--m-success-fg"
+    },
+    "danger": {
+      "hex": "#eb5a5a",
+      "role": "--m-danger"
+    },
+    "danger_fg": {
+      "hex": "#f39a9a",
+      "role": "--m-danger-fg"
+    }
+  },
+  "status": {
+    "READY": {
+      "hex": "#4fb67f",
+      "fg": "#86d2a6",
+      "label": "READY"
+    },
+    "NEEDS_REVIEW": {
+      "hex": "#facc15",
+      "fg": "#fde68a",
+      "label": "NEEDS_REVIEW"
+    },
+    "BLOCKED": {
+      "hex": "#eb5a5a",
+      "fg": "#f39a9a",
+      "label": "BLOCKED"
+    }
+  },
+  "type_scale": {
+    "font_family": "Manrope",
+    "font_file": "Manrope (SIL OFL 1.1), bundled locally via @fontsource/manrope",
+    "bi_px": {
+      "title": {
+        "size": 15,
+        "line_height": 20,
+        "weight": 600
+      },
+      "body": {
+        "size": 13,
+        "line_height": 20,
+        "weight": 400
+      },
+      "meta": {
+        "size": 12,
+        "line_height": 16,
+        "weight": 500
+      }
+    },
+    "spatial_px": {
+      "panel_title": {
+        "size": 20,
+        "line_height": 26,
+        "weight": 700
+      },
+      "title": {
+        "size": 18,
+        "line_height": 24,
+        "weight": 600
+      },
+      "body": {
+        "size": 15,
+        "line_height": 22,
+        "weight": 400
+      },
+      "meta": {
+        "size": 14,
+        "line_height": 19,
+        "weight": 500
+      }
+    },
+    "spatial_dp": {
+      "panel_title": {
+        "size": 26,
+        "line_height": 34,
+        "weight": 700
+      },
+      "title": {
+        "size": 24,
+        "line_height": 31,
+        "weight": 600
+      },
+      "body": {
+        "size": 20,
+        "line_height": 29,
+        "weight": 400
+      },
+      "meta": {
+        "size": 18,
+        "line_height": 25,
+        "weight": 500
+      }
+    },
+    "spatial_scale_from_bi": 1.15
+  },
+  "dimensions": {
+    "camera": {
+      "eye_height_m": 1.52,
+      "eye_z_m": 0.32,
+      "look_at_height_m": 1.2,
+      "fov_deg": 58
+    },
+    "table": {
+      "distance_m": 1.1,
+      "height_m": 0.9,
+      "tilt_deg": 22,
+      "width_m": 1.6,
+      "depth_m": 1.0,
+      "bezel_m": 0.04,
+      "thickness_m": 0.05,
+      "width_dp": 1600,
+      "depth_dp": 1000
+    },
+    "beacon": {
+      "radius_m": 0.012,
+      "height_m": 0.07,
+      "hit_radius_m": 0.045,
+      "hover_scale": 1.45,
+      "radius_dp": 12
+    },
+    "panel": {
+      "width_m": 0.95,
+      "height_m": 0.8,
+      "gap_m": 0.05,
+      "offset_above_place_m": 0.55,
+      "back_offset_m": 0.3,
+      "clearance_above_halo_m": 0.15,
+      "tilt_deg": 8,
+      "css_px_per_m": 460,
+      "width_dp": 950,
+      "height_dp": 800,
+      "gap_dp": 50,
+      "corner_radius_dp": 14,
+      "padding_dp": 18
+    },
+    "ray": {
+      "max_length_m": 4.0,
+      "width_px": 2,
+      "reticle_radius_m": 0.012,
+      "controller_offset_m": [
+        0.36,
+        -0.3,
+        -0.8
+      ],
+      "width_dp": 2
+    },
+    "map": {
+      "route_core_width_px": 3,
+      "route_glow_width_px": 12,
+      "gap_vector_width_px": 4,
+      "zone_outline_width_px": 2,
+      "border_width_px": 6
+    },
+    "motion": {
+      "zoom_duration_ms": 1400,
+      "zoom_easing": "easeInOutCubic",
+      "harbour_to_harbour_ms": 2200,
+      "panel_fade_ms": 280
+    }
+  }
+}

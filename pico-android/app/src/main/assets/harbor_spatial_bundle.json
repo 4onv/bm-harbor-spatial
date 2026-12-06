@@ -1,0 +1,1755 @@
+{
+ "bundle_version": "1.0.0",
+ "corridor": {
+  "legs": [
+   {
+    "coordinates": [
+     [
+      -1.167,
+      46.1541
+     ],
+     [
+      -1.2141155,
+      46.1366305
+     ],
+     [
+      -1.261231,
+      46.239161
+     ],
+     [
+      -1.568247,
+      46.310725
+     ],
+     [
+      -1.7,
+      46.1
+     ],
+     [
+      -8.5,
+      43.9
+     ],
+     [
+      -9.5,
+      43.0
+     ],
+     [
+      -9.9844,
+      40.7798
+     ],
+     [
+      -9.6,
+      38.5
+     ],
+     [
+      -9.25,
+      36.8
+     ],
+     [
+      -5.75,
+      35.95
+     ],
+     [
+      -5.269383,
+      35.97289
+     ],
+     [
+      -3.811553,
+      36.6
+     ],
+     [
+      -2.1,
+      36.6
+     ],
+     [
+      3.031664,
+      39.032552
+     ],
+     [
+      3.479849,
+      39.216629
+     ],
+     [
+      5.0654,
+      39.9966
+     ],
+     [
+      7.566268,
+      40.777937
+     ],
+     [
+      8.219013,
+      41.149769
+     ],
+     [
+      8.438,
+      41.181
+     ]
+    ],
+    "from": "La Rochelle",
+    "to": "Point intermédiaire Avant Corse",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      8.438,
+      41.181
+     ],
+     [
+      8.42555,
+      41.179757
+     ],
+     [
+      8.420533,
+      41.927524
+     ],
+     [
+      8.68,
+      41.834
+     ],
+     [
+      8.7386,
+      41.9192
+     ]
+    ],
+    "from": "Point intermédiaire Avant Corse",
+    "to": "Ajaccio (Corse)",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      8.7386,
+      41.9192
+     ],
+     [
+      8.68,
+      41.834
+     ],
+     [
+      8.420533,
+      41.927524
+     ],
+     [
+      8.4163,
+      42.5584
+     ],
+     [
+      8.664024,
+      43.30582
+     ]
+    ],
+    "from": "Ajaccio (Corse)",
+    "to": "Point intermédiaire Après Corse",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      8.664024,
+      43.30582
+     ],
+     [
+      9.495262,
+      43.132873
+     ],
+     [
+      9.8437,
+      42.221
+     ]
+    ],
+    "from": "Point intermédiaire Après Corse",
+    "to": "Point intermédiaire Après Corse",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      9.8437,
+      42.221
+     ],
+     [
+      9.409103,
+      41.384537
+     ],
+     [
+      9.262161,
+      41.309277
+     ],
+     [
+      8.967599,
+      41.295864
+     ],
+     [
+      8.42555,
+      41.179757
+     ],
+     [
+      8.219013,
+      41.149769
+     ],
+     [
+      7.566268,
+      40.777937
+     ],
+     [
+      5.0654,
+      39.9966
+     ],
+     [
+      3.479849,
+      39.216629
+     ],
+     [
+      3.031664,
+      39.032552
+     ],
+     [
+      -2.1,
+      36.6
+     ],
+     [
+      -3.811553,
+      36.6
+     ],
+     [
+      -5.269383,
+      35.97289
+     ],
+     [
+      -5.75,
+      35.95
+     ],
+     [
+      -11.1264,
+      32.5313
+     ],
+     [
+      -12.3100858,
+      31.6320445
+     ],
+     [
+      -13.4710774,
+      30.7218976
+     ],
+     [
+      -15.181,
+      29.325
+     ]
+    ],
+    "from": "Point intermédiaire Après Corse",
+    "to": "Iles Canari",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -15.181,
+      29.325
+     ],
+     [
+      -15.172119,
+      29.337503
+     ],
+     [
+      -15.901807,
+      28.751674
+     ],
+     [
+      -16.141152,
+      28.335073
+     ],
+     [
+      -16.186157,
+      27.71606
+     ],
+     [
+      -17.4434133,
+      26.2253946
+     ],
+     [
+      -18.6689,
+      24.7237
+     ],
+     [
+      -21.0708,
+      20.5041
+     ],
+     [
+      -21.6497835,
+      19.443664
+     ],
+     [
+      -23.3439,
+      16.2512
+     ],
+     [
+      -24.526719,
+      13.926802
+     ]
+    ],
+    "from": "Iles Canari",
+    "to": "Point intermédiaire Cap Verde",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -24.526719,
+      13.926802
+     ],
+     [
+      -30.0,
+      10.0
+     ],
+     [
+      -34.9998,
+      10.0367
+     ],
+     [
+      -40.0,
+      10.0
+     ],
+     [
+      -44.9998,
+      10.0367
+     ],
+     [
+      -50.0,
+      10.0
+     ],
+     [
+      -52.4297043,
+      10.7850517
+     ],
+     [
+      -54.8718848,
+      11.5509061
+     ],
+     [
+      -57.943113,
+      12.478938
+     ],
+     [
+      -59.5983,
+      12.9955
+     ],
+     [
+      -61.281976,
+      13.442203
+     ],
+     [
+      -61.586092,
+      13.564433
+     ],
+     [
+      -61.5,
+      13.5
+     ]
+    ],
+    "from": "Point intermédiaire Cap Verde",
+    "to": "Sainte Lucie",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -61.5,
+      13.5
+     ],
+     [
+      -61.586092,
+      13.564433
+     ],
+     [
+      -61.281976,
+      13.442203
+     ],
+     [
+      -61.171875,
+      13.75806
+     ],
+     [
+      -61.181801,
+      14.458413
+     ],
+     [
+      -61.0731,
+      14.5887
+     ]
+    ],
+    "from": "Sainte Lucie",
+    "to": "Fort-de-France (Martinique)",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -61.0731,
+      14.5887
+     ],
+     [
+      -61.181801,
+      14.458413
+     ],
+     [
+      -61.539917,
+      15.313327
+     ],
+     [
+      -61.461449,
+      15.970293
+     ],
+     [
+      -61.539917,
+      16.19885
+     ],
+     [
+      -61.5381,
+      16.2365
+     ]
+    ],
+    "from": "Fort-de-France (Martinique)",
+    "to": "Pointe-à-Pitre (Guadeloupe)",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -61.5381,
+      16.2365
+     ],
+     [
+      -61.539917,
+      16.19885
+     ],
+     [
+      -61.461449,
+      15.970293
+     ],
+     [
+      -61.839948,
+      15.878957
+     ],
+     [
+      -62.184857,
+      16.527232
+     ],
+     [
+      -62.427063,
+      16.85712
+     ],
+     [
+      -63.124048,
+      17.446464
+     ],
+     [
+      -63.090363,
+      17.985264
+     ],
+     [
+      -62.8548,
+      17.8912
+     ]
+    ],
+    "from": "Pointe-à-Pitre (Guadeloupe)",
+    "to": "Gustavia (Saint-Barthélemy)",
+    "type": "maritime"
+   },
+   {
+    "coordinates": [
+     [
+      -62.8548,
+      17.8912
+     ],
+     [
+      -63.090363,
+      17.985264
+     ],
+     [
+      -63.5633942,
+      18.0253784
+     ],
+     [
+      -63.0922,
+      18.0829
+     ]
+    ],
+    "from": "Gustavia (Saint-Barthélemy)",
+    "to": "Marigot (Saint-Martin)",
+    "type": "maritime"
+   }
+  ],
+  "name": "NAVIGUIDE 2027, La Rochelle to Marigot",
+  "overview_view": {
+   "aspect": 1.6,
+   "bbox": [
+    -67.9678199,
+    5.511741,
+    14.2481257,
+    49.3511813
+   ]
+  },
+  "simplify_tolerance_deg": 0.01,
+  "waypoints": [
+   {
+    "lat": 46.1541,
+    "lon": -1.167,
+    "name": "La Rochelle"
+   },
+   {
+    "lat": 41.181,
+    "lon": 8.438,
+    "name": "Point intermédiaire Avant Corse"
+   },
+   {
+    "lat": 41.9192,
+    "lon": 8.7386,
+    "name": "Ajaccio (Corse)"
+   },
+   {
+    "lat": 43.3058203,
+    "lon": 8.6640239,
+    "name": "Point intermédiaire Après Corse"
+   },
+   {
+    "lat": 42.2209255,
+    "lon": 9.8437557,
+    "name": "Point intermédiaire Après Corse"
+   },
+   {
+    "lat": 29.325,
+    "lon": -15.181,
+    "name": "Iles Canari"
+   },
+   {
+    "lat": 13.919,
+    "lon": -24.531,
+    "name": "Point intermédiaire Cap Verde"
+   },
+   {
+    "lat": 13.499,
+    "lon": -61.498,
+    "name": "Sainte Lucie"
+   },
+   {
+    "lat": 14.5887,
+    "lon": -61.0731,
+    "name": "Fort-de-France (Martinique)"
+   },
+   {
+    "lat": 16.2365,
+    "lon": -61.5381,
+    "name": "Pointe-à-Pitre (Guadeloupe)"
+   },
+   {
+    "lat": 17.8912,
+    "lon": -62.8548,
+    "name": "Gustavia (Saint-Barthélemy)"
+   },
+   {
+    "lat": 18.0829,
+    "lon": -63.0922,
+    "name": "Marigot (Saint-Martin)"
+   }
+  ]
+ },
+ "earth_radius_km": 6371.0,
+ "escales": [
+  {
+   "build_check": {
+    "gap_km_unrounded": 0.804743
+   },
+   "harbour_view": {
+    "aspect": 1.6,
+    "bbox": [
+     8.7249426,
+     41.9166801,
+     8.7512603,
+     41.9289186
+    ]
+   },
+   "hidden_records": [
+    {
+     "city": "Ajaccio",
+     "extracted_at": "2026-08-26T11:15:46Z",
+     "hidden_reason": "not validated",
+     "id": "4cdae5b8-8199-4575-a884-48ef391d551e",
+     "lat": 41.9263991,
+     "lon": 8.7376029,
+     "mrgid": 48976,
+     "name": "Ajaccio",
+     "source": "BI places-v1 world/port",
+     "source_urls": [
+      "https://www.douane.gouv.fr/particuliers/vous-naviguez/vous-naviguez-en-provenance-ou-destination-dun-pays-non-membre-de"
+     ],
+     "validated": false,
+     "zone": {
+      "geoname": "Joint regime area: France / Italy",
+      "iso2": "FR",
+      "mrgid": 48976,
+      "name": "France",
+      "sovereign": "France"
+     },
+     "zone_name": "France"
+    }
+   ],
+   "id": "ajaccio",
+   "name": "Ajaccio",
+   "primary_record": {
+    "city": "Ajaccio",
+    "extracted_at": "2026-08-26T11:14:21Z",
+    "id": "6f5fe17a-0790-433a-bf93-ccf1caa83212",
+    "lat": 41.9263991,
+    "lon": 8.7376029,
+    "mrgid": 5677,
+    "name": "Ajaccio",
+    "source": "BI places-v1 world/port",
+    "source_urls": [
+     "https://www.douane.gouv.fr/particuliers/vous-naviguez/vous-naviguez-en-provenance-ou-destination-dun-pays-non-membre-de"
+    ],
+    "validated": true,
+    "zone": {
+     "geoname": "French Exclusive Economic Zone",
+     "iso2": "FR",
+     "mrgid": 5677,
+     "name": "France",
+     "sovereign": "France"
+    },
+    "zone_name": "France"
+   },
+   "route_stop": {
+    "lat": 41.9192,
+    "lon": 8.7386,
+    "name": "Ajaccio (Corse)",
+    "source": "NAVIGUIDE route_2027"
+   },
+   "stop_zone": {
+    "boundary_distance_deg": 0.024532,
+    "geoname": "French Exclusive Economic Zone",
+    "iso2": "FR",
+    "match_method": "nearest-boundary",
+    "mrgid": 5677,
+    "name": "France",
+    "sovereign": "France"
+   },
+   "uncertainty_profile": {
+    "assigned_by": "bm-harbor-spatial (demo assignment; BI records carry no hydrographic quality)",
+    "halo_rule": "inner ring radius = sigma_xy_m.typical, outer ring radius = sigma_xy_m.max",
+    "id": "illustrated_sailing_directions",
+    "sigma_xy_m": {
+     "max": 400,
+     "min": 50,
+     "typical": 120
+    }
+   }
+  },
+  {
+   "build_check": {
+    "gap_km_unrounded": 12.949129
+   },
+   "harbour_view": {
+    "aspect": 1.6,
+    "bbox": [
+     -63.2601319,
+     18.042132,
+     -62.9268832,
+     18.2400592
+    ]
+   },
+   "hidden_records": [],
+   "id": "marigot",
+   "name": "Marigot",
+   "primary_record": {
+    "city": "Sandy Ground",
+    "extracted_at": "2026-08-26T10:43:01Z",
+    "id": "290f4bbc-dfc2-4b0c-b7e3-7eb40b524467",
+    "lat": 18.1993278,
+    "lon": -63.0948151,
+    "mrgid": 8412,
+    "name": "Road Bay",
+    "source": "BI places-v1 world/port",
+    "source_urls": [
+     "https://www.gov.uk/foreign-travel-advice/anguilla/entry-requirements"
+    ],
+    "validated": true,
+    "zone": {
+     "geoname": "British Exclusive Economic Zone (Anguilla)",
+     "iso2": "AI",
+     "mrgid": 8412,
+     "name": "Anguilla",
+     "sovereign": "United Kingdom"
+    },
+    "zone_name": "Anguilla"
+   },
+   "route_stop": {
+    "lat": 18.0829,
+    "lon": -63.0922,
+    "name": "Marigot (Saint-Martin)",
+    "source": "NAVIGUIDE route_2027"
+   },
+   "stop_zone": {
+    "boundary_distance_deg": 0.012236,
+    "geoname": "French Exclusive Economic Zone (Collectivity of Saint Martin)",
+    "iso2": "MF",
+    "match_method": "nearest-boundary",
+    "mrgid": 8495,
+    "name": "Collectivity of Saint Martin",
+    "sovereign": "France"
+   },
+   "uncertainty_profile": {
+    "assigned_by": "bm-harbor-spatial (demo assignment; BI records carry no hydrographic quality)",
+    "halo_rule": "inner ring radius = sigma_xy_m.typical, outer ring radius = sigma_xy_m.max",
+    "id": "pilot_sketch",
+    "sigma_xy_m": {
+     "max": 500,
+     "min": 50,
+     "typical": 150
+    }
+   }
+  }
+ ],
+ "generated_from": {
+  "bi_snapshot": "2026-12-04T08:27:52.002Z",
+  "eez_attribution": "Flanders Marine Institute — Marine Regions, Maritime Boundaries v12 (CC-BY 4.0)",
+  "input_sha256": {
+   "eez": "37351ce0b1f852880bc2c86b546d03e6d81949991b791cc0ef1b7435004e78dd",
+   "ports": "78e5f4037336682b36fa4b4728b92d5e3df8c67205b7dbb3ade17af91e459bbb",
+   "route": "175f9189e39162a87756e28d8320070b22ee3d1cb45088a68161d336e9d57a15",
+   "source_quality": "4ffce221453595c6e6fed9ad5fd9580f41dc06bafcb447b1aa1a0d3bd0cf4f8d"
+  },
+  "script": "scripts/build_bundle.py"
+ },
+ "navimap_profiles": {
+  "code_notes": {
+   "catzoc": "CATZOC (S-57, M_QUAL meta-object): A1/A2 = modern survey; C/D = old or unreliable; U = not assessed.",
+   "profile_rule": "The profile follows the nature of the document, not the quality of the fit.",
+   "quapos": "QUAPOS: 1 = surveyed, 4 = approximate, 5 = doubtful.",
+   "s101": "S-101 horizontalPositionUncertainty is a 95 % standard deviation."
+  },
+  "disclaimer": "Research uncertainty profiles inspired by the IHO CATZOC / QoBD rules. Any geometry extracted from a sketch or an old chart remains unfit for navigation.",
+  "non_navigation": [
+   "Not a substitute for official charts (SHOM, NOAA, UKHO, ...).",
+   "Not an ENC encoder: no .000 file, no S-100 exchange set, no S-58 checks.",
+   "Not a route calculator: no heading, no anti-grounding, no ECDIS.",
+   "Not an automatic OpenStreetMap import: tags are proposals that need human review.",
+   "Never a 'clean' ENC derived from a sketch: source uncertainty often exceeds 100 m."
+  ],
+  "profiles": {
+   "aerial_imagery": {
+    "label": "Modern nadir aerial orthophoto",
+    "osm": {
+     "accuracy": "1",
+     "source": "aerial_imagery"
+    },
+    "s101": {
+     "dataAssessment": 1,
+     "horizontalPositionUncertainty_m": 1.0,
+     "qobd_class": 3
+    },
+    "s57": {
+     "catzoc": "B",
+     "m_qual": true,
+     "quapos": 1
+    },
+    "sigma_xy_m": {
+     "max": 2,
+     "min": 0.2,
+     "typical": 1
+    }
+   },
+   "historical_chart": {
+    "label": "Historical hydrographic chart (e.g. 19th century)",
+    "osm": {
+     "accuracy": "50",
+     "source": "historical_chart"
+    },
+    "s101": {
+     "dataAssessment": 1,
+     "horizontalPositionUncertainty_m": 50.0,
+     "qobd_class": 5
+    },
+    "s57": {
+     "catzoc": "D",
+     "m_qual": true,
+     "quapos": 4
+    },
+    "sigma_xy_m": {
+     "max": 150,
+     "min": 20,
+     "typical": 50
+    }
+   },
+   "illustrated_sailing_directions": {
+    "label": "Illustrated sailing directions",
+    "osm": {
+     "fixme": "verify_position",
+     "source": "sailing_directions"
+    },
+    "s101": {
+     "dataAssessment": 3,
+     "horizontalPositionUncertainty_m": 120.0,
+     "qobd_class": 5
+    },
+    "s57": {
+     "catzoc": "D",
+     "m_qual": true,
+     "quapos": 4
+    },
+    "sigma_xy_m": {
+     "max": 400,
+     "min": 50,
+     "typical": 120
+    }
+   },
+   "oblique_aerial": {
+    "label": "Oblique aerial photograph",
+    "osm": {
+     "accuracy": "10",
+     "source": "oblique_aerial"
+    },
+    "s101": {
+     "dataAssessment": 1,
+     "horizontalPositionUncertainty_m": 10.0,
+     "qobd_class": 4
+    },
+    "s57": {
+     "catzoc": "C",
+     "m_qual": true,
+     "quapos": 4
+    },
+    "sigma_xy_m": {
+     "max": 30,
+     "min": 2,
+     "typical": 10
+    }
+   },
+   "pilot_sketch": {
+    "label": "Nautical guide / anchorage sketch",
+    "osm": {
+     "fixme": "verify_position",
+     "source": "pilot_sketch"
+    },
+    "s101": {
+     "dataAssessment": 3,
+     "horizontalPositionUncertainty_m": 150.0,
+     "qobd_class": 5
+    },
+    "s57": {
+     "catzoc": "U",
+     "m_qual": true,
+     "quapos": 5
+    },
+    "sigma_xy_m": {
+     "max": 500,
+     "min": 50,
+     "typical": 150
+    }
+   }
+  },
+  "source": "NaviMap-Ground source_quality.json v0.1.0"
+ },
+ "reference_date": "2026-12-06",
+ "rules": {
+  "blocking_reasons": [
+   "ZONE_MISMATCH",
+   "GAP_OVER_LIMIT",
+   "SOURCE_EXPIRED"
+  ],
+  "provenance": "Rules rebuilt from the public Blue Intelligence logic (Berry-Mappemonde/blue-intelligence-936da9fb: port record fields validated / mrgid / extracted_at, ClearanceSection.jsx official-source and hidden-count rules) and confirmed by the BM maintainer. Blue-Intelligence-V3 is private and was NOT accessed.",
+  "reason_labels": {
+   "GAP_OVER_LIMIT": "Gap over 5 km",
+   "GAP_REVIEW": "Gap between 1 and 5 km",
+   "NOT_VALIDATED": "Record not validated",
+   "NO_OFFICIAL_RECORD": "No official record",
+   "SOURCE_AGING": "Source 180 to 365 days old",
+   "SOURCE_DATE_INVALID": "Source date invalid or in the future",
+   "SOURCE_EXPIRED": "Source older than 365 days",
+   "ZONE_MISMATCH": "Zone mismatch"
+  },
+  "reason_order": [
+   "ZONE_MISMATCH",
+   "GAP_OVER_LIMIT",
+   "SOURCE_EXPIRED",
+   "NOT_VALIDATED",
+   "GAP_REVIEW",
+   "SOURCE_AGING",
+   "NO_OFFICIAL_RECORD",
+   "SOURCE_DATE_INVALID"
+  ],
+  "text": [
+   "Evaluated against reference_date, never the device clock.",
+   "Gap = haversine distance between the NAVIGUIDE route stop and the primary official record, Earth radius 6371.0 km, compared unrounded, displayed to 0.1 km.",
+   "Source age = whole UTC calendar days from the UTC date of extracted_at to reference_date.",
+   "BLOCKED if stop EEZ MRGID differs from record EEZ MRGID (ZONE_MISMATCH), or gap > block_gap_km (GAP_OVER_LIMIT), or age > block_age_days (SOURCE_EXPIRED).",
+   "NEEDS_REVIEW (if not BLOCKED) if record not validated (NOT_VALIDATED), or review_gap_km <= gap <= block_gap_km (GAP_REVIEW), or review_age_days <= age <= block_age_days (SOURCE_AGING), or no official record (NO_OFFICIAL_RECORD), or extracted_at after reference_date or unparsable (SOURCE_DATE_INVALID).",
+   "READY otherwise.",
+   "Primary record = validated BI port record nearest the route stop. Unvalidated records within 0.05 km of it are counted as hidden and never change the verdict.",
+   "Stop EEZ = Marine Regions v12 polygon containing the route stop; if the stop falls on land or in a gap of the simplified outline, the zone with the nearest boundary (within 0.1 deg) is used and flagged match_method = nearest-boundary.",
+   "The NaviMap-Ground uncertainty profile drives the halo radius only and never changes the verdict."
+  ]
+ },
+ "safety_banner": "Harbour-call preparation and science outreach tool — not for navigation. Does not replace official ENC charts.",
+ "schema": "bm-harbor-spatial/bundle@1",
+ "sources": [
+  {
+   "attribution": "Berry-Mappemonde / NAVIGUIDE",
+   "file": "naviguide-partner-api/data/route_2027.geojson",
+   "id": "naviguide-route",
+   "licence": "Apache-2.0",
+   "repo": "https://github.com/Berry-Mappemonde/naviguide-partner-api",
+   "title": "NAVIGUIDE expedition route 2027"
+  },
+  {
+   "attribution": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Marine Regions, https://www.marineregions.org/. CC-BY 4.0.",
+   "file": "naviguide-partner-api/data/eez_v12.geojson",
+   "id": "marine-regions-eez-v12",
+   "licence": "CC-BY-4.0",
+   "repo": "https://github.com/Berry-Mappemonde/naviguide-partner-api",
+   "title": "Maritime Boundaries v12 (EEZ)"
+  },
+  {
+   "attribution": "Clement Filisetti and Association Berry-Mappemonde",
+   "file": "blue-intelligence-936da9fb/public/data/places-v1/world/port.json",
+   "id": "bi-port-records",
+   "licence": "MIT",
+   "repo": "https://github.com/Berry-Mappemonde/blue-intelligence-936da9fb",
+   "title": "Blue Intelligence port-of-entry records (places-v1 world/port)"
+  },
+  {
+   "attribution": "Berry-Mappemonde / NaviMap Ground (labels translated to English)",
+   "file": "NaviMap-Ground/src/navimap_ground/data/source_quality.json",
+   "id": "navimap-ground-quality",
+   "licence": "MIT OR Apache-2.0",
+   "repo": "https://github.com/Berry-Mappemonde/NaviMap-Ground",
+   "title": "NaviMap-Ground source quality profiles"
+  },
+  {
+   "attribution": "Berry-Mappemonde / NAVIGUIDE",
+   "file": "NAVIGUIDE/naviguide-simulator/src/index.css",
+   "id": "naviguide-simulator-style",
+   "licence": "MIT",
+   "repo": "https://github.com/Berry-Mappemonde/NAVIGUIDE",
+   "title": "NAVIGUIDE simulator chart look"
+  }
+ ],
+ "thresholds": {
+  "block_age_days": 365,
+  "block_gap_km": 5,
+  "review_age_days": 180,
+  "review_gap_km": 1
+ },
+ "zone_borders": [
+  {
+   "between": [
+    8495,
+    8412
+   ],
+   "escale_id": "marigot",
+   "id": "fr-uk-saint-martin-anguilla",
+   "label": "FR / UK zone border (Saint-Martin / Anguilla)",
+   "lines": [
+    {
+     "coordinates": [
+      [
+       -62.739,
+       18.156
+      ],
+      [
+       -62.958,
+       18.025
+      ],
+      [
+       -63.014,
+       18.05
+      ],
+      [
+       -63.026,
+       18.125
+      ],
+      [
+       -63.148,
+       18.072
+      ],
+      [
+       -63.286,
+       17.874
+      ],
+      [
+       -63.4601319,
+       17.911028
+      ]
+     ],
+     "mrgid": 8495
+    },
+    {
+     "coordinates": [
+      [
+       -63.4601319,
+       18.0071405
+      ],
+      [
+       -62.949,
+       18.181
+      ],
+      [
+       -62.739,
+       18.156
+      ]
+     ],
+     "mrgid": 8495
+    },
+    {
+     "coordinates": [
+      [
+       -62.7268832,
+       18.1995199
+      ],
+      [
+       -63.4601319,
+       18.034859
+      ]
+     ],
+     "mrgid": 8412
+    }
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "clip_bbox": [
+    7.5,
+    40.8,
+    10.2,
+    43.3
+   ],
+   "geoname": "French Exclusive Economic Zone",
+   "iso2": "FR",
+   "mrgid": 5677,
+   "name": "France",
+   "pol_type": "200NM",
+   "polygons": [
+    [
+     [
+      [
+       7.5,
+       43.3
+      ],
+      [
+       7.5858537,
+       43.3
+      ],
+      [
+       7.724,
+       42.946
+      ],
+      [
+       7.6058547,
+       43.3
+      ],
+      [
+       7.7573333,
+       43.3
+      ],
+      [
+       7.84,
+       43.124
+      ],
+      [
+       8.46,
+       43.253
+      ],
+      [
+       8.5259714,
+       43.3
+      ],
+      [
+       9.5314972,
+       43.3
+      ],
+      [
+       9.571,
+       43.275
+      ],
+      [
+       9.839,
+       42.231
+      ],
+      [
+       10.2,
+       41.7356966
+      ],
+      [
+       10.2,
+       41.5505312
+      ],
+      [
+       9.45,
+       41.406
+      ],
+      [
+       9.27,
+       41.292
+      ],
+      [
+       8.775,
+       41.25
+      ],
+      [
+       8.305,
+       41.487
+      ],
+      [
+       7.5,
+       41.6796145
+      ],
+      [
+       7.5,
+       43.3
+      ]
+     ],
+     [
+      [
+       9.354,
+       42.916
+      ],
+      [
+       9.301,
+       42.676
+      ],
+      [
+       9.124,
+       42.733
+      ],
+      [
+       8.725,
+       42.584
+      ],
+      [
+       8.656,
+       42.417
+      ],
+      [
+       8.535,
+       42.372
+      ],
+      [
+       8.692,
+       42.269
+      ],
+      [
+       8.538,
+       42.237
+      ],
+      [
+       8.557,
+       42.146
+      ],
+      [
+       8.748,
+       42.049
+      ],
+      [
+       8.607,
+       41.894
+      ],
+      [
+       8.804,
+       41.895
+      ],
+      [
+       8.774,
+       41.812
+      ],
+      [
+       8.66,
+       41.738
+      ],
+      [
+       8.915,
+       41.69
+      ],
+      [
+       8.788,
+       41.556
+      ],
+      [
+       9.078,
+       41.476
+      ],
+      [
+       9.18,
+       41.365
+      ],
+      [
+       9.368,
+       41.589
+      ],
+      [
+       9.282,
+       41.597
+      ],
+      [
+       9.397,
+       41.669
+      ],
+      [
+       9.399,
+       41.951
+      ],
+      [
+       9.557,
+       42.142
+      ],
+      [
+       9.464,
+       42.986
+      ],
+      [
+       9.343,
+       43.0
+      ],
+      [
+       9.354,
+       42.916
+      ]
+     ],
+     [
+      [
+       9.343,
+       42.965
+      ],
+      [
+       9.341,
+       42.963
+      ],
+      [
+       9.345,
+       42.963
+      ],
+      [
+       9.343,
+       42.965
+      ]
+     ],
+     [
+      [
+       9.371,
+       41.562
+      ],
+      [
+       9.375,
+       41.559
+      ],
+      [
+       9.373,
+       41.566
+      ],
+      [
+       9.371,
+       41.562
+      ]
+     ],
+     [
+      [
+       9.362,
+       41.554
+      ],
+      [
+       9.361,
+       41.548
+      ],
+      [
+       9.365,
+       41.552
+      ],
+      [
+       9.362,
+       41.554
+      ]
+     ],
+     [
+      [
+       9.355,
+       41.541
+      ],
+      [
+       9.352,
+       41.539
+      ],
+      [
+       9.356,
+       41.538
+      ],
+      [
+       9.355,
+       41.541
+      ]
+     ],
+     [
+      [
+       9.383,
+       41.51
+      ],
+      [
+       9.381,
+       41.507
+      ],
+      [
+       9.385,
+       41.509
+      ],
+      [
+       9.383,
+       41.51
+      ]
+     ],
+     [
+      [
+       9.265,
+       41.374
+      ],
+      [
+       9.267,
+       41.361
+      ],
+      [
+       9.275,
+       41.368
+      ],
+      [
+       9.265,
+       41.374
+      ]
+     ],
+     [
+      [
+       8.586,
+       41.876
+      ],
+      [
+       8.594,
+       41.874
+      ],
+      [
+       8.599,
+       41.882
+      ],
+      [
+       8.586,
+       41.876
+      ]
+     ],
+     [
+      [
+       9.262,
+       41.339
+      ],
+      [
+       9.253,
+       41.337
+      ],
+      [
+       9.26,
+       41.334
+      ],
+      [
+       9.262,
+       41.339
+      ]
+     ],
+     [
+      [
+       9.408,
+       43.025
+      ],
+      [
+       9.404,
+       43.026
+      ],
+      [
+       9.409,
+       43.022
+      ],
+      [
+       9.408,
+       43.025
+      ]
+     ]
+    ]
+   ],
+   "simplify_tolerance_deg": 0.002,
+   "sovereign": "France"
+  },
+  {
+   "clip_bbox": null,
+   "geoname": "French Exclusive Economic Zone (Collectivity of Saint Martin)",
+   "iso2": "MF",
+   "mrgid": 8495,
+   "name": "Collectivity of Saint Martin",
+   "pol_type": "200NM",
+   "polygons": [
+    [
+     [
+      [
+       -62.739,
+       18.156
+      ],
+      [
+       -62.958,
+       18.025
+      ],
+      [
+       -63.014,
+       18.05
+      ],
+      [
+       -63.026,
+       18.125
+      ],
+      [
+       -63.148,
+       18.072
+      ],
+      [
+       -63.286,
+       17.874
+      ],
+      [
+       -63.634,
+       17.948
+      ],
+      [
+       -62.949,
+       18.181
+      ],
+      [
+       -62.739,
+       18.156
+      ]
+     ],
+     [
+      [
+       -62.974,
+       18.116
+      ],
+      [
+       -62.981,
+       18.124
+      ],
+      [
+       -62.991,
+       18.112
+      ],
+      [
+       -62.974,
+       18.116
+      ]
+     ],
+     [
+      [
+       -63.012,
+       18.108
+      ],
+      [
+       -63.016,
+       18.103
+      ],
+      [
+       -63.011,
+       18.108
+      ],
+      [
+       -63.012,
+       18.108
+      ]
+     ],
+     [
+      [
+       -63.019,
+       18.103
+      ],
+      [
+       -63.019,
+       18.105
+      ],
+      [
+       -63.02,
+       18.103
+      ],
+      [
+       -63.019,
+       18.103
+      ]
+     ],
+     [
+      [
+       -63.012,
+       18.088
+      ],
+      [
+       -63.01,
+       18.087
+      ],
+      [
+       -63.01,
+       18.091
+      ],
+      [
+       -63.012,
+       18.088
+      ]
+     ]
+    ]
+   ],
+   "simplify_tolerance_deg": 0.0005,
+   "sovereign": "France"
+  },
+  {
+   "clip_bbox": null,
+   "geoname": "British Exclusive Economic Zone (Anguilla)",
+   "iso2": "AI",
+   "mrgid": 8412,
+   "name": "Anguilla",
+   "pol_type": "200NM",
+   "polygons": [
+    [
+     [
+      [
+       -60.737,
+       20.922
+      ],
+      [
+       -62.226,
+       18.312
+      ],
+      [
+       -63.887,
+       17.939
+      ],
+      [
+       -63.78,
+       19.117
+      ],
+      [
+       -63.258,
+       21.94
+      ],
+      [
+       -62.03,
+       21.675
+      ],
+      [
+       -60.737,
+       20.922
+      ]
+     ],
+     [
+      [
+       -63.428,
+       18.59
+      ],
+      [
+       -63.428,
+       18.58
+      ],
+      [
+       -63.421,
+       18.595
+      ],
+      [
+       -63.428,
+       18.59
+      ]
+     ],
+     [
+      [
+       -62.957,
+       18.297
+      ],
+      [
+       -62.955,
+       18.296
+      ],
+      [
+       -62.953,
+       18.298
+      ],
+      [
+       -62.957,
+       18.297
+      ]
+     ],
+     [
+      [
+       -62.933,
+       18.297
+      ],
+      [
+       -62.96,
+       18.275
+      ],
+      [
+       -62.924,
+       18.291
+      ],
+      [
+       -62.933,
+       18.297
+      ]
+     ],
+     [
+      [
+       -62.965,
+       18.276
+      ],
+      [
+       -63.054,
+       18.246
+      ],
+      [
+       -63.173,
+       18.16
+      ],
+      [
+       -63.012,
+       18.209
+      ],
+      [
+       -62.965,
+       18.276
+      ]
+     ],
+     [
+      [
+       -63.174,
+       18.261
+      ],
+      [
+       -63.169,
+       18.265
+      ],
+      [
+       -63.177,
+       18.267
+      ],
+      [
+       -63.174,
+       18.261
+      ]
+     ],
+     [
+      [
+       -63.188,
+       18.265
+      ],
+      [
+       -63.188,
+       18.27
+      ],
+      [
+       -63.192,
+       18.268
+      ],
+      [
+       -63.188,
+       18.265
+      ]
+     ],
+     [
+      [
+       -63.148,
+       18.269
+      ],
+      [
+       -63.145,
+       18.267
+      ],
+      [
+       -63.144,
+       18.268
+      ],
+      [
+       -63.148,
+       18.269
+      ]
+     ],
+     [
+      [
+       -63.258,
+       18.274
+      ],
+      [
+       -63.234,
+       18.283
+      ],
+      [
+       -63.263,
+       18.28
+      ],
+      [
+       -63.258,
+       18.274
+      ]
+     ],
+     [
+      [
+       -63.274,
+       18.276
+      ],
+      [
+       -63.275,
+       18.278
+      ],
+      [
+       -63.278,
+       18.277
+      ],
+      [
+       -63.274,
+       18.276
+      ]
+     ],
+     [
+      [
+       -63.237,
+       18.285
+      ],
+      [
+       -63.235,
+       18.284
+      ],
+      [
+       -63.236,
+       18.286
+      ],
+      [
+       -63.237,
+       18.285
+      ]
+     ],
+     [
+      [
+       -63.175,
+       18.158
+      ],
+      [
+       -63.175,
+       18.154
+      ],
+      [
+       -63.174,
+       18.155
+      ],
+      [
+       -63.175,
+       18.158
+      ]
+     ]
+    ]
+   ],
+   "simplify_tolerance_deg": 0.0005,
+   "sovereign": "United Kingdom"
+  }
+ ]
+}
