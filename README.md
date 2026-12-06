@@ -144,7 +144,7 @@ Known gap kept on purpose: no sound (the app is silent and offline by design). T
 
 ## AI disclosure
 
-This project was built with AI coding agents; see [AGENTIC_WORKFLOW.md](AGENTIC_WORKFLOW.md) section 7 for the tools, the phases and what a human decided. AI-generated content was checked by tests (6 Kotlin, 23 web), by the shared SHA-256 contract and on the PICO emulator.
+This project was built with AI coding agents; see [AGENTIC_WORKFLOW.md](AGENTIC_WORKFLOW.md) section 7 for the tools, the phases and what a human decided. The cloud loop was built with Emergent (emergent.sh) AI agents on the Emergent Standard plan (the main agent plus its full-stack builder sub-agent); the underlying LLM is selected by Emergent and not shown in the job history. AI-generated content was checked by tests (6 Kotlin, 23 web), by the shared SHA-256 contract and on the PICO emulator.
 
 ## Licence & notices
 

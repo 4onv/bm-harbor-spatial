@@ -101,7 +101,7 @@ Disclosure required by the [PICO Space Program rules](https://pico-space-program
 | Linux build box and repository hygiene | Grok Bot (agent assistant used by the association) | Gradle 8.10.2 wrapper, one compile fix in `Theme.kt`, README verdict rules, tests, docs, secret scan, HoverEffectComponent on the beacons. | Clément Filisetti approved each change. |
 | Emulator step (MacBook Air M2) | Grok Bot driving `pico-cli` 1.0.0 and the PICO Emulator 6.3.0 | Calibration (`1.0f.metersToDp = 1250.0`, `ASSUMED_VOLUME_DISTANCE_M = 1.1`), three screenshots, no crash. | Clément reviewed the result. |
 
-- Exact model names and versions: **to be confirmed by Clément before the Devpost form is filled** (not recorded in this repository). Prompt logs are kept by the association and can be provided if requested.
+- The cloud loop was built with Emergent (emergent.sh) AI agents on the Emergent Standard plan (the main agent plus its full-stack builder sub-agent); the underlying LLM is selected by Emergent and not shown in the job history. Prompt logs are kept by the association and can be provided if requested.
 - Known weaknesses of AI-generated code here: SDK calls cannot be fully verified without the emulator (one placement constant was calibrated by hand); the 30 s render settle after a click and a first cold-launch ANR were observed on the emulator and are not fixed.
 - The bundle, the test vectors and `spatial-workbench-web/` are the immutable contract; agents may not edit them, and no Android permission may be added.
 
