@@ -66,7 +66,7 @@ adb logcat -d | grep -E "FATAL|AndroidRuntime" | grep -i harborspatial || echo "
 ## 4. Calibrate `ASSUMED_VOLUME_DISTANCE_M`
 
 File: `pico-android/app/src/main/java/org/berrymappemonde/harborspatial/spatial/SceneLayout.kt`, `companion object`
-(`const val ASSUMED_VOLUME_DISTANCE_M = 1.1`).
+(`const val ASSUMED_VOLUME_DISTANCE_M = 1.1`). Result of the 2026-12-06 run: 1.1 confirmed, `1.0f.metersToDp = 1250.0.dp`.
 
 Target in the emulator: the chart table about **1.1 m** in front, tilted **22°**, and in the Ajaccio view both panels fully
 readable, above the halo, not overlapping each other, not clipped by the volume.
@@ -102,7 +102,7 @@ adb exec-out screencap -p > docs/screenshots/marigot.png
 file docs/screenshots/*.png                   # three PNGs, non-zero size
 ```
 
-If `screencap` returns a black frame, use `pico-cli capture screenshot --out docs/screenshots/<name>.png` instead.
+`adb exec-out screencap` returns a black frame for this spatial app (verified): use `pico-cli capture screenshot -o docs/screenshots/<name>.png` instead, and wait ~30 s after each click for the render to settle.
 
 ## 6. Close the emulator (thermal hygiene on the M2)
 

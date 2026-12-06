@@ -111,7 +111,10 @@ Built and tested on Linux x86_64 (no emulator there):
 - **Note for the jury — the one merged permission entry:** `org.berrymappemonde.harborspatial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is androidx.core's standard
   app-internal, signature-level permission (added automatically to every app with targetSdk ≥ 33). It grants zero network or system access.
   It is intentionally left as is: removing it would require adding a `uses-permission` line to the manifest. The manifest declares no `INTERNET` or any other permission.
-- Emulator calibration: **pending on the Mac** — `1.0f.metersToDp = TBD`, `ASSUMED_VOLUME_DISTANCE_M = 1.1` (authoring guess, not yet observed).
+- Emulator calibration (MacBook Air M2, macOS 26.6.2, PICO Emulator 6.3.0 / PICO OS 0.11.53, 2026-12-06): `1.0f.metersToDp = 1250.0.dp`
+  (so 1 m = 1250 dp; table 1.6 × 1.0 m = 2000 × 1250 dp, panel 0.95 × 0.80 m = 1187.5 × 1000 dp). `ASSUMED_VOLUME_DISTANCE_M = 1.1` observed correct and kept
+  (table centre z = ASSUMED_VOLUME_DISTANCE_M − Table.DISTANCE_M). No crash (0 FATAL EXCEPTION). Screenshots: `docs/screenshots/{overview,ajaccio,marigot}.png`.
+  Note: the first cold launch hit an ANR (slow first start on the emulator); the relaunch ran normally. Rendering takes ~30 s to settle after each click on the emulator.
 
 ## Web workbench (Phase 1)
 
