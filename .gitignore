@@ -87,3 +87,10 @@ mobile/.metro-cache/
 
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+
+# Android release signing (never commit keystores or their passwords)
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties
