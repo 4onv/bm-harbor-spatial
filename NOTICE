@@ -1,0 +1,8 @@
+# Notices
+
+The MIT licence in `LICENSE` is the standard, unmodified MIT text. It covers the code in this repository. Third-party data and assets
+keep their own licences (see DATA_SOURCES.md): Marine Regions EEZ v12 is
+CC-BY 4.0, the Manrope font is SIL OFL 1.1, and the Berry-Mappemonde source
+repositories keep their stated licences.
+
+Full provenance, licences and the required Marine Regions attribution: [DATA_SOURCES.md](DATA_SOURCES.md). Font licence: `pico-android/LICENSE-Manrope-OFL.txt`.

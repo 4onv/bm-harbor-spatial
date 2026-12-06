@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-This licence covers the code in this repository. Third-party data and assets
-keep their own licences (see DATA_SOURCES.md): Marine Regions EEZ v12 is
-CC-BY 4.0, the Manrope font is SIL OFL 1.1, and the Berry-Mappemonde source
-repositories keep their stated licences.
