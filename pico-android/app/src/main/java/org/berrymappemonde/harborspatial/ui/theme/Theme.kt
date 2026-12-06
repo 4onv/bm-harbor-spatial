@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.sp
 import com.pico.spatial.ui.design.Text
 import org.berrymappemonde.harborspatial.R
 import org.berrymappemonde.harborspatial.domain.Verdict
+import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.TypeScale.SpatialPx as S
 
 /** Compose mapping of the generated HarborTokens (palettes, spatial type scale, Manrope OFL). */
 object Harbor {
@@ -49,11 +50,11 @@ object Harbor {
     data class Style(val size: Float, val lineHeight: Float, val weight: Float)
 
     object type {
-        private val s = HarborTokens.TypeScale.SpatialPx
-        val panelTitle = Style(s.PanelTitle.SIZE, s.PanelTitle.LINE_HEIGHT, s.PanelTitle.WEIGHT)
-        val title = Style(s.Title.SIZE, s.Title.LINE_HEIGHT, s.Title.WEIGHT)
-        val body = Style(s.Body.SIZE, s.Body.LINE_HEIGHT, s.Body.WEIGHT)
-        val meta = Style(s.Meta.SIZE, s.Meta.LINE_HEIGHT, s.Meta.WEIGHT)
+        // Nested objects are reached through the import alias S (a value reference `s.PanelTitle` does not compile).
+        val panelTitle = Style(S.PanelTitle.SIZE, S.PanelTitle.LINE_HEIGHT, S.PanelTitle.WEIGHT)
+        val title = Style(S.Title.SIZE, S.Title.LINE_HEIGHT, S.Title.WEIGHT)
+        val body = Style(S.Body.SIZE, S.Body.LINE_HEIGHT, S.Body.WEIGHT)
+        val meta = Style(S.Meta.SIZE, S.Meta.LINE_HEIGHT, S.Meta.WEIGHT)
     }
 }
 
