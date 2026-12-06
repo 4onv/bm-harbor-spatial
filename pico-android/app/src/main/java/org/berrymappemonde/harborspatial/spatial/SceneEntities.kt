@@ -2,6 +2,7 @@ package org.berrymappemonde.harborspatial.spatial
 
 import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.HoverEffectComponent
 import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -127,7 +128,7 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
         }
     }
 
-    /** Status-coded beacon (pillar + head) with native PICO input: InteractableComponent + CollisionComponent. */
+    /** Status-coded beacon (pillar + head) with native PICO input: InteractableComponent + CollisionComponent, plus the official HoverEffectComponent (visual hover cue for gaze / pointer, no sound). */
     private fun beacon(id: String, argb: Long): Entity {
         val bt = Dimensions.Beacon
         val beacon = Entity()
@@ -138,6 +139,7 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
         val shape = ShapeResource.createBox(Vector3(hit, bt.HEIGHT_M + hit, hit)) // same call as the WelcomeSpace sample
         beacon.components.set(InteractableComponent())
         beacon.components.set(CollisionComponent(collisionShape = listOf(shape), physicsMaterial = PhysicsMaterialResource()))
+        beacon.components.set(HoverEffectComponent()) // needs InteractableComponent + CollisionComponent, set above
         table.addChild(beacon)
         beaconByEntity[beacon] = id
         return beacon
