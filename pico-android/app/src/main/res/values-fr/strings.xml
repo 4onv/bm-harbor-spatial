@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BM Harbor Spatial</string>
+
+    <string name="verdict_ready">PRÊT</string>
+    <string name="verdict_needs_review">À REVOIR</string>
+    <string name="verdict_blocked">BLOQUÉ</string>
+
+    <string name="reason_zone_mismatch">Zones différentes</string>
+    <string name="reason_gap_over_limit">Écart supérieur à 5 km</string>
+    <string name="reason_source_expired">Source de plus de 365 jours</string>
+    <string name="reason_not_validated">Enregistrement non validé</string>
+    <string name="reason_gap_review">Écart entre 1 et 5 km</string>
+    <string name="reason_source_aging">Source âgée de 180 à 365 jours</string>
+    <string name="reason_no_official_record">Aucun enregistrement officiel</string>
+    <string name="reason_source_date_invalid">Date de source invalide ou dans le futur</string>
+
+    <string name="panel_reference_date">Date de référence : %1$s</string>
+    <string name="section_diagnosis">Diagnostic spatial</string>
+    <string name="section_clearance">Sources officielles &amp; formalités d’entrée</string>
+    <string name="no_reasons">Aucun motif de blocage ni de revue.</string>
+    <string name="metric_gap">Écart</string>
+    <string name="metric_source_age">Âge de la source</string>
+    <string name="value_km">%1$s km</string>
+    <string name="value_days">%1$d jours</string>
+    <string name="value_invalid">invalide</string>
+    <string name="band_date_invalid">date invalide</string>
+    <string name="band_over">plus de %1$d %2$s</string>
+    <string name="band_range">%1$d–%2$d %3$s</string>
+    <string name="band_under">moins de %1$d %2$s</string>
+    <string name="unit_km">km</string>
+    <string name="unit_days">jours</string>
+    <string name="zone_match_line">Zones concordantes : %1$s   MRGID escale %2$s %3$s MRGID enregistrement %4$s</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="not_available">s.o.</string>
+    <string name="navimap_header">NaviMap-Ground · %1$s</string>
+    <string name="navimap_sigma">σ %1$d m (%2$d–%3$d m)   CATZOC %4$s   QUAPOS %5$s</string>
+    <string name="navimap_demo_note">Affectation de démonstration : elle ne pilote que le halo, jamais le verdict.</string>
+    <string name="clearance_title">Formalités d’entrée</string>
+    <string name="clearance_no_record">Aucun enregistrement officiel n’est disponible pour cette escale.</string>
+    <string name="clearance_port_of_entry">Port d’entrée officiel · %1$s</string>
+    <string name="clearance_last_checked">Dernière vérification : %1$s</string>
+    <string name="clearance_sources">Sources officielles pour ce port</string>
+    <string name="eez_attribution">ZEE : Flanders Marine Institute, Marine Regions v12, CC-BY 4.0</string>
+    <string name="zone_record">Enregistrement</string>
+    <string name="zone_stop">Escale</string>
+    <string name="zone_unknown">Zone inconnue</string>
+    <string name="zone_nearest_boundary_note">* limite de ZEE la plus proche : l’escale tombe sur la terre dans le contour simplifié.</string>
+    <plurals name="hidden_records">
+        <item quantity="one">%1$d autre enregistrement masqué : %2$s.</item>
+        <item quantity="other">%1$d autres enregistrements masqués : %2$s.</item>
+    </plurals>
+    <string name="back_to_overview">← Retour à la vue d’ensemble</string>
+</resources>

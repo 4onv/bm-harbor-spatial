@@ -20,12 +20,12 @@ object Projection {
 
     fun merc(lon: Double, lat: Double): P2 = P2(lon * PI / 180 * R, R * ln(tan(PI / 4 + lat * PI / 360)))
 
-    /** Fits a lon/lat bbox in a W x D table (contain); shiftNear moves content toward the near edge. */
-    fun viewFromBbox(bbox: List<Double>, w: Double, d: Double, shiftNear: Double = 0.0): View {
+    /** Fits a lon/lat bbox in a W x D table (contain); shiftNear moves content toward the near edge, shiftLeft (metres) toward the left edge. */
+    fun viewFromBbox(bbox: List<Double>, w: Double, d: Double, shiftNear: Double = 0.0, shiftLeft: Double = 0.0): View {
         val a = merc(bbox[0], bbox[1])
         val b = merc(bbox[2], bbox[3])
         val s = min(w / (b.x - a.x), d / (b.y - a.y))
-        return View((a.x + b.x) / 2, (a.y + b.y) / 2 + shiftNear * d / s, s)
+        return View((a.x + b.x) / 2 + shiftLeft / s, (a.y + b.y) / 2 + shiftNear * d / s, s)
     }
 
     fun easeInOutCubic(t: Double): Double = if (t < 0.5) 4 * t * t * t else 1 - (-2 * t + 2).pow(3) / 2

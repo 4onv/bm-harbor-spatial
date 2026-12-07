@@ -1,4 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BM Harbor Spatial</string>
+
+    <!-- Verdict badges (data codes READY / NEEDS_REVIEW / BLOCKED stay unchanged in the evaluator). -->
+    <string name="verdict_ready">READY</string>
+    <string name="verdict_needs_review">NEEDS REVIEW</string>
+    <string name="verdict_blocked">BLOCKED</string>
+
+    <!-- Reason labels (one per ReasonCode, same order as the evaluator). -->
+    <string name="reason_zone_mismatch">Zone mismatch</string>
+    <string name="reason_gap_over_limit">Gap over 5 km</string>
+    <string name="reason_source_expired">Source older than 365 days</string>
+    <string name="reason_not_validated">Record not validated</string>
+    <string name="reason_gap_review">Gap between 1 and 5 km</string>
+    <string name="reason_source_aging">Source 180 to 365 days old</string>
+    <string name="reason_no_official_record">No official record</string>
+    <string name="reason_source_date_invalid">Source date invalid or in the future</string>
+
+    <!-- Merged detail panel. -->
+    <string name="panel_reference_date">Reference date %1$s</string>
+    <string name="section_diagnosis">Spatial diagnosis</string>
+    <string name="section_clearance">Official sources &amp; clearance</string>
+    <string name="no_reasons">No blocking or review reason.</string>
+    <string name="metric_gap">Gap</string>
+    <string name="metric_source_age">Source age</string>
+    <string name="value_km">%1$s km</string>
+    <string name="value_days">%1$d days</string>
+    <string name="value_invalid">invalid</string>
+    <string name="band_date_invalid">date invalid</string>
+    <string name="band_over">over %1$d %2$s</string>
+    <string name="band_range">%1$d–%2$d %3$s</string>
+    <string name="band_under">under %1$d %2$s</string>
+    <string name="unit_km">km</string>
+    <string name="unit_days">days</string>
+    <string name="zone_match_line">Zone match  %1$s   stop MRGID %2$s %3$s record MRGID %4$s</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="not_available">n/a</string>
+    <string name="navimap_header">NaviMap-Ground · %1$s</string>
+    <string name="navimap_sigma">σ %1$d m (%2$d–%3$d m)   CATZOC %4$s   QUAPOS %5$s</string>
+    <string name="navimap_demo_note">Demo assignment: drives the halo only, never the verdict.</string>
+    <string name="clearance_title">Clearance</string>
+    <string name="clearance_no_record">No official record is available for this escale.</string>
+    <string name="clearance_port_of_entry">Official port of entry · %1$s</string>
+    <string name="clearance_last_checked">Last checked %1$s</string>
+    <string name="clearance_sources">Official sources for this port</string>
+    <string name="eez_attribution">EEZ: Flanders Marine Institute, Marine Regions v12, CC-BY 4.0</string>
+    <string name="zone_record">Record</string>
+    <string name="zone_stop">Stop</string>
+    <string name="zone_unknown">Unknown zone</string>
+    <string name="zone_nearest_boundary_note">* nearest EEZ boundary: the stop falls on land in the simplified outline.</string>
+    <plurals name="hidden_records">
+        <item quantity="one">%1$d other record hidden: %2$s.</item>
+        <item quantity="other">%1$d other records hidden: %2$s.</item>
+    </plurals>
+    <string name="back_to_overview">← Back to overview</string>
 </resources>
