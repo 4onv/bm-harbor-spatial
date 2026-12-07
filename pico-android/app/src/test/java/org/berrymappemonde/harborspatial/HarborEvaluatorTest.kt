@@ -94,4 +94,18 @@ class BundleEscalesTest {
             assertTrue("${e.id}: panel bottom ${p.bottomY} must be above the place top ${layout.placeTopY(e)}", p.bottomY > layout.placeTopY(e))
         }
     }
+
+    @Test
+    fun tableTiltIsLecternStyleAndRaisesTheFarEdge() {
+        val layout = SceneLayout(loaded.bundle)
+        assertEquals(Math.toRadians(35.0), layout.tilt, 1e-9)
+        val near = layout.tableToWorld(0.0, -layout.d / 2)
+        val far = layout.tableToWorld(0.0, layout.d / 2)
+        assertTrue("far edge must be higher than the near edge (lectern tilt)", far.y > near.y)
+        assertEquals(layout.d * kotlin.math.sin(layout.tilt), far.y - near.y, 1e-9)
+        val origin = layout.tableToWorld(0.0, 0.0)
+        assertEquals(layout.tableCenter.x, origin.x, 1e-9)
+        assertEquals(layout.tableCenter.y, origin.y, 1e-9)
+        assertEquals(layout.tableCenter.z, origin.z, 1e-9)
+    }
 }

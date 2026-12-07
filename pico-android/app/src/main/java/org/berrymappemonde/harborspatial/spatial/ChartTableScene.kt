@@ -76,7 +76,10 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
             initial = { content, attachments ->
                 scene.build()
                 content.addEntity(scene.root)
-                for (id in LABEL_IDS) attachments.entity(id)?.let { content.addEntity(it); attached[id] = it }
+                for (id in LABEL_IDS) attachments.entity(id)?.let { entity ->
+                    if (id.startsWith("label_")) scene.attachOnTable(entity) else content.addEntity(entity)
+                    attached[id] = entity
+                }
                 scene.apply(layout.overview)
             },
             update = { _, _ ->
@@ -104,31 +107,38 @@ private fun Entity.place(p: V3, show: Boolean) {
     enabled = show
 }
 
+/** Table-local metres: x east, y north on the surface, h along the normal (matches SceneEntities.apply). */
+private fun Entity.placeOnTable(x: Double, y: Double, h: Double, show: Boolean) {
+    components.get<TransformComponent>()?.setPosition(Vector3(x.toFloat(), h.toFloat(), (-y).toFloat()))
+    enabled = show
+}
+
 private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: LoadedBundle, v: View, settled: String?) {
     val atOverview = settled == "overview"
     for (e in data.bundle.escales) {
         val p = layout.local(v, e.routeStop.lon, e.routeStop.lat)
-        a["label_${e.id}"]?.place(layout.tableToWorld(p.x, p.y, layout.beaconTopM + 0.05), atOverview)
+        a["label_${e.id}"]?.placeOnTable(p.x, p.y, layout.beaconTopM + 0.05, atOverview)
     }
     val esc = data.bundle.escales.firstOrNull { it.id == settled }
     val rec = esc?.primaryRecord
     if (esc != null && rec != null) {
         val s = layout.local(v, esc.routeStop.lon, esc.routeStop.lat)
         val r = layout.local(v, rec.lon, rec.lat)
-        a["label_gap"]?.place(layout.tableToWorld((s.x + r.x) / 2 - 0.12, (s.y + r.y) / 2, 0.03), true)
+        a["label_gap"]?.placeOnTable((s.x + r.x) / 2 - 0.12, (s.y + r.y) / 2, 0.03, true)
         val border = data.bundle.zoneBorders.firstOrNull { it.escaleId == esc.id }
         val sm = Projection.merc(esc.routeStop.lon, esc.routeStop.lat)
         val rm = Projection.merc(rec.lon, rec.lat)
         val crossing = border?.lines?.filter { it.mrgid == 8412 }?.firstNotNullOfOrNull { line ->
             line.coordinates.map { Projection.merc(it[0], it[1]) }.zipWithNext().firstNotNullOfOrNull { (c, d) -> Projection.segmentIntersection(sm, rm, c, d) }
         }
-        crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.place(layout.tableToWorld(it.x + 0.16, it.y, 0.03), true) }
-            ?: a["label_border"]?.place(V3(0.0, 0.0, 0.0), false)
+        crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.placeOnTable(it.x + 0.16, it.y, 0.03, true) }
+            ?: a["label_border"]?.placeOnTable(0.0, 0.0, 0.0, false)
         val pp = layout.panelPlacement(esc)
         a["panel_left"]?.place(pp.left, true)
         a["panel_right"]?.place(pp.right, true)
     } else {
-        listOf("label_gap", "label_border", "panel_left", "panel_right").forEach { a[it]?.place(V3(0.0, 0.0, 0.0), false) }
+        listOf("label_gap", "label_border").forEach { a[it]?.placeOnTable(0.0, 0.0, 0.0, false) }
+        listOf("panel_left", "panel_right").forEach { a[it]?.place(V3(0.0, 0.0, 0.0), false) }
     }
     a["banner"]?.place(layout.tableToWorld(0.0, -layout.d / 2, 0.0).let { V3(it.x, it.y - SceneLayout.BANNER_DROP_M, it.z + 0.05) }, true)
 }
