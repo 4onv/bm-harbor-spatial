@@ -4,9 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.ButtonDefaults
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import com.pico.spatial.ui.platform.metersToDp
 import java.net.URI
 import java.net.URLDecoder
@@ -54,7 +57,7 @@ private fun band(value: Double?, review: Double, block: Double, unit: String): P
 @Composable
 private fun PanelFrame(title: String, content: @Composable () -> Unit) {
     Column(
-        Modifier.width(Dimensions.Panel.WIDTH_M.metersToDp)
+        Modifier.fillMaxSize()
             .background(Harbor.panel, RoundedCornerShape(14.dp))
             .border(1.dp, Harbor.line, RoundedCornerShape(14.dp))
             .padding(horizontal = 20.dp, vertical = 14.dp),
@@ -171,7 +174,11 @@ fun SpatialDiagnosisPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () 
             HText("Demo assignment: drives the halo only, never the verdict.", Harbor.type.meta, Harbor.fg3)
         }
     }
-    Button(onClick = onBack, colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg)) {
+    Button(
+        onClick = onBack,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).spatialHoverEffect(),
+        colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
+    ) {
         HText("← Back to overview", Harbor.type.body, Harbor.fg)
     }
 }

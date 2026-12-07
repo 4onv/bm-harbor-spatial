@@ -24,9 +24,11 @@ data class V3(val x: Double, val y: Double, val z: Double)
  * The map is a canvas on an easel: `Dimensions.Easel.TILT_DEG` (80°) from horizontal, so it is near-vertical, leans back a little
  * and faces the user. Its centre is at `Easel.CENTER_HEIGHT_M` (1.30 m: between chest and eye height for the 1.52 m eye height token),
  * so for a straight-ahead gaze at 1.1 m the canvas spans about 0.8 m to 1.8 m (about -34° to +16° of gaze elevation).
- * The two evidence panels sit side by side directly above the canvas' top edge (the PICO volume cannot be wider than about 2.16 m,
- * and the 1.6 m canvas leaves no room beside it), pitched toward the eye; none of them overlaps the canvas. Beacons, route and
- * surface labels are children of the canvas transform.
+ * The two evidence panels float in front of the canvas, at `Easel.PANEL_CENTER_HEIGHT_M` (1.48 m, near eye height) and
+ * `Easel.PANEL_FORWARD_M` (0.32 m toward the user, so about 0.78 m away): large enough to read and to click, without
+ * exceeding the ~2.16 m PICO volume width (they overlap the canvas in X but sit closer, so the centre of the map stays visible).
+ * They use an explicit `AttachmentPanel` size in metres so the texture matches the world size and the type stays sharp.
+ * Beacons, route and surface labels are children of the canvas transform.
  */
 class SceneLayout(bundle: Bundle) {
     val w = Dimensions.Table.WIDTH_M.toDouble()
@@ -52,17 +54,19 @@ class SceneLayout(bundle: Bundle) {
     /** Unit normal of the canvas face (towards the user: +z). */
     fun canvasNormal(): V3 = V3(0.0, cos(tilt), sin(tilt))
 
-    /** Panel centres in volume space (side by side above the canvas' top edge), pitched toward the eye. */
-    data class PanelPlacement(val left: V3, val right: V3, val pitchDeg: Double, val bottomY: Double, val topY: Double, val halfSpanX: Double)
+    /** Panel centres in volume space (in front of the canvas, near eye height), slightly pitched toward the eye. */
+    data class PanelPlacement(val left: V3, val right: V3, val pitchDeg: Double, val bottomY: Double, val topY: Double, val halfSpanX: Double, val scale: Double)
 
     val panels: PanelPlacement = run {
-        val top = tableToWorld(0.0, d / 2 + Dimensions.Table.BEZEL_M)
-        val bottom = top.y + Dimensions.Easel.PANEL_GAP_ABOVE_CANVAS_M
-        val cy = bottom + Dimensions.Easel.PANEL_BUDGET_HEIGHT_M / 2
-        val dx = (Dimensions.Panel.WIDTH_M + Dimensions.Panel.GAP_M) / 2.0
+        val e = Dimensions.Easel
+        val cy = (e.PANEL_CENTER_HEIGHT_M - Dimensions.Camera.EYE_HEIGHT_M).toDouble()
+        val cz = e.PANEL_FORWARD_M.toDouble()
+        val dx = (e.PANEL_WIDTH_M + e.PANEL_GAP_M) / 2.0
+        val halfH = e.PANEL_HEIGHT_M / 2.0
+        val scale = 1.0 / e.PANEL_PIXEL_SCALE
         PanelPlacement(
-            V3(-dx, cy, top.z), V3(dx, cy, top.z),
-            Dimensions.Easel.PANEL_PITCH_DEG.toDouble(), bottom, bottom + Dimensions.Easel.PANEL_BUDGET_HEIGHT_M, dx + Dimensions.Panel.WIDTH_M / 2.0,
+            V3(-dx, cy, cz), V3(dx, cy, cz),
+            e.PANEL_PITCH_DEG.toDouble(), cy - halfH, cy + halfH, dx + e.PANEL_WIDTH_M / 2.0, scale,
         )
     }
 

@@ -114,22 +114,34 @@ class BundleEscalesTest {
     }
 
     @Test
-    fun panelsSitAboveTheCanvasWithoutOverlappingItAndStayInsideTheVolume() {
+    fun panelsSitAtEyeLevelInFrontOfTheCanvasAndStayInsideTheVolume() {
         val layout = SceneLayout(loaded.bundle)
         val p = layout.panels
-        val canvasTop = layout.tableToWorld(0.0, layout.d / 2 + 0.04)
-        assertTrue("panel bottom ${p.bottomY} must clear the canvas top ${canvasTop.y}", p.bottomY > canvasTop.y)
         assertEquals(-p.left.x, p.right.x, 1e-9)
-        assertTrue("panels do not overlap each other", p.right.x - p.left.x >= 0.95 - 1e-6)
-        assertTrue("panels pitched toward the eye (face downward), at most 30 deg", p.pitchDeg in 0.0..30.0)
+        assertTrue("panels do not overlap each other", p.right.x - p.left.x >= 0.80 - 1e-6)
+        assertTrue("panels pitched toward the eye, at most 15 deg", p.pitchDeg in 0.0..15.0)
+        val centreHeight = p.left.y + 1.52
+        assertEquals(1.48, centreHeight, 1e-6)
+        assertTrue("panel centre $centreHeight m is near eye height (1.52 m), not far above it", centreHeight in 1.35..1.52)
+        val canvas = layout.tableToWorld(0.0, 0.0)
+        assertTrue("panels sit in front of the canvas (closer to the user): panel z=${p.left.z} canvas z=${canvas.z}", p.left.z > canvas.z + 0.15)
+        val readingDistance = SceneLayout.ASSUMED_VOLUME_DISTANCE_M - p.left.z
+        assertTrue("reading distance $readingDistance m is comfortable (0.6..1.0)", readingDistance in 0.6..1.0)
+        val up = Math.toDegrees(kotlin.math.atan2(p.topY, readingDistance))
+        val down = Math.toDegrees(kotlin.math.atan2(p.bottomY, readingDistance))
+        assertTrue("panel top elevation $up is near eye level, not +26..+36", up in 0.0..25.0)
+        assertTrue("panel bottom elevation $down", down in -30.0..5.0)
+        assertEquals(1.0, p.scale, 1e-9)
         val size = layout.volumeSizeM()
         assertTrue("panels inside the volume width", p.halfSpanX <= size.x / 2)
         assertTrue("panels inside the volume height", p.topY <= size.y / 2)
-        val bottom = layout.tableToWorld(0.0, -layout.d / 2, -0.05)
-        assertTrue("banner and ledge inside the volume height", bottom.y - SceneLayout.BANNER_DROP_M >= -size.y / 2)
+        assertTrue("volume depth ${size.z} encloses the panels at z=${p.left.z}", p.left.z <= size.z / 2)
         val front = layout.tableToWorld(0.0, -layout.d / 2 - 0.04, 0.07)
         assertTrue("volume depth ${size.z} encloses the near/front corner z=${front.z} (steep canvas must not be clipped)", front.z < size.z / 2)
+        val bottom = layout.tableToWorld(0.0, -layout.d / 2, -0.05)
+        assertTrue("banner and ledge inside the volume height", bottom.y - SceneLayout.BANNER_DROP_M >= -size.y / 2)
         assertTrue("volume width within the 2.16 m PICO limit", size.x <= 2.16 + 1e-6)
         assertTrue("volume height ${size.y} within the 2.16 m PICO limit (no clipping)", size.y <= 2.16 + 1e-6)
+        assertTrue("volume depth ${size.z} within the 2.16 m PICO limit", size.z <= 2.16 + 1e-6)
     }
 }
