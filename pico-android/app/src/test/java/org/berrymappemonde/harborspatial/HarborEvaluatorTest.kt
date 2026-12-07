@@ -18,6 +18,7 @@ import org.berrymappemonde.harborspatial.spatial.panelLocale
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -214,6 +215,20 @@ class BundleEscalesTest {
         assertTrue("every ReasonCode has a string", en.keys.containsAll(reasonKeys))
         for (r in ReasonCode.entries) assertEquals("EN wording of $r equals the evaluator label", r.label, en.getValue("string:reason_" + r.name.lowercase()))
         for (v in listOf("ready", "needs_review", "blocked")) assertTrue(en.containsKey("string:verdict_$v"))
+    }
+
+    @Test
+    fun biPortRecordsAttributionIsTheAssociationOnly() {
+        // sources[] is carried in the shipped JSON (the Bundle model ignores unknown keys); check the raw asset.
+        val root = kotlinx.serialization.json.Json.parseToJsonElement(loaded.raw) as kotlinx.serialization.json.JsonObject
+        val sources = root.getValue("sources") as kotlinx.serialization.json.JsonArray
+        val attributions = sources.map { (it as kotlinx.serialization.json.JsonObject) }
+        val bi = attributions.first { it.getValue("id").toString().trim('"') == "bi-port-records" }
+        assertEquals("Association Berry-Mappemonde", bi.getValue("attribution").toString().trim('"'))
+        for (src in attributions) {
+            val text = src.getValue("attribution").toString()
+            assertFalse("source attribution must not contain a personal name: $text", Regex("filisetti|cl[eé]ment", RegexOption.IGNORE_CASE).containsMatchIn(text))
+        }
     }
 
     @Test
