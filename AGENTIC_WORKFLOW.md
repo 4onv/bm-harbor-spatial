@@ -86,6 +86,7 @@ Fixes made:
 Emulator step (MacBook Air M2, 2026-12-06): `pico-cli` 1.0.0, PICO Emulator 6.3.0 (PICO OS 0.11.53, runtime SpatialSDK 6.3.4), `1.0f.metersToDp = 1250.0.dp`,
 `ASSUMED_VOLUME_DISTANCE_M = 1.1` confirmed (table ~1.1 m, tilted 22°; Ajaccio READY and Marigot BLOCKED panels fully visible above the halo, no overlap, no clipping).
 Later, `dimensions.table.tilt_deg` was raised from 22° to 35° (lectern-style) so the chart face is readable from a standing or seated eye-height gaze looking straight ahead; beacons, route and surface labels follow the table transform. `1.0f.metersToDp` is unchanged.
+Then, on Clément Filisetti's request ("une toile sur un chevalet"), the map became a canvas on an easel: new Android-only token group `dimensions.easel` (tilt 80°, centre height 1.30 m, ledge, panel placement); the 1.1 m distance and `1.0f.metersToDp` are unchanged. The two evidence panels now sit above the canvas, pitched 20° toward the eye, because the PICO volume cannot be wider than about 2.16 m and the 1.6 m canvas leaves no room beside it. The volume depth now encloses the true canvas corners (a too-shallow depth had clipped the near half of the steep canvas in the emulator).
 Emulator tips: `adb exec-out screencap` is black (spatial app); use `pico-cli capture screenshot -o x.png` (the plain form captures the app volume composited in the room);
 select with `pico-cli emulator input tap --source controller --hand right --x <0..1> --y <0..1>` and wait ~30 s for the render; first cold launch may ANR, relaunch with `pico-cli app launch`.
 

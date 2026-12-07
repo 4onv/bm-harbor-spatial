@@ -86,26 +86,50 @@ class BundleEscalesTest {
     }
 
     @Test
-    fun panelsClearTheHaloAndBeaconByAtLeast10cm() {
+    fun canvasIsAnEaselNearVerticalAndFacesTheUser() {
         val layout = SceneLayout(loaded.bundle)
-        for (e in loaded.bundle.escales) {
-            val p = layout.panelPlacement(e)
-            assertTrue("${e.id}: clearance ${p.clearance} m", p.clearance >= 0.10 - 1e-9)
-            assertTrue("${e.id}: panel bottom ${p.bottomY} must be above the place top ${layout.placeTopY(e)}", p.bottomY > layout.placeTopY(e))
-        }
+        assertEquals(80.0, layout.tiltDeg, 1e-9)
+        assertTrue("easel angle ${layout.tiltDeg} must be 75..80 deg from horizontal", layout.tiltDeg in 75.0..80.0)
+        val n = layout.canvasNormal()
+        assertEquals(1.0, Math.sqrt(n.x * n.x + n.y * n.y + n.z * n.z), 1e-9)
+        assertTrue("canvas normal must point toward the user (+z): ${n.z}", n.z > 0.95)
+        assertTrue("canvas leans back, so its normal tilts up, never down: ${n.y}", n.y > 0.0)
+        // Top edge is higher than the bottom edge by d * sin(tilt) and leans away from the user.
+        val bottom = layout.tableToWorld(0.0, -layout.d / 2)
+        val top = layout.tableToWorld(0.0, layout.d / 2)
+        assertEquals(layout.d * kotlin.math.sin(layout.tilt), top.y - bottom.y, 1e-9)
+        assertTrue("top leans away from the user", top.z < bottom.z)
+        // Centre sits between chest and eye height (eye height token 1.52 m) and at the assumed reading distance.
+        val c = layout.tableToWorld(0.0, 0.0)
+        val centreHeight = c.y + 1.52
+        assertEquals(1.30, centreHeight, 1e-6)
+        assertTrue("centre height $centreHeight m must be chest-to-eye", centreHeight in 1.2..1.52)
+        assertEquals(SceneLayout.ASSUMED_VOLUME_DISTANCE_M - 1.1, c.z, 1e-6)
+        // Gaze elevation of the canvas edges from the eye (volume origin is at eye height, 1.1 m away): inside -36..+20 deg.
+        val dist = SceneLayout.ASSUMED_VOLUME_DISTANCE_M
+        val up = Math.toDegrees(kotlin.math.atan2(top.y, dist - top.z))
+        val down = Math.toDegrees(kotlin.math.atan2(bottom.y, dist - bottom.z))
+        assertTrue("top edge elevation $up", up in 0.0..20.0)
+        assertTrue("bottom edge elevation $down", down in -36.0..0.0)
     }
 
     @Test
-    fun tableTiltIsLecternStyleAndRaisesTheFarEdge() {
+    fun panelsSitAboveTheCanvasWithoutOverlappingItAndStayInsideTheVolume() {
         val layout = SceneLayout(loaded.bundle)
-        assertEquals(Math.toRadians(35.0), layout.tilt, 1e-9)
-        val near = layout.tableToWorld(0.0, -layout.d / 2)
-        val far = layout.tableToWorld(0.0, layout.d / 2)
-        assertTrue("far edge must be higher than the near edge (lectern tilt)", far.y > near.y)
-        assertEquals(layout.d * kotlin.math.sin(layout.tilt), far.y - near.y, 1e-9)
-        val origin = layout.tableToWorld(0.0, 0.0)
-        assertEquals(layout.tableCenter.x, origin.x, 1e-9)
-        assertEquals(layout.tableCenter.y, origin.y, 1e-9)
-        assertEquals(layout.tableCenter.z, origin.z, 1e-9)
+        val p = layout.panels
+        val canvasTop = layout.tableToWorld(0.0, layout.d / 2 + 0.04)
+        assertTrue("panel bottom ${p.bottomY} must clear the canvas top ${canvasTop.y}", p.bottomY > canvasTop.y)
+        assertEquals(-p.left.x, p.right.x, 1e-9)
+        assertTrue("panels do not overlap each other", p.right.x - p.left.x >= 0.95 - 1e-6)
+        assertTrue("panels pitched toward the eye (face downward), at most 30 deg", p.pitchDeg in 0.0..30.0)
+        val size = layout.volumeSizeM()
+        assertTrue("panels inside the volume width", p.halfSpanX <= size.x / 2)
+        assertTrue("panels inside the volume height", p.topY <= size.y / 2)
+        val bottom = layout.tableToWorld(0.0, -layout.d / 2, -0.05)
+        assertTrue("banner and ledge inside the volume height", bottom.y - SceneLayout.BANNER_DROP_M >= -size.y / 2)
+        val front = layout.tableToWorld(0.0, -layout.d / 2 - 0.04, 0.07)
+        assertTrue("volume depth ${size.z} encloses the near/front corner z=${front.z} (steep canvas must not be clipped)", front.z < size.z / 2)
+        assertTrue("volume width within the 2.16 m PICO limit", size.x <= 2.16 + 1e-6)
+        assertTrue("volume height ${size.y} within the 2.16 m PICO limit (no clipping)", size.y <= 2.16 + 1e-6)
     }
 }

@@ -96,12 +96,18 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
         val base = layout.tableToWorld(0.0, 0.0)
         table.transform().setPosition(Vector3(base.x.toFloat(), base.y.toFloat(), base.z.toFloat()))
         // EulerAngles are degrees (pitch about X); right-handed, -z away from the user: +pitch raises the far (north) edge.
-        table.transform().setEulerAngles(EulerAngles(Dimensions.Table.TILT_DEG.toFloat(), 0f, 0f))
+        // Easel: 80 deg from horizontal, so the canvas is near-vertical, leans back a little and faces the user.
+        table.transform().setEulerAngles(EulerAngles(Dimensions.Easel.TILT_DEG, 0f, 0f))
         root.addChild(table)
         table.addChild(box(ChartPalette.BEZEL, Vector3(t.WIDTH_M + 2 * t.BEZEL_M, t.THICKNESS_M, t.DEPTH_M + 2 * t.BEZEL_M)).also {
             it.transform().setPosition(Vector3(0f, -t.THICKNESS_M / 2, 0f))
         })
         table.addChild(box(ChartPalette.ABYSS, Vector3(t.WIDTH_M, 0.002f, t.DEPTH_M)).also { it.transform().setPosition(Vector3(0f, 0.001f, 0f)) })
+        // Easel ledge under the canvas' lower edge (no CollisionComponent, so it never takes part in hit-testing).
+        val e = Dimensions.Easel
+        table.addChild(box(ChartPalette.BEZEL, Vector3(t.WIDTH_M + 2 * t.BEZEL_M, e.LEDGE_DEPTH_M, e.LEDGE_THICKNESS_M)).also {
+            it.transform().setPosition(Vector3(0f, e.LEDGE_DEPTH_M / 2 - t.THICKNESS_M, t.DEPTH_M / 2 + t.BEZEL_M + e.LEDGE_THICKNESS_M / 2))
+        })
 
         for (z in b.zones) {
             val argb = if (z.sovereign == "United Kingdom") ChartPalette.ZONE_UK else ChartPalette.ZONE_FR

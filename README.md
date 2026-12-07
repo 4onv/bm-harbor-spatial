@@ -1,7 +1,7 @@
 # BM Harbor Spatial
 
 A native **PICO OS 6** spatial app (Kotlin, PICO Spatial SDK 6.3.4) built by **Association Berry-Mappemonde** for the PICO spatial hackathon.
-A tilted holographic chart table shows the NAVIGUIDE 2027 expedition corridor (La Rochelle → Marigot). Point and pinch a harbour beacon
+A holographic chart canvas on an easel shows the NAVIGUIDE 2027 expedition corridor (La Rochelle → Marigot). Point and pinch a harbour beacon
 and the table zooms from corridor scale to harbour scale and explains, in 3D, **why a port-of-entry record is or is not ready** for the
 harbour call: route stop vs official record, the gap in km, the source age, and the EEZ (Marine Regions v12) each point falls in.
 
@@ -39,8 +39,8 @@ Live data: **Ajaccio → READY** (0.8 km, 102 days, same EEZ 5677); **Marigot �
 
 ## Jury flow on the PICO OS 6 emulator (≤ 3 minutes, ~2 minutes in practice)
 
-1. Launch **BM Harbor Spatial**. The chart table appears ~1.1 m ahead, tilted 35° (lectern-style), with the cyan corridor and two beacons:
-   `Ajaccio · READY` (green) and `Marigot · BLOCKED` (red). The safety banner sits under the table.
+1. Launch **BM Harbor Spatial**. The chart canvas appears ~1.1 m ahead on an easel (80° from horizontal, near-vertical, centre at 1.30 m, facing you), with the cyan corridor and two beacons (the evidence panels appear above the canvas once a harbour is selected):
+   `Ajaccio · READY` (green) and `Marigot · BLOCKED` (red). The safety banner sits under the canvas.
 2. Point at the Ajaccio beacon and pinch / click. The table zooms (1.4 s, ease-in-out) to harbour scale: route stop, official record,
    gap vector `0.8 km`, uncertainty halo, France EEZ outline.
 3. Two panels rise above the harbour: **Official sources & EEZ** (record, MRGID 5677, source date, `1 other record hidden: not validated.`)

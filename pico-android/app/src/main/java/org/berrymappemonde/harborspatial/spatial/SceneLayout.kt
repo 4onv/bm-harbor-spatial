@@ -16,66 +16,70 @@ data class V3(val x: Double, val y: Double, val z: Double)
 
 /**
  * Pure placement maths (no PICO import, unit-tested). All inputs are token metres.
- * The volume centre is assumed at eye height, `ASSUMED_VOLUME_DISTANCE_M` in front of the user, so the table sits
- * at (height_m - eye_height_m) and (volume distance - distance_m) relative to it, i.e. table centre z = ASSUMED_VOLUME_DISTANCE_M - Table.DISTANCE_M.
+ * The volume centre is assumed at eye height, `ASSUMED_VOLUME_DISTANCE_M` in front of the user, so the canvas centre sits
+ * at (Easel.CENTER_HEIGHT_M - eye_height_m) and (volume distance - Table.DISTANCE_M) relative to it, i.e. canvas centre z = ASSUMED_VOLUME_DISTANCE_M - Table.DISTANCE_M.
  * Calibrated on the PICO OS 6 emulator (PICO Emulator 6.3.0, PICO OS 0.11.53, Spatial SDK 6.3.4, 2026-12-06): `1.0f.metersToDp = 1250.0.dp`;
- * with ASSUMED_VOLUME_DISTANCE_M = 1.1 the table is whole in the volume at arm's reach. Value kept at 1.1 (no change needed).
- * Table tilt is `Dimensions.Table.TILT_DEG` (35°, lectern-style, raised from the 22° token so the chart face is readable
- * from a standing/seated eye-height gaze looking straight ahead; beacons, route and surface labels follow the table transform).
+ * ASSUMED_VOLUME_DISTANCE_M = 1.1 kept (no change needed).
+ *
+ * The map is a canvas on an easel: `Dimensions.Easel.TILT_DEG` (80°) from horizontal, so it is near-vertical, leans back a little
+ * and faces the user. Its centre is at `Easel.CENTER_HEIGHT_M` (1.30 m: between chest and eye height for the 1.52 m eye height token),
+ * so for a straight-ahead gaze at 1.1 m the canvas spans about 0.8 m to 1.8 m (about -34° to +16° of gaze elevation).
+ * The two evidence panels sit side by side directly above the canvas' top edge (the PICO volume cannot be wider than about 2.16 m,
+ * and the 1.6 m canvas leaves no room beside it), pitched toward the eye; none of them overlaps the canvas. Beacons, route and
+ * surface labels are children of the canvas transform.
  */
 class SceneLayout(bundle: Bundle) {
     val w = Dimensions.Table.WIDTH_M.toDouble()
     val d = Dimensions.Table.DEPTH_M.toDouble()
-    val tilt = Math.toRadians(Dimensions.Table.TILT_DEG.toDouble())
+    val tiltDeg = Dimensions.Easel.TILT_DEG.toDouble()
+    val tilt = Math.toRadians(tiltDeg)
     val tableCenter = V3(
         0.0,
-        (Dimensions.Table.HEIGHT_M - Dimensions.Camera.EYE_HEIGHT_M).toDouble(),
+        (Dimensions.Easel.CENTER_HEIGHT_M - Dimensions.Camera.EYE_HEIGHT_M).toDouble(),
         ASSUMED_VOLUME_DISTANCE_M - Dimensions.Table.DISTANCE_M,
     )
     val overview: View = Projection.viewFromBbox(bundle.corridor.overviewView.bbox, w, d)
     val views: Map<String, View> = bundle.escales.associate { it.id to Projection.viewFromBbox(it.harbourView.bbox, w, d, SHIFT_NEAR) }
     val beaconTopM = (Dimensions.Beacon.HEIGHT_M + Dimensions.Beacon.RADIUS_M * 1.25f).toDouble()
 
-    /** Table frame (x east, y north on the surface, h along the normal) to volume space. Far edge (+y) is raised. */
+    /** Canvas frame (x east, y up the canvas, h along the normal) to volume space. Top edge (+y) is raised and leans back. */
     fun tableToWorld(x: Double, y: Double, h: Double = 0.0): V3 = V3(
         tableCenter.x + x,
         tableCenter.y + y * sin(tilt) + h * cos(tilt),
         tableCenter.z - y * cos(tilt) + h * sin(tilt),
     )
 
-    /** Highest point (volume y) of the halo rings, record marker and beacon of an escale at its harbour scale. */
-    fun placeTopY(e: Escale): Double {
-        val v = views.getValue(e.id)
-        val rec = e.primaryRecord
-        var top = tableToWorld(0.0, Projection.toLocal(v, Projection.merc(e.routeStop.lon, e.routeStop.lat)).y, beaconTopM).y
-        if (rec != null) {
-            val c = Projection.toLocal(v, Projection.merc(rec.lon, rec.lat))
-            val r = Projection.metresToMerc(e.uncertaintyProfile.sigmaXyM.max, rec.lat) * v.s
-            val haloFarY = minOf(c.y + r, d / 2) // rings are clipped to the table edge
-            top = max(top, tableToWorld(0.0, haloFarY, HALO_THICKNESS_M).y)
-            top = max(top, tableToWorld(0.0, c.y, MARKER_TOP_M).y)
-        }
-        return top
-    }
+    /** Unit normal of the canvas face (towards the user: +z). */
+    fun canvasNormal(): V3 = V3(0.0, cos(tilt), sin(tilt))
 
-    data class PanelPlacement(val left: V3, val right: V3, val bottomY: Double, val clearance: Double)
+    /** Panel centres in volume space (side by side above the canvas' top edge), pitched toward the eye. */
+    data class PanelPlacement(val left: V3, val right: V3, val pitchDeg: Double, val bottomY: Double, val topY: Double, val halfSpanX: Double)
 
-    fun panelPlacement(e: Escale): PanelPlacement {
-        val bottom = placeTopY(e) + Dimensions.Panel.CLEARANCE_ABOVE_HALO_M
-        val cy = bottom + Dimensions.Panel.HEIGHT_M / 2
-        val z = tableCenter.z - Dimensions.Panel.BACK_OFFSET_M
+    val panels: PanelPlacement = run {
+        val top = tableToWorld(0.0, d / 2 + Dimensions.Table.BEZEL_M)
+        val bottom = top.y + Dimensions.Easel.PANEL_GAP_ABOVE_CANVAS_M
+        val cy = bottom + Dimensions.Easel.PANEL_BUDGET_HEIGHT_M / 2
         val dx = (Dimensions.Panel.WIDTH_M + Dimensions.Panel.GAP_M) / 2.0
-        return PanelPlacement(V3(-dx, cy, z), V3(dx, cy, z), bottom, bottom - placeTopY(e))
+        PanelPlacement(
+            V3(-dx, cy, top.z), V3(dx, cy, top.z),
+            Dimensions.Easel.PANEL_PITCH_DEG.toDouble(), bottom, bottom + Dimensions.Easel.PANEL_BUDGET_HEIGHT_M, dx + Dimensions.Panel.WIDTH_M / 2.0,
+        )
     }
 
-    /** Volume size (metres) enclosing the table, panels and banner, centred on the volume origin. */
-    fun volumeSizeM(escales: List<Escale>): V3 {
-        val tops = escales.map { panelPlacement(it).bottomY + Dimensions.Panel.HEIGHT_M }
-        val nearEdge = tableToWorld(0.0, -d / 2, -Dimensions.Table.THICKNESS_M.toDouble())
+    /** Volume size (metres) enclosing the canvas, ledge, panels and banner, centred on the volume origin. */
+    fun volumeSizeM(): V3 {
+        val bezel = Dimensions.Table.BEZEL_M
+        val ledge = Dimensions.Easel.LEDGE_DEPTH_M.toDouble()
+        val thick = Dimensions.Table.THICKNESS_M.toDouble()
+        // Corners of the canvas box (bezel included) from its back (h = -thickness) to the front of the ledge (h = +ledge depth).
+        val ys = listOf(-d / 2 - bezel, d / 2 + bezel)
+        val hs = listOf(-thick, ledge)
+        val corners = ys.flatMap { y -> hs.map { h -> tableToWorld(0.0, y, h) } }
+        val nearEdge = tableToWorld(0.0, -d / 2 - bezel, -thick)
         val bottom = nearEdge.y - BANNER_DROP_M - 0.1
-        val halfH = max(abs(bottom), tops.maxOf { abs(it) }) + 0.05
-        val halfW = max(w / 2 + Dimensions.Table.BEZEL_M, Dimensions.Panel.WIDTH_M + Dimensions.Panel.GAP_M / 2.0) + 0.05
-        val halfD = max(abs(nearEdge.z), abs(tableToWorld(0.0, d / 2).z)) + 0.1
+        val halfH = max(abs(bottom), abs(panels.topY)) + 0.05
+        val halfW = max(w / 2 + bezel, panels.halfSpanX) + 0.05
+        val halfD = max(corners.maxOf { abs(it.z) }, abs(panels.left.z)) + 0.15
         return V3(2 * halfW, 2 * halfH, 2 * halfD)
     }
 
