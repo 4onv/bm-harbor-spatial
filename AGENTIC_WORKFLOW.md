@@ -85,6 +85,7 @@ Fixes made:
 
 Emulator step (MacBook Air M2, 2026-12-06): `pico-cli` 1.0.0, PICO Emulator 6.3.0 (PICO OS 0.11.53, runtime SpatialSDK 6.3.4), `1.0f.metersToDp = 1250.0.dp`,
 `ASSUMED_VOLUME_DISTANCE_M = 1.1` confirmed (table ~1.1 m, tilted 22°; Ajaccio READY and Marigot BLOCKED panels fully visible above the halo, no overlap, no clipping).
+Later, `dimensions.table.tilt_deg` was raised from 22° to 35° (lectern-style) so the chart face is readable from a standing or seated eye-height gaze looking straight ahead; beacons, route and surface labels follow the table transform. `1.0f.metersToDp` is unchanged.
 Emulator tips: `adb exec-out screencap` is black (spatial app); use `pico-cli capture screenshot -o x.png` (the plain form captures the app volume composited in the room);
 select with `pico-cli emulator input tap --source controller --hand right --x <0..1> --y <0..1>` and wait ~30 s for the render; first cold launch may ANR, relaunch with `pico-cli app launch`.
 

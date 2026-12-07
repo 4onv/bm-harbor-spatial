@@ -228,7 +228,7 @@
     "table": {
       "distance_m": 1.1,
       "height_m": 0.9,
-      "tilt_deg": 22,
+      "tilt_deg": 35,
       "width_m": 1.6,
       "depth_m": 1.0,
       "bezel_m": 0.04,

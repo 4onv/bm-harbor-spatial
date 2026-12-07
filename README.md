@@ -39,7 +39,7 @@ Live data: **Ajaccio → READY** (0.8 km, 102 days, same EEZ 5677); **Marigot �
 
 ## Jury flow on the PICO OS 6 emulator (≤ 3 minutes, ~2 minutes in practice)
 
-1. Launch **BM Harbor Spatial**. The chart table appears ~1.1 m ahead, tilted 22°, with the cyan corridor and two beacons:
+1. Launch **BM Harbor Spatial**. The chart table appears ~1.1 m ahead, tilted 35° (lectern-style), with the cyan corridor and two beacons:
    `Ajaccio · READY` (green) and `Marigot · BLOCKED` (red). The safety banner sits under the table.
 2. Point at the Ajaccio beacon and pinch / click. The table zooms (1.4 s, ease-in-out) to harbour scale: route stop, official record,
    gap vector `0.8 km`, uncertainty halo, France EEZ outline.

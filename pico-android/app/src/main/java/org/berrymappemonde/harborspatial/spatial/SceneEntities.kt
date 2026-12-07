@@ -44,6 +44,9 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
     private val markers = ArrayList<Marker>()
     private val beaconByEntity = HashMap<Entity, String>()
 
+    /** Parent a SpatialView attachment to the table so it rides the lectern tilt (table-local x east, y normal, -z north). */
+    fun attachOnTable(entity: Entity) { table.addChild(entity) }
+
     fun escaleFor(hit: Entity?): String? {
         var e = hit
         while (e != null) {

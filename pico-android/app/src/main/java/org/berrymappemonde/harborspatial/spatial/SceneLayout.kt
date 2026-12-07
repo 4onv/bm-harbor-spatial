@@ -19,8 +19,9 @@ data class V3(val x: Double, val y: Double, val z: Double)
  * The volume centre is assumed at eye height, `ASSUMED_VOLUME_DISTANCE_M` in front of the user, so the table sits
  * at (height_m - eye_height_m) and (volume distance - distance_m) relative to it, i.e. table centre z = ASSUMED_VOLUME_DISTANCE_M - Table.DISTANCE_M.
  * Calibrated on the PICO OS 6 emulator (PICO Emulator 6.3.0, PICO OS 0.11.53, Spatial SDK 6.3.4, 2026-12-06): `1.0f.metersToDp = 1250.0.dp`;
- * with ASSUMED_VOLUME_DISTANCE_M = 1.1 the table is whole in the volume at arm's reach, tilted 22 deg, and in both harbour views the two
- * panels are fully visible above the halo, side by side, not overlapping and not clipped. Value kept at 1.1 (no change needed).
+ * with ASSUMED_VOLUME_DISTANCE_M = 1.1 the table is whole in the volume at arm's reach. Value kept at 1.1 (no change needed).
+ * Table tilt is `Dimensions.Table.TILT_DEG` (35°, lectern-style, raised from the 22° token so the chart face is readable
+ * from a standing/seated eye-height gaze looking straight ahead; beacons, route and surface labels follow the table transform).
  */
 class SceneLayout(bundle: Bundle) {
     val w = Dimensions.Table.WIDTH_M.toDouble()
