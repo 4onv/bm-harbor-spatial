@@ -99,7 +99,7 @@ SOURCES = [
      "file": FILES["eez"], "licence": "CC-BY-4.0",
      "attribution": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Marine Regions, https://www.marineregions.org/. CC-BY 4.0."},
     {"id": "bi-port-records", "title": "Blue Intelligence port-of-entry records (places-v1 world/port)", "repo": "https://github.com/Berry-Mappemonde/blue-intelligence-936da9fb",
-     "file": FILES["ports"], "licence": "MIT", "attribution": "Clement Filisetti and Association Berry-Mappemonde"},
+     "file": FILES["ports"], "licence": "MIT", "attribution": "Association Berry-Mappemonde"},
     {"id": "navimap-ground-quality", "title": "NaviMap-Ground source quality profiles", "repo": "https://github.com/Berry-Mappemonde/NaviMap-Ground",
      "file": FILES["source_quality"], "licence": "MIT OR Apache-2.0", "attribution": "Berry-Mappemonde / NaviMap Ground (labels translated to English)"},
     {"id": "naviguide-simulator-style", "title": "NAVIGUIDE simulator chart look", "repo": "https://github.com/Berry-Mappemonde/NAVIGUIDE",
