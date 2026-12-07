@@ -25,7 +25,7 @@ fun mainApp(scope: SpatialAppScope) =
                 val context = LocalContext.current
                 val size = remember {
                     when (val r = LocalBundleLoader.load(context)) {
-                        is BundleLoadResult.Ok -> SceneLayout(r.data.bundle).volumeSizeM(r.data.bundle.escales)
+                        is BundleLoadResult.Ok -> SceneLayout(r.data.bundle).volumeSizeM()
                         is BundleLoadResult.Failed -> null
                     }
                 }

@@ -16,6 +16,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.TransformComponent
+import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
@@ -30,7 +31,7 @@ import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 private const val TAG = "HarborSpatial"
 private val LABEL_IDS = listOf("label_ajaccio", "label_marigot", "label_gap", "label_border", "panel_left", "panel_right", "banner")
 
-/** Tilted chart table in a volumetric container: corridor, beacons, animated corridor -> harbour zoom, 3D panels. */
+/** Chart canvas on an easel in a volumetric container: corridor, beacons, animated corridor -> harbour zoom, 3D panels above the canvas. */
 @Composable
 fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -102,8 +103,11 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     }
 }
 
-private fun Entity.place(p: V3, show: Boolean) {
-    components.get<TransformComponent>()?.setPosition(Vector3(p.x.toFloat(), p.y.toFloat(), p.z.toFloat()))
+private fun Entity.place(p: V3, show: Boolean, pitchDeg: Double = 0.0) {
+    components.get<TransformComponent>()?.apply {
+        setPosition(Vector3(p.x.toFloat(), p.y.toFloat(), p.z.toFloat()))
+        setEulerAngles(EulerAngles(pitchDeg.toFloat(), 0f, 0f)) // +pitch turns the face downward, toward the eye
+    }
     enabled = show
 }
 
@@ -133,9 +137,9 @@ private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: 
         }
         crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.placeOnTable(it.x + 0.16, it.y, 0.03, true) }
             ?: a["label_border"]?.placeOnTable(0.0, 0.0, 0.0, false)
-        val pp = layout.panelPlacement(esc)
-        a["panel_left"]?.place(pp.left, true)
-        a["panel_right"]?.place(pp.right, true)
+        val pp = layout.panels
+        a["panel_left"]?.place(pp.left, true, pp.pitchDeg)
+        a["panel_right"]?.place(pp.right, true, pp.pitchDeg)
     } else {
         listOf("label_gap", "label_border").forEach { a[it]?.placeOnTable(0.0, 0.0, 0.0, false) }
         listOf("panel_left", "panel_right").forEach { a[it]?.place(V3(0.0, 0.0, 0.0), false) }
