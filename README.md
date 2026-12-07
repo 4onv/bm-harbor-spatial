@@ -39,12 +39,12 @@ Live data: **Ajaccio → READY** (0.8 km, 102 days, same EEZ 5677); **Marigot �
 
 ## Jury flow on the PICO OS 6 emulator (≤ 3 minutes, ~2 minutes in practice)
 
-1. Launch **BM Harbor Spatial**. The chart canvas appears ~1.1 m ahead on an easel (80° from horizontal, near-vertical, centre at 1.30 m, facing you), with the cyan corridor and two beacons (the evidence panels appear in front of the canvas, at about eye height, once a harbour is selected):
+1. Launch **BM Harbor Spatial**. The chart canvas appears ~1.1 m ahead on an easel (80° from horizontal, near-vertical, centre at 1.30 m, facing you), with the cyan corridor and two beacons (one detail panel appears in front of the canvas, at about eye height, once a harbour is selected):
    `Ajaccio · READY` (green) and `Marigot · BLOCKED` (red). The safety banner sits under the canvas.
 2. Point at the Ajaccio beacon and pinch / click. The table zooms (1.4 s, ease-in-out) to harbour scale: route stop, official record,
    gap vector `0.8 km`, uncertainty halo, France EEZ outline.
-3. Two panels rise above the harbour: **Official sources & EEZ** (record, MRGID 5677, source date, `1 other record hidden: not validated.`)
-   and **Spatial diagnosis** (READY, reasons, thresholds). Panel bottoms clear the halo by 0.15 m.
+3. ONE detail panel (1.0 × 0.92 m, 0.78 m from the eye, 0.5 m to the right and turned toward you; the harbour is shifted left to stay visible) merges the former two:
+   port name + status badge on top, then two collapsible sections, **Spatial diagnosis** (open by default: gap, source age, zone match, reasons, NaviMap-Ground) and **Official sources & clearance** (record, MRGID 5677, source date, `1 other record hidden: not validated.`), then a large **← Back to overview** button. Texts are English or French according to the device language (`res/values`, `res/values-fr`).
 4. Press **Back to overview**, then select Marigot: zone mismatch, `12.9 km` gap, the FR / UK (Saint-Martin / Anguilla) border highlighted,
    verdict BLOCKED with the two reasons.
 5. Optional: show `adb logcat -s HarborSpatial` for the `1.0f.metersToDp` line and airplane mode to prove offline.

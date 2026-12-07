@@ -11,7 +11,12 @@ import org.berrymappemonde.harborspatial.domain.EvaluatorInput
 import org.berrymappemonde.harborspatial.domain.HarborEvaluator
 import org.berrymappemonde.harborspatial.domain.ReasonCode
 import org.berrymappemonde.harborspatial.domain.Verdict
+import org.berrymappemonde.harborspatial.geo.Projection
 import org.berrymappemonde.harborspatial.spatial.SceneLayout
+import org.berrymappemonde.harborspatial.spatial.formatDate
+import org.berrymappemonde.harborspatial.spatial.panelLocale
+import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
+import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -114,34 +119,104 @@ class BundleEscalesTest {
     }
 
     @Test
-    fun panelsSitAtEyeLevelInFrontOfTheCanvasAndStayInsideTheVolume() {
+    fun oneMergedDetailPanelSitsAtEyeLevelInFrontOfTheCanvasAndStaysInsideTheVolume() {
         val layout = SceneLayout(loaded.bundle)
-        val p = layout.panels
-        assertEquals(-p.left.x, p.right.x, 1e-9)
-        assertTrue("panels do not overlap each other", p.right.x - p.left.x >= 0.80 - 1e-6)
-        assertTrue("panels pitched toward the eye, at most 15 deg", p.pitchDeg in 0.0..15.0)
-        val centreHeight = p.left.y + 1.52
-        assertEquals(1.48, centreHeight, 1e-6)
-        assertTrue("panel centre $centreHeight m is near eye height (1.52 m), not far above it", centreHeight in 1.35..1.52)
+        val p = layout.panel
+        assertTrue("panel width ${p.widthM} m is 1.0..1.1 m", p.widthM in 1.0..1.1)
+        val centreHeight = p.centre.y + 1.52
+        assertTrue("panel centre $centreHeight m is eye height (1.45..1.50 m)", centreHeight in 1.45 - 1e-6..1.50 + 1e-6)
+        assertTrue("reading distance ${p.readingDistanceM} m is 0.75..0.80", p.readingDistanceM in 0.75 - 1e-6..0.80 + 1e-6)
+        assertTrue("panel pitched toward the eye, at most 15 deg", p.pitchDeg in 0.0..15.0)
+        assertTrue("panel to the right turns toward the eye (negative yaw), at most 45 deg: ${p.yawDeg}", p.yawDeg in -45.0..0.0)
+        assertEquals("1:1 texture, no entity downscale (hit-testing)", 1.0, p.scale, 1e-9)
         val canvas = layout.tableToWorld(0.0, 0.0)
-        assertTrue("panels sit in front of the canvas (closer to the user): panel z=${p.left.z} canvas z=${canvas.z}", p.left.z > canvas.z + 0.15)
-        val readingDistance = SceneLayout.ASSUMED_VOLUME_DISTANCE_M - p.left.z
-        assertTrue("reading distance $readingDistance m is comfortable (0.6..1.0)", readingDistance in 0.6..1.0)
-        val up = Math.toDegrees(kotlin.math.atan2(p.topY, readingDistance))
-        val down = Math.toDegrees(kotlin.math.atan2(p.bottomY, readingDistance))
-        assertTrue("panel top elevation $up is near eye level, not +26..+36", up in 0.0..25.0)
-        assertTrue("panel bottom elevation $down", down in -30.0..5.0)
-        assertEquals(1.0, p.scale, 1e-9)
+        assertTrue("panel sits in front of the canvas: panel z=${p.centre.z} canvas z=${canvas.z}", p.centre.z > canvas.z + 0.15)
+        val up = Math.toDegrees(kotlin.math.atan2(p.topY, p.readingDistanceM))
+        val down = Math.toDegrees(kotlin.math.atan2(p.bottomY, p.readingDistanceM))
+        assertTrue("panel top elevation $up", up in 0.0..28.0)
+        assertTrue("panel bottom elevation $down", down in -35.0..0.0)
+        // It must not hide the canvas: the harbour focus (canvas centre shifted left) stays clear of the panel's left edge,
+        // seen from the eye (volume origin) with the panel closer than the canvas.
+        val eyeToCanvas = SceneLayout.ASSUMED_VOLUME_DISTANCE_M - canvas.z
+        val focusAngle = (-Dimensions.Easel.FOCUS_SHIFT_LEFT_M) / eyeToCanvas
+        val leftZ = p.centre.z + (p.widthM / 2) * kotlin.math.sin(Math.toRadians(p.yawDeg))
+        val panelLeftAngle = p.minX / (SceneLayout.ASSUMED_VOLUME_DISTANCE_M - leftZ)
+        assertTrue("harbour focus (angle $focusAngle) left of the panel edge (angle $panelLeftAngle)", focusAngle + 0.1 < panelLeftAngle)
+        assertTrue("panel covers less than the canvas's full width: left edge ${p.minX} m", p.minX > -0.1)
         val size = layout.volumeSizeM()
-        assertTrue("panels inside the volume width", p.halfSpanX <= size.x / 2)
-        assertTrue("panels inside the volume height", p.topY <= size.y / 2)
-        assertTrue("volume depth ${size.z} encloses the panels at z=${p.left.z}", p.left.z <= size.z / 2)
+        assertTrue("panel inside the volume width", p.maxX <= size.x / 2 && p.minX >= -size.x / 2)
+        assertTrue("panel inside the volume height", p.topY <= size.y / 2 && p.bottomY >= -size.y / 2)
+        assertTrue("volume depth ${size.z} encloses the panel (|z| ${p.maxAbsZ})", p.maxAbsZ <= size.z / 2)
         val front = layout.tableToWorld(0.0, -layout.d / 2 - 0.04, 0.07)
         assertTrue("volume depth ${size.z} encloses the near/front corner z=${front.z} (steep canvas must not be clipped)", front.z < size.z / 2)
         val bottom = layout.tableToWorld(0.0, -layout.d / 2, -0.05)
         assertTrue("banner and ledge inside the volume height", bottom.y - SceneLayout.BANNER_DROP_M >= -size.y / 2)
-        assertTrue("volume width within the 2.16 m PICO limit", size.x <= 2.16 + 1e-6)
+        assertTrue("volume width ${size.x} within the 2.16 m PICO limit", size.x <= 2.16 + 1e-6)
         assertTrue("volume height ${size.y} within the 2.16 m PICO limit (no clipping)", size.y <= 2.16 + 1e-6)
         assertTrue("volume depth ${size.z} within the 2.16 m PICO limit", size.z <= 2.16 + 1e-6)
+    }
+
+    @Test
+    fun panelTextIsAtLeast1_6TimesLargerThanThePreviousTwoPanels() {
+        val previousEffective = 1.25 // previous PanelDensity font scale
+        assertTrue("text scale ${Dimensions.Easel.PANEL_TEXT_SCALE} >= 1.6x the previous ${previousEffective}", Dimensions.Easel.PANEL_TEXT_SCALE / previousEffective >= 1.6)
+        // Panel size in dp (1250 dp/m) and the body line length it allows (about 0.55 em per character).
+        val widthDp = Dimensions.Easel.PANEL_WIDTH_M * 1250
+        val bodyDp = HarborTokens.TypeScale.SpatialPx.Body.SIZE * Dimensions.Easel.PANEL_TEXT_SCALE
+        val chars = widthDp / (bodyDp * 0.55)
+        assertTrue("about $chars characters per body line must be at least 50", chars >= 50)
+    }
+
+    @Test
+    fun harbourViewsAreShiftedLeftBesideThePanelAndTheOverviewIsNot() {
+        val layout = SceneLayout(loaded.bundle)
+        for (e in loaded.bundle.escales) {
+            val plain = Projection.viewFromBbox(e.harbourView.bbox, layout.w, layout.d, SceneLayout.SHIFT_NEAR)
+            val shifted = layout.views.getValue(e.id)
+            assertEquals(plain.s, shifted.s, 1e-9)
+            assertEquals(plain.cy, shifted.cy, 1e-9)
+            // the harbour centre lands FOCUS_SHIFT_LEFT_M to the left of the canvas centre
+            val x = (((plain.cx) - shifted.cx) * shifted.s)
+            assertEquals(Dimensions.Easel.FOCUS_SHIFT_LEFT_M.toDouble(), -x, 1e-9)
+        }
+        assertEquals(Projection.viewFromBbox(loaded.bundle.corridor.overviewView.bbox, layout.w, layout.d), layout.overview)
+    }
+
+    @Test
+    fun englishAndFrenchStringsHaveTheSameKeysAndPlaceholders() {
+        fun parse(path: String): Map<String, String> {
+            val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(java.io.File(path))
+            val out = linkedMapOf<String, String>()
+            val strings = doc.getElementsByTagName("string")
+            for (i in 0 until strings.length) out["string:" + strings.item(i).attributes.getNamedItem("name").nodeValue] = strings.item(i).textContent
+            val plurals = doc.getElementsByTagName("plurals")
+            for (i in 0 until plurals.length) {
+                val n = plurals.item(i)
+                val items = n.childNodes
+                for (j in 0 until items.length) {
+                    val it = items.item(j)
+                    if (it.nodeName == "item") out["plurals:" + n.attributes.getNamedItem("name").nodeValue + ":" + it.attributes.getNamedItem("quantity").nodeValue] = it.textContent
+                }
+            }
+            return out
+        }
+        val en = parse("src/main/res/values/strings.xml")
+        val fr = parse("src/main/res/values-fr/strings.xml")
+        assertEquals("same keys", en.keys, fr.keys)
+        val ph = Regex("%\\d+\\$[sd]")
+        for ((k, v) in en) assertEquals("placeholders of $k", ph.findAll(v).map { it.value }.sorted().toList(), ph.findAll(fr.getValue(k)).map { it.value }.sorted().toList())
+        for ((k, v) in fr) assertTrue("FR string $k must not be empty", v.isNotBlank())
+        // One EN string per reason code, per verdict, with the evaluator wording unchanged.
+        val reasonKeys = ReasonCode.entries.map { "string:reason_" + it.name.lowercase() }
+        assertTrue("every ReasonCode has a string", en.keys.containsAll(reasonKeys))
+        for (r in ReasonCode.entries) assertEquals("EN wording of $r equals the evaluator label", r.label, en.getValue("string:reason_" + r.name.lowercase()))
+        for (v in listOf("ready", "needs_review", "blocked")) assertTrue(en.containsKey("string:verdict_$v"))
+    }
+
+    @Test
+    fun frenchDatesFollowTheLocaleAndEnglishKeepsTheUkStyle() {
+        assertEquals("26 Aug 2026", formatDate("2026-08-26", panelLocale("en")))
+        assertEquals("26 août 2026", formatDate("2026-08-26", panelLocale("fr")).replace("\u00a0", " "))
+        assertEquals("not-a-date", formatDate("not-a-date"))
     }
 }

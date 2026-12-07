@@ -5,6 +5,25 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
@@ -17,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
-import com.pico.spatial.ui.platform.metersToDp
 import java.net.URI
 import java.net.URLDecoder
 import java.time.OffsetDateTime
@@ -27,13 +45,16 @@ import java.util.Locale
 import org.berrymappemonde.harborspatial.data.Bundle
 import org.berrymappemonde.harborspatial.data.Escale
 import org.berrymappemonde.harborspatial.data.Zone
+import org.berrymappemonde.harborspatial.R
 import org.berrymappemonde.harborspatial.domain.Evaluation
+import org.berrymappemonde.harborspatial.domain.ReasonCode
 import org.berrymappemonde.harborspatial.domain.Verdict
 import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 
-// Same copy as spatial-workbench-web/src/ui/panels.tsx (ClearanceSection-faithful left panel).
+// One merged detail panel per port: same content and guards as the former left (sources) and right (diagnosis) panels
+// (spatial-workbench-web/src/ui/panels.tsx), now with EN and FR strings from res/values and res/values-fr.
 
 fun hostOf(url: String): String = runCatching { URI(url).host.removePrefix("www.") }.getOrDefault(url)
 
@@ -42,37 +63,57 @@ fun titleOf(url: String): String = runCatching {
     leaf.replace(Regex("[-_]+"), " ").replace(Regex("\\.\\w+$"), "").trim().replaceFirstChar { it.uppercase() }.ifEmpty { hostOf(url) }
 }.getOrDefault(hostOf(url))
 
-fun formatDate(iso: String): String = runCatching {
+/** English keeps the UK style ("26 Aug 2026"); French follows the device locale ("26 août 2026"). */
+fun panelLocale(language: String): Locale = if (language == "fr") Locale.FRANCE else Locale.UK
+
+fun formatDate(iso: String, locale: Locale = Locale.UK): String = runCatching {
     val d = if (iso.length == 10) java.time.LocalDate.parse(iso) else OffsetDateTime.parse(iso).withOffsetSameInstant(ZoneOffset.UTC).toLocalDate()
-    d.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.UK))
+    d.format(DateTimeFormatter.ofPattern("d MMM yyyy", locale))
 }.getOrDefault(iso)
 
-private fun band(value: Double?, review: Double, block: Double, unit: String): Pair<Verdict, String> = when {
-    value == null || value < 0 -> Verdict.NEEDS_REVIEW to "date invalid"
-    value > block -> Verdict.BLOCKED to "over ${block.toInt()} $unit"
-    value >= review -> Verdict.NEEDS_REVIEW to "${review.toInt()}–${block.toInt()} $unit"
-    else -> Verdict.READY to "under ${review.toInt()} $unit"
-}
+
+/** Localised badge text; the data code (Verdict.name) is never changed. */
+@Composable
+fun verdictLabel(v: Verdict): String = stringResource(
+    when (v) {
+        Verdict.READY -> R.string.verdict_ready
+        Verdict.NEEDS_REVIEW -> R.string.verdict_needs_review
+        Verdict.BLOCKED -> R.string.verdict_blocked
+    },
+)
 
 @Composable
-private fun PanelFrame(title: String, content: @Composable () -> Unit) {
-    Column(
-        Modifier.fillMaxSize()
-            .background(Harbor.panel, RoundedCornerShape(14.dp))
-            .border(1.dp, Harbor.line, RoundedCornerShape(14.dp))
-            .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        HText(title.uppercase(), Harbor.type.meta, Harbor.fg2)
-        content()
-    }
+fun reasonLabel(r: ReasonCode): String = stringResource(
+    when (r) {
+        ReasonCode.ZONE_MISMATCH -> R.string.reason_zone_mismatch
+        ReasonCode.GAP_OVER_LIMIT -> R.string.reason_gap_over_limit
+        ReasonCode.SOURCE_EXPIRED -> R.string.reason_source_expired
+        ReasonCode.NOT_VALIDATED -> R.string.reason_not_validated
+        ReasonCode.GAP_REVIEW -> R.string.reason_gap_review
+        ReasonCode.SOURCE_AGING -> R.string.reason_source_aging
+        ReasonCode.NO_OFFICIAL_RECORD -> R.string.reason_no_official_record
+        ReasonCode.SOURCE_DATE_INVALID -> R.string.reason_source_date_invalid
+    },
+)
+
+/** Same thresholds / bands as the web workbench; only the wording is localised. */
+@Composable
+private fun bandText(value: Double?, review: Double, block: Double, unit: String): Pair<Verdict, String> = when {
+    value == null || value < 0 -> Verdict.NEEDS_REVIEW to stringResource(R.string.band_date_invalid)
+    value > block -> Verdict.BLOCKED to stringResource(R.string.band_over, block.toInt(), unit)
+    value >= review -> Verdict.NEEDS_REVIEW to stringResource(R.string.band_range, review.toInt(), block.toInt(), unit)
+    else -> Verdict.READY to stringResource(R.string.band_under, review.toInt(), unit)
 }
+
+/** Panel scale: sizes in dp below are written for scale 1 and multiplied by this token (type is scaled through the panel density). */
+private val U: Float get() = Dimensions.Easel.PANEL_TEXT_SCALE
+private fun sp(v: Int): Dp = (v * U).dp
 
 @Composable
 fun VerdictChip(verdict: Verdict) {
     val c = Harbor.status(verdict)
-    Row(Modifier.background(c.copy(alpha = 0.14f), RoundedCornerShape(50)).border(1.dp, c, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 4.dp)) {
-        HText(verdict.name, Harbor.type.title, Harbor.statusFg(verdict))
+    Row(Modifier.background(c.copy(alpha = 0.14f), RoundedCornerShape(50)).border(2.dp, c, RoundedCornerShape(50)).padding(horizontal = sp(12), vertical = sp(4))) {
+        HText(verdictLabel(verdict), Harbor.type.title, Harbor.statusFg(verdict))
     }
 }
 
@@ -80,14 +121,14 @@ fun VerdictChip(verdict: Verdict) {
 fun BeaconLabel(e: Escale, ev: Evaluation, onSelect: () -> Unit) {
     // Also selectable as a native Button; the beacon itself is selectable through its collision shape.
     Button(onClick = onSelect, colors = ButtonDefaults.buttonColors(containerColor = Harbor.abyss, contentColor = Harbor.text)) {
-        HText("${e.name} · ${ev.verdict.name}", Harbor.type.title, Harbor.statusFg(ev.verdict))
+        HText("${e.name} · ${verdictLabel(ev.verdict)}", Harbor.type.title, Harbor.statusFg(ev.verdict))
     }
 }
 
 @Composable
 fun GapLabel(ev: Evaluation) {
     Row(Modifier.background(Harbor.abyss, RoundedCornerShape(50)).border(2.dp, Harbor.status(ev.verdict), RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp)) {
-        HText("${ev.gapKmDisplay} km", Harbor.type.panelTitle, Harbor.statusFg(ev.verdict))
+        HText(stringResource(R.string.value_km, ev.gapKmDisplay ?: "?"), Harbor.type.panelTitle, Harbor.statusFg(ev.verdict))
     }
 }
 
@@ -100,85 +141,154 @@ fun BorderLabel(text: String) {
 
 @Composable
 private fun ZoneLine(label: String, zone: Zone?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(sp(10))) {
         HText(label, Harbor.type.meta, Harbor.fg3)
-        HText(zone?.let { "${it.geoname} · ${it.sovereign} · MRGID ${it.mrgid}" + if (it.matchMethod == "nearest-boundary") " *" else "" } ?: "Unknown zone", Harbor.type.body, Harbor.fg)
+        HText(zone?.let { "${it.geoname} · ${it.sovereign} · MRGID ${it.mrgid}" + if (it.matchMethod == "nearest-boundary") " *" else "" } ?: stringResource(R.string.zone_unknown), Harbor.type.body, Harbor.fg)
     }
 }
 
 @Composable
-fun OfficialSourcesPanel(e: Escale) = PanelFrame("Official sources & EEZ") {
+private fun Metric(label: String, value: String, band: Pair<Verdict, String>) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(sp(12))) {
+        HText(label, Harbor.type.meta, Harbor.fg3)
+        HText(value, Harbor.type.title, Harbor.fg)
+        HText("${verdictLabel(band.first)} · ${band.second}", Harbor.type.meta, Harbor.statusFg(band.first))
+    }
+}
+
+@Composable
+private fun Card(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().background(Harbor.raised, RoundedCornerShape(sp(6))).padding(horizontal = sp(12), vertical = sp(8))) { content() }
+}
+
+/** Accordion header: a native Button with hover feedback, large enough to select from a distance. */
+@Composable
+private fun SectionHeader(title: String, open: Boolean, onToggle: () -> Unit) {
+    Button(
+        onClick = onToggle,
+        modifier = Modifier.fillMaxWidth().heightIn(min = sp(22)).spatialHoverEffect(),
+        colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
+    ) {
+        HText((if (open) "▾  " else "▸  ") + title, Harbor.type.title, Harbor.fg)
+    }
+}
+
+@Composable
+private fun DiagnosisSection(e: Escale, ev: Evaluation, bundle: Bundle) {
+    val th = bundle.thresholds
+    val km = stringResource(R.string.unit_km)
+    val days = stringResource(R.string.unit_days)
+    ev.gapKm?.let { Metric(stringResource(R.string.metric_gap), stringResource(R.string.value_km, ev.gapKmDisplay ?: "?"), bandText(it, th.reviewGapKm, th.blockGapKm, km)) }
+    if (e.primaryRecord != null) {
+        Metric(
+            stringResource(R.string.metric_source_age),
+            ev.ageDays?.let { stringResource(R.string.value_days, it) } ?: stringResource(R.string.value_invalid),
+            bandText(ev.ageDays?.toDouble(), th.reviewAgeDays, th.blockAgeDays, days),
+        )
+    }
+    val zm = ev.zoneMatch
+    HText(
+        stringResource(
+            R.string.zone_match_line,
+            stringResource(if (zm == null) R.string.not_available else if (zm) R.string.yes else R.string.no),
+            e.stopZone?.mrgid?.toString() ?: "?", if (zm == true) "=" else "≠", e.primaryRecord?.mrgid?.toString() ?: "?",
+        ),
+        Harbor.type.body, if (zm == true) Harbor.statusFg(Verdict.READY) else Harbor.statusFg(Verdict.BLOCKED),
+    )
+    if (ev.reasons.isEmpty()) HText(stringResource(R.string.no_reasons), Harbor.type.body, Harbor.fg2)
+    ev.reasons.forEach { HText("• " + reasonLabel(it), Harbor.type.body, Harbor.fg) }
+    bundle.navimapProfiles.profiles[e.uncertaintyProfile.id]?.let { p ->
+        Card {
+            HText(stringResource(R.string.navimap_header, p.label), Harbor.type.meta, Harbor.fg3)
+            HText(stringResource(R.string.navimap_sigma, p.sigmaXyM.typical.toInt(), p.sigmaXyM.min.toInt(), p.sigmaXyM.max.toInt(), p.s57.catzoc.toString(), p.s57.quapos.toString()), Harbor.type.body, Harbor.fg)
+            HText(stringResource(R.string.navimap_demo_note), Harbor.type.meta, Harbor.fg3)
+        }
+    }
+}
+
+@Composable
+private fun ClearanceSection(e: Escale, locale: Locale) {
     val rec = e.primaryRecord
-    HText("Clearance", Harbor.type.title, Harbor.fg)
     if (rec == null) {
-        HText("No official record is available for this escale.", Harbor.type.body, Harbor.fg2)
+        HText(stringResource(R.string.clearance_no_record), Harbor.type.body, Harbor.fg2)
     } else {
-        HText("Official port of entry · " + listOfNotNull(rec.name, rec.zoneName).joinToString(", "), Harbor.type.body, Harbor.fg2)
-        HText("Last checked ${formatDate(rec.extractedAt)}", Harbor.type.meta, Harbor.fg3)
+        HText(stringResource(R.string.clearance_port_of_entry, listOfNotNull(rec.name, rec.zoneName).joinToString(", ")), Harbor.type.body, Harbor.fg2)
+        HText(stringResource(R.string.clearance_last_checked, formatDate(rec.extractedAt, locale)), Harbor.type.meta, Harbor.fg3)
         val urls = rec.sourceUrls.filter { it.startsWith("http://") || it.startsWith("https://") }
         if (urls.isNotEmpty()) {
-            HText("Official sources for this port", Harbor.type.meta, Harbor.fg3)
+            HText(stringResource(R.string.clearance_sources), Harbor.type.meta, Harbor.fg3)
             urls.forEach { url ->
-                Column(Modifier.background(Harbor.raised, RoundedCornerShape(6.dp)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                Card {
                     HText(titleOf(url), Harbor.type.body, Harbor.fg)
                     HText(hostOf(url), Harbor.type.meta, Harbor.fg3) // shown as text, never fetched
                 }
             }
         }
     }
-    HText("EEZ: Flanders Marine Institute, Marine Regions v12, CC-BY 4.0", Harbor.type.meta, Harbor.fg3)
-    ZoneLine("Record", rec?.zone)
-    ZoneLine("Stop", e.stopZone)
+    HText(stringResource(R.string.eez_attribution), Harbor.type.meta, Harbor.fg3)
+    ZoneLine(stringResource(R.string.zone_record), rec?.zone)
+    ZoneLine(stringResource(R.string.zone_stop), e.stopZone)
     if (e.stopZone?.matchMethod == "nearest-boundary") {
-        HText("* nearest EEZ boundary: the stop falls on land in the simplified outline.", Harbor.type.meta, Harbor.fg3)
+        HText(stringResource(R.string.zone_nearest_boundary_note), Harbor.type.meta, Harbor.fg3)
     }
     if (e.hiddenRecords.isNotEmpty()) {
         val n = e.hiddenRecords.size
         val reasons = e.hiddenRecords.mapNotNull { it.hiddenReason }.distinct().joinToString(", ")
-        HText("$n other ${if (n == 1) "record" else "records"} hidden: $reasons.", Harbor.type.meta, Harbor.fg3)
+        HText(pluralStringResource(R.plurals.hidden_records, n, n, reasons), Harbor.type.meta, Harbor.fg3)
     }
 }
 
+/**
+ * The single detail panel of a port. Top: port name + status badge (+ reference date). Middle: two accordion sections, key diagnosis
+ * (open by default) then official sources and clearance (one tap to open); a vertical scroll is the fallback if a section is longer
+ * than the panel. Bottom: the large "Back to overview" button, always visible.
+ */
 @Composable
-private fun Metric(label: String, value: String, band: Pair<Verdict, String>) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        HText(label, Harbor.type.meta, Harbor.fg3)
-        HText(value, Harbor.type.title, Harbor.fg)
-        HText("${band.first.name} · ${band.second}", Harbor.type.meta, Harbor.statusFg(band.first))
-    }
-}
-
-@Composable
-fun SpatialDiagnosisPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) = PanelFrame("Spatial diagnosis") {
-    val th = bundle.thresholds
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        VerdictChip(ev.verdict)
-        HText("${e.name} · reference date ${formatDate(bundle.referenceDate)}", Harbor.type.meta, Harbor.fg3)
-    }
-    if (ev.reasons.isEmpty()) HText("No blocking or review reason.", Harbor.type.body, Harbor.fg2)
-    ev.reasons.forEach { HText("• ${it.label}", Harbor.type.body, Harbor.fg) }
-    ev.gapKm?.let { Metric("Gap", "${ev.gapKmDisplay} km", band(it, th.reviewGapKm, th.blockGapKm, "km")) }
-    if (e.primaryRecord != null) {
-        Metric("Source age", ev.ageDays?.let { "$it days" } ?: "invalid", band(ev.ageDays?.toDouble(), th.reviewAgeDays, th.blockAgeDays, "days"))
-    }
-    val zm = ev.zoneMatch
-    HText(
-        "Zone match  " + (if (zm == null) "n/a" else if (zm) "Yes" else "No") +
-            "   stop MRGID ${e.stopZone?.mrgid ?: "?"} ${if (zm == true) "=" else "≠"} record MRGID ${e.primaryRecord?.mrgid ?: "?"}",
-        Harbor.type.body, if (zm == true) Harbor.statusFg(Verdict.READY) else Harbor.statusFg(Verdict.BLOCKED),
-    )
-    bundle.navimapProfiles.profiles[e.uncertaintyProfile.id]?.let { p ->
-        Column(Modifier.background(Harbor.raised, RoundedCornerShape(6.dp)).padding(horizontal = 12.dp, vertical = 8.dp)) {
-            HText("NaviMap-Ground · ${p.label}", Harbor.type.meta, Harbor.fg3)
-            HText("σ ${p.sigmaXyM.typical.toInt()} m (${p.sigmaXyM.min.toInt()}–${p.sigmaXyM.max.toInt()} m)   CATZOC ${p.s57.catzoc}   QUAPOS ${p.s57.quapos}", Harbor.type.body, Harbor.fg)
-            HText("Demo assignment: drives the halo only, never the verdict.", Harbor.type.meta, Harbor.fg3)
-        }
-    }
-    Button(
-        onClick = onBack,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).spatialHoverEffect(),
-        colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
+fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
+    val language = LocalContext.current.resources.configuration.locales[0].language
+    val locale = panelLocale(language)
+    var open by remember(e.id) { mutableIntStateOf(0) } // 0 = diagnosis, 1 = clearance, -1 = both closed
+    Column(
+        Modifier.fillMaxSize()
+            .background(Harbor.panel, RoundedCornerShape(sp(10)))
+            .border(2.dp, Harbor.line, RoundedCornerShape(sp(10)))
+            .padding(horizontal = sp(14), vertical = sp(10)),
+        verticalArrangement = Arrangement.spacedBy(sp(8)),
     ) {
-        HText("← Back to overview", Harbor.type.body, Harbor.fg)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                HText(e.name, Harbor.type.panelTitle, Harbor.fg)
+                HText(stringResource(R.string.panel_reference_date, formatDate(bundle.referenceDate, locale)), Harbor.type.meta, Harbor.fg3)
+            }
+            Spacer(Modifier.width(sp(10)))
+            VerdictChip(ev.verdict)
+        }
+        val scroll = rememberScrollState()
+        Column(
+            Modifier.weight(1f).fillMaxWidth().clipToBounds()
+                .drawWithContent { // thin scrollbar, only when the open section is longer than the panel
+                    drawContent()
+                    val max = scroll.maxValue
+                    if (max > 0) {
+                        val h = size.height
+                        val barH = h * h / (h + max)
+                        drawRoundRect(Color(0xCCFFFFFF), Offset(size.width - 8.dp.toPx(), (h - barH) * scroll.value / max), Size(6.dp.toPx(), barH), CornerRadius(3.dp.toPx()))
+                    }
+                }
+                .verticalScroll(scroll),
+            verticalArrangement = Arrangement.spacedBy(sp(8)),
+        ) {
+            SectionHeader(stringResource(R.string.section_diagnosis), open == 0) { open = if (open == 0) -1 else 0 }
+            if (open == 0) DiagnosisSection(e, ev, bundle)
+            SectionHeader(stringResource(R.string.section_clearance), open == 1) { open = if (open == 1) -1 else 1 }
+            if (open == 1) ClearanceSection(e, locale)
+        }
+        Button(
+            onClick = onBack,
+            modifier = Modifier.fillMaxWidth().heightIn(min = sp(30)).spatialHoverEffect(),
+            colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
+        ) {
+            HText(stringResource(R.string.back_to_overview), Harbor.type.title, Harbor.fg)
+        }
     }
 }
