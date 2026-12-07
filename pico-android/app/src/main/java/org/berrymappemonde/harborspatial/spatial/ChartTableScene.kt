@@ -51,8 +51,8 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     // Runtime dp<->metre ratio, logged once for the emulator check (README "dp <-> metre verification").
     val oneMetreDp = 1.0f.metersToDp
     LaunchedEffect(Unit) { Log.i(TAG, "1.0f.metersToDp = $oneMetreDp") }
-    // Explicit world size (1.0 × 0.92 m) at the window density (1:1 texture, entity scale 1.0), so hit-testing lines up with the pixels.
-    // Type scaled by the PANEL_TEXT_SCALE token (2.5, i.e. 2.0x the previous 1.25) so the copy stays readable at 0.78 m.
+    // Explicit world size (1.20 × 0.80 m) at the window density (1:1 texture, entity scale 1.0), so hit-testing lines up with the pixels.
+    // Type scaled by the PANEL_TEXT_SCALE token (3.25, i.e. 1.3x the previous 2.5) so the copy stays readable above the canvas.
     val baseDensity = LocalDensity.current
     val panelDensity = Density(baseDensity.density, baseDensity.fontScale * Dimensions.Easel.PANEL_TEXT_SCALE)
     val evidenceSize = with(baseDensity) {

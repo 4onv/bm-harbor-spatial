@@ -119,65 +119,68 @@ class BundleEscalesTest {
     }
 
     @Test
-    fun oneMergedDetailPanelSitsAtEyeLevelInFrontOfTheCanvasAndStaysInsideTheVolume() {
+    fun oneMergedDetailPanelSitsJustAboveTheCanvasCentredAndStaysInsideTheVolume() {
         val layout = SceneLayout(loaded.bundle)
         val p = layout.panel
-        assertTrue("panel width ${p.widthM} m is 1.0..1.1 m", p.widthM in 1.0..1.1)
-        val centreHeight = p.centre.y + 1.52
-        assertTrue("panel centre $centreHeight m is eye height (1.45..1.50 m)", centreHeight in 1.45 - 1e-6..1.50 + 1e-6)
-        assertTrue("reading distance ${p.readingDistanceM} m is 0.75..0.80", p.readingDistanceM in 0.75 - 1e-6..0.80 + 1e-6)
-        assertTrue("panel pitched toward the eye, at most 15 deg", p.pitchDeg in 0.0..15.0)
-        assertTrue("panel to the right turns toward the eye (negative yaw), at most 45 deg: ${p.yawDeg}", p.yawDeg in -45.0..0.0)
+        val bezel = Dimensions.Table.BEZEL_M.toDouble()
+        val canvasTop = layout.tableToWorld(0.0, layout.d / 2 + bezel, 0.0)
+        val canvasCentre = layout.tableToWorld(0.0, 0.0)
+        assertEquals("panel is centred horizontally", 0.0, p.centre.x, 1e-9)
+        assertEquals("no yaw: the panel faces the user", 0.0, p.yawDeg, 1e-9)
+        assertTrue("panel width ${p.widthM} m is 1.15..1.24 m (room above the canvas)", p.widthM in 1.15..1.24)
+        assertTrue("panel pitched down toward the eye (15..35 deg): ${p.pitchDeg}", p.pitchDeg in 15.0..35.0)
         assertEquals("1:1 texture, no entity downscale (hit-testing)", 1.0, p.scale, 1e-9)
-        val canvas = layout.tableToWorld(0.0, 0.0)
-        assertTrue("panel sits in front of the canvas: panel z=${p.centre.z} canvas z=${canvas.z}", p.centre.z > canvas.z + 0.15)
-        val up = Math.toDegrees(kotlin.math.atan2(p.topY, p.readingDistanceM))
-        val down = Math.toDegrees(kotlin.math.atan2(p.bottomY, p.readingDistanceM))
-        assertTrue("panel top elevation $up", up in 0.0..28.0)
-        assertTrue("panel bottom elevation $down", down in -35.0..0.0)
-        // It must not hide the canvas: the harbour focus (canvas centre shifted left) stays clear of the panel's left edge,
-        // seen from the eye (volume origin) with the panel closer than the canvas.
-        val eyeToCanvas = SceneLayout.ASSUMED_VOLUME_DISTANCE_M - canvas.z
-        val focusAngle = (-Dimensions.Easel.FOCUS_SHIFT_LEFT_M) / eyeToCanvas
-        val leftZ = p.centre.z + (p.widthM / 2) * kotlin.math.sin(Math.toRadians(p.yawDeg))
-        val panelLeftAngle = p.minX / (SceneLayout.ASSUMED_VOLUME_DISTANCE_M - leftZ)
-        assertTrue("harbour focus (angle $focusAngle) left of the panel edge (angle $panelLeftAngle)", focusAngle + 0.1 < panelLeftAngle)
-        assertTrue("panel covers less than the canvas's full width: left edge ${p.minX} m", p.minX > -0.1)
+        // Bottom edge just above the canvas bezel top, no overlap.
+        val yClear = p.bottomY - canvasTop.y
+        assertEquals("bottom edge sits the token gap above the canvas bezel", Dimensions.Easel.PANEL_GAP_ABOVE_CANVAS_M.toDouble(), yClear, 1e-6)
+        assertTrue("bottom edge does not overlap the canvas in Y (clearance $yClear m)", yClear >= 0.04 - 1e-6)
+        assertTrue("bottom edge stays in front of the canvas top in Z (panel z=${p.bottomZ} canvas z=${canvasTop.z})", p.bottomZ > canvasTop.z + 0.05)
+        assertTrue("whole panel is above the canvas top", p.bottomY > canvasTop.y)
+        val centreHeight = p.centre.y + 1.52
+        assertTrue("panel centre $centreHeight m is above the canvas (canvas top ${(canvasTop.y + 1.52)})", centreHeight > canvasTop.y + 1.52)
+        assertTrue("reading distance ${p.readingDistanceM} m is close enough to read (0.70..0.90)", p.readingDistanceM in 0.70..0.90)
+        val up = Math.toDegrees(kotlin.math.atan2(p.topY, SceneLayout.ASSUMED_VOLUME_DISTANCE_M - p.topZ))
+        val down = Math.toDegrees(kotlin.math.atan2(p.bottomY, SceneLayout.ASSUMED_VOLUME_DISTANCE_M - p.bottomZ))
+        assertTrue("panel bottom elevation $down is above the canvas and above the horizon", down in 10.0..30.0)
+        assertTrue("panel top elevation $up is a look-up, under 65 deg", up in 40.0..65.0)
         val size = layout.volumeSizeM()
         assertTrue("panel inside the volume width", p.maxX <= size.x / 2 && p.minX >= -size.x / 2)
-        assertTrue("panel inside the volume height", p.topY <= size.y / 2 && p.bottomY >= -size.y / 2)
+        assertTrue("pitched top inside the volume height (topY=${p.topY}, half=${size.y / 2})", p.topY <= size.y / 2)
         assertTrue("volume depth ${size.z} encloses the panel (|z| ${p.maxAbsZ})", p.maxAbsZ <= size.z / 2)
         val front = layout.tableToWorld(0.0, -layout.d / 2 - 0.04, 0.07)
-        assertTrue("volume depth ${size.z} encloses the near/front corner z=${front.z} (steep canvas must not be clipped)", front.z < size.z / 2)
+        assertTrue("volume depth ${size.z} encloses the near/front corner z=${front.z}", front.z < size.z / 2)
         val bottom = layout.tableToWorld(0.0, -layout.d / 2, -0.05)
         assertTrue("banner and ledge inside the volume height", bottom.y - SceneLayout.BANNER_DROP_M >= -size.y / 2)
         assertTrue("volume width ${size.x} within the 2.16 m PICO limit", size.x <= 2.16 + 1e-6)
-        assertTrue("volume height ${size.y} within the 2.16 m PICO limit (no clipping)", size.y <= 2.16 + 1e-6)
+        assertTrue("volume height ${size.y} within the 2.16 m PICO limit (pitched corners, no clipping)", size.y <= 2.16 + 1e-6)
         assertTrue("volume depth ${size.z} within the 2.16 m PICO limit", size.z <= 2.16 + 1e-6)
+        // Canvas itself is unchanged: still at 1.30 m, still in the same gaze band.
+        assertEquals(1.30, canvasCentre.y + 1.52, 1e-6)
     }
 
     @Test
-    fun panelTextIsAtLeast1_6TimesLargerThanThePreviousTwoPanels() {
-        val previousEffective = 1.25 // previous PanelDensity font scale
-        assertTrue("text scale ${Dimensions.Easel.PANEL_TEXT_SCALE} >= 1.6x the previous ${previousEffective}", Dimensions.Easel.PANEL_TEXT_SCALE / previousEffective >= 1.6)
-        // Panel size in dp (1250 dp/m) and the body line length it allows (about 0.55 em per character).
+    fun panelTextIsAtLeast1_3TimesLargerThanThePreviousMergedPanel() {
+        val previous = 2.5 // previous PANEL_TEXT_SCALE (the first merged panel)
+        assertTrue(
+            "text scale ${Dimensions.Easel.PANEL_TEXT_SCALE} >= 1.3x the previous $previous",
+            Dimensions.Easel.PANEL_TEXT_SCALE / previous >= 1.3 - 1e-6,
+        )
         val widthDp = Dimensions.Easel.PANEL_WIDTH_M * 1250
         val bodyDp = HarborTokens.TypeScale.SpatialPx.Body.SIZE * Dimensions.Easel.PANEL_TEXT_SCALE
         val chars = widthDp / (bodyDp * 0.55)
-        assertTrue("about $chars characters per body line must be at least 50", chars >= 50)
+        assertTrue("about $chars characters per body line must be at least 45 (wider panel offsets the larger type)", chars >= 45)
     }
 
     @Test
-    fun harbourViewsAreShiftedLeftBesideThePanelAndTheOverviewIsNot() {
+    fun harbourViewsAreNoLongerShiftedAndMatchAPlainBboxFit() {
         val layout = SceneLayout(loaded.bundle)
+        assertEquals(0.0f, Dimensions.Easel.FOCUS_SHIFT_LEFT_M, 0.0f)
         for (e in loaded.bundle.escales) {
             val plain = Projection.viewFromBbox(e.harbourView.bbox, layout.w, layout.d, SceneLayout.SHIFT_NEAR)
-            val shifted = layout.views.getValue(e.id)
-            assertEquals(plain.s, shifted.s, 1e-9)
-            assertEquals(plain.cy, shifted.cy, 1e-9)
-            // the harbour centre lands FOCUS_SHIFT_LEFT_M to the left of the canvas centre
-            val x = (((plain.cx) - shifted.cx) * shifted.s)
-            assertEquals(Dimensions.Easel.FOCUS_SHIFT_LEFT_M.toDouble(), -x, 1e-9)
+            val view = layout.views.getValue(e.id)
+            assertEquals(plain.s, view.s, 1e-9)
+            assertEquals(plain.cx, view.cx, 1e-9)
+            assertEquals(plain.cy, view.cy, 1e-9)
         }
         assertEquals(Projection.viewFromBbox(loaded.bundle.corridor.overviewView.bbox, layout.w, layout.d), layout.overview)
     }

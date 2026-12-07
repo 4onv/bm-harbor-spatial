@@ -25,11 +25,12 @@ data class V3(val x: Double, val y: Double, val z: Double)
  * The map is a canvas on an easel: `Dimensions.Easel.TILT_DEG` (80°) from horizontal, so it is near-vertical, leans back a little
  * and faces the user. Its centre is at `Easel.CENTER_HEIGHT_M` (1.30 m: between chest and eye height for the 1.52 m eye height token),
  * so for a straight-ahead gaze at 1.1 m the canvas spans about 0.8 m to 1.8 m (about -34° to +16° of gaze elevation).
- * ONE detail panel per port floats in front of the canvas (it merges the former left "official sources" and right
- * "spatial diagnosis" panels): `Easel.PANEL_WIDTH_M` x `PANEL_HEIGHT_M` (1.0 x 0.92 m), centred at `PANEL_CENTER_HEIGHT_M` (1.45 m, eye
- * height), `PANEL_FORWARD_M` (0.32 m toward the user, so about 0.78 m away) and `PANEL_CENTER_X_M` (0.5 m to the right), turned toward the
- * eye. The harbour views are shifted `FOCUS_SHIFT_LEFT_M` to the left so the harbour stays visible beside the panel. The panel keeps
- * the 1:1 texture (explicit size in metres at window density, scale 1.0: hit-testing relies on it).
+ * ONE detail panel per port sits just above the canvas, centred horizontally (no side offset, no yaw), facing the user.
+ * Its bottom edge is `Easel.PANEL_GAP_ABOVE_CANVAS_M` (0.05 m) above the canvas bezel top, so it does not overlap the map.
+ * Because it sits above eye height it is pitched down (`PANEL_PITCH_DEG`, 34°) so the face looks toward the eye.
+ * Size `PANEL_WIDTH_M` x `PANEL_HEIGHT_M` (1.20 x 0.80 m), centre about 0.84 m from the eye (`PANEL_FORWARD_M` 0.26 m).
+ * The canvas stays at 1.30 m: lowering it would push the banner outside the ~2.16 m PICO volume (the volume is centred on the eye)
+ * and would not reduce the neck angle. The 1:1 texture (explicit size in metres at window density, scale 1.0) is unchanged; hit-testing relies on it.
  * Beacons, route and surface labels are children of the canvas transform.
  */
 class SceneLayout(bundle: Bundle) {
@@ -43,7 +44,7 @@ class SceneLayout(bundle: Bundle) {
         ASSUMED_VOLUME_DISTANCE_M - Dimensions.Table.DISTANCE_M,
     )
     val overview: View = Projection.viewFromBbox(bundle.corridor.overviewView.bbox, w, d)
-    val views: Map<String, View> = bundle.escales.associate { it.id to Projection.viewFromBbox(it.harbourView.bbox, w, d, SHIFT_NEAR, Dimensions.Easel.FOCUS_SHIFT_LEFT_M.toDouble()) }
+    val views: Map<String, View> = bundle.escales.associate { it.id to Projection.viewFromBbox(it.harbourView.bbox, w, d, SHIFT_NEAR) }
     val beaconTopM = (Dimensions.Beacon.HEIGHT_M + Dimensions.Beacon.RADIUS_M * 1.25f).toDouble()
 
     /** Canvas frame (x east, y up the canvas, h along the normal) to volume space. Top edge (+y) is raised and leans back. */
@@ -57,29 +58,42 @@ class SceneLayout(bundle: Bundle) {
     fun canvasNormal(): V3 = V3(0.0, cos(tilt), sin(tilt))
 
     /**
-     * The merged detail panel in volume space: centre, pitch (+ turns the face downward toward the eye), yaw (turns it toward the eye
-     * when it sits to one side; negative for a panel on the right), and its vertical / horizontal / depth extents (corners included).
+     * The merged detail panel in volume space. +pitch turns the face downward toward the eye (the bottom edge leans
+     * slightly back, the top edge slightly forward). Yaw is kept at 0: the panel is centred and faces the user.
+     * Extents are the true pitched corners, which the volume must enclose.
      */
     data class PanelPlacement(
         val centre: V3, val pitchDeg: Double, val yawDeg: Double, val widthM: Double, val heightM: Double, val textScale: Double,
-        val bottomY: Double, val topY: Double, val minX: Double, val maxX: Double, val maxAbsZ: Double, val scale: Double,
+        val bottomY: Double, val topY: Double, val bottomZ: Double, val topZ: Double,
+        val minX: Double, val maxX: Double, val maxAbsZ: Double, val scale: Double,
     ) {
         val readingDistanceM: Double get() = ASSUMED_VOLUME_DISTANCE_M - centre.z
     }
 
     val panel: PanelPlacement = run {
         val e = Dimensions.Easel
-        val c = V3(e.PANEL_CENTER_X_M.toDouble(), (e.PANEL_CENTER_HEIGHT_M - Dimensions.Camera.EYE_HEIGHT_M).toDouble(), e.PANEL_FORWARD_M.toDouble())
-        val yaw = -Math.toDegrees(atan2(c.x, ASSUMED_VOLUME_DISTANCE_M - c.z))
+        val bezel = Dimensions.Table.BEZEL_M.toDouble()
+        // Canvas bezel top: just above this, plus PANEL_GAP_ABOVE_CANVAS_M, sits the panel's bottom edge (no overlap).
+        val canvasTop = tableToWorld(0.0, d / 2 + bezel, 0.0)
+        val pitchDeg = e.PANEL_PITCH_DEG.toDouble()
+        val pitch = Math.toRadians(pitchDeg)
         val hw = e.PANEL_WIDTH_M / 2.0
         val hh = e.PANEL_HEIGHT_M / 2.0
-        val yr = Math.toRadians(yaw)
-        // Panel plane: right axis = (cos yaw, 0, -sin yaw); corners at +-hw along it (thickness ignored).
-        val xs = listOf(-hw, hw).map { c.x + it * cos(yr) }
-        val zs = listOf(-hw, hw).map { c.z - it * sin(yr) }
+        // Local (0, +-hh) after +pitch (rotation about +x): y' = y cos, z' = y sin.
+        val dyTop = hh * cos(pitch)
+        val dzTop = hh * sin(pitch)
+        val dyBot = -hh * cos(pitch)
+        val dzBot = -hh * sin(pitch)
+        val cy = canvasTop.y + e.PANEL_GAP_ABOVE_CANVAS_M - dyBot
+        val cz = e.PANEL_FORWARD_M.toDouble()
+        val c = V3(e.PANEL_CENTER_X_M.toDouble(), cy, cz)
+        val bottomY = c.y + dyBot
+        val topY = c.y + dyTop
+        val bottomZ = c.z + dzBot
+        val topZ = c.z + dzTop
         PanelPlacement(
-            c, e.PANEL_PITCH_DEG.toDouble(), yaw, e.PANEL_WIDTH_M.toDouble(), e.PANEL_HEIGHT_M.toDouble(), e.PANEL_TEXT_SCALE.toDouble(),
-            c.y - hh, c.y + hh, xs.min(), xs.max(), zs.maxOf { abs(it) }, 1.0 / e.PANEL_PIXEL_SCALE,
+            c, pitchDeg, 0.0, e.PANEL_WIDTH_M.toDouble(), e.PANEL_HEIGHT_M.toDouble(), e.PANEL_TEXT_SCALE.toDouble(),
+            bottomY, topY, bottomZ, topZ, c.x - hw, c.x + hw, max(abs(bottomZ), abs(topZ)), 1.0 / e.PANEL_PIXEL_SCALE,
         )
     }
 
