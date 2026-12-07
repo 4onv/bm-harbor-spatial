@@ -43,8 +43,7 @@ Live data: **Ajaccio → READY** (0.8 km, 102 days, same EEZ 5677); **Marigot �
    `Ajaccio · READY` (green) and `Marigot · BLOCKED` (red). The safety banner sits under the canvas.
 2. Point at the Ajaccio beacon and pinch / click. The table zooms (1.4 s, ease-in-out) to harbour scale: route stop, official record,
    gap vector `0.8 km`, uncertainty halo, France EEZ outline.
-3. ONE detail panel (1.0 × 0.92 m, 0.78 m from the eye, 0.5 m to the right and turned toward you; the harbour is shifted left to stay visible) merges the former two:
-   port name + status badge on top, then two collapsible sections, **Spatial diagnosis** (open by default: gap, source age, zone match, reasons, NaviMap-Ground) and **Official sources & clearance** (record, MRGID 5677, source date, `1 other record hidden: not validated.`), then a large **← Back to overview** button. Texts are English or French according to the device language (`res/values`, `res/values-fr`).
+3. ONE detail panel sits just above the canvas, centred, facing you, pitched down toward the eye (1.20 × 0.80 m, about 0.84 m away; its bottom edge is 5 cm above the canvas top, no overlap). It merges the former two: port name + status badge on top, then two collapsible sections, **Spatial diagnosis** (open by default: gap, source age, zone match, reasons, NaviMap-Ground) and **Official sources & clearance** (record, MRGID 5677, source date, `1 other record hidden: not validated.`), then a large **← Back to overview** button. Type is 3.25× the base scale (1.3× the previous merged panel). Texts are English or French according to the device language (`res/values`, `res/values-fr`).
 4. Press **Back to overview**, then select Marigot: zone mismatch, `12.9 km` gap, the FR / UK (Saint-Martin / Anguilla) border highlighted,
    verdict BLOCKED with the two reasons.
 5. Optional: show `adb logcat -s HarborSpatial` for the `1.0f.metersToDp` line and airplane mode to prove offline.
