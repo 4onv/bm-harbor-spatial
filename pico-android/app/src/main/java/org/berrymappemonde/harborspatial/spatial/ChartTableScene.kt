@@ -8,12 +8,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.math.EulerAngles
@@ -31,7 +36,7 @@ import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 private const val TAG = "HarborSpatial"
 private val LABEL_IDS = listOf("label_ajaccio", "label_marigot", "label_gap", "label_border", "panel_left", "panel_right", "banner")
 
-/** Chart canvas on an easel in a volumetric container: corridor, beacons, animated corridor -> harbour zoom, 3D panels above the canvas. */
+/** Chart canvas on an easel in a volumetric container: corridor, beacons, animated corridor -> harbour zoom, 3D evidence panels in front at eye height. */
 @Composable
 fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -46,6 +51,16 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     // Runtime dp<->metre ratio, logged once for the emulator check (README "dp <-> metre verification").
     val oneMetreDp = 1.0f.metersToDp
     LaunchedEffect(Unit) { Log.i(TAG, "1.0f.metersToDp = $oneMetreDp") }
+    // Explicit world size (0.80 × 0.56 m) at the window density, so hit-testing lines up with the pixels.
+    // Slightly larger type (fontScale 1.25) so the copy stays readable at 0.78 m.
+    val baseDensity = LocalDensity.current
+    val panelDensity = Density(baseDensity.density, baseDensity.fontScale * 1.25f)
+    val evidenceSize = with(baseDensity) {
+        IntSize(
+            (Dimensions.Easel.PANEL_WIDTH_M * oneMetreDp.value).dp.roundToPx(),
+            (Dimensions.Easel.PANEL_HEIGHT_M * oneMetreDp.value).dp.roundToPx(),
+        )
+    }
 
     LaunchedEffect(target) {
         val to = target?.let { layout.views.getValue(it) } ?: layout.overview
@@ -93,9 +108,11 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
                 }
                 AttachmentPanel(id = "label_gap") { settledEscale?.let { GapLabel(data.evaluations.getValue(it.id)) } }
                 AttachmentPanel(id = "label_border") { if (settled == "marigot") BorderLabel(data.bundle.zoneBorders.first().label) }
-                AttachmentPanel(id = "panel_left") { settledEscale?.let { OfficialSourcesPanel(it) } }
-                AttachmentPanel(id = "panel_right") {
-                    settledEscale?.let { SpatialDiagnosisPanel(it, data.evaluations.getValue(it.id), data.bundle) { target = null } }
+                AttachmentPanel(id = "panel_left", size = evidenceSize) { CompositionLocalProvider(LocalDensity provides panelDensity) { settledEscale?.let { OfficialSourcesPanel(it) } } }
+                AttachmentPanel(id = "panel_right", size = evidenceSize) {
+                    CompositionLocalProvider(LocalDensity provides panelDensity) {
+                        settledEscale?.let { SpatialDiagnosisPanel(it, data.evaluations.getValue(it.id), data.bundle) { target = null } }
+                    }
                 }
                 AttachmentPanel(id = "banner") { SafetyBanner(data.bundle.safetyBanner) }
             },
@@ -103,10 +120,11 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     }
 }
 
-private fun Entity.place(p: V3, show: Boolean, pitchDeg: Double = 0.0) {
+private fun Entity.place(p: V3, show: Boolean, pitchDeg: Double = 0.0, scale: Double = 1.0) {
     components.get<TransformComponent>()?.apply {
         setPosition(Vector3(p.x.toFloat(), p.y.toFloat(), p.z.toFloat()))
         setEulerAngles(EulerAngles(pitchDeg.toFloat(), 0f, 0f)) // +pitch turns the face downward, toward the eye
+        setScaleVector(Vector3(scale.toFloat(), scale.toFloat(), scale.toFloat()))
     }
     enabled = show
 }
@@ -138,8 +156,8 @@ private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: 
         crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.placeOnTable(it.x + 0.16, it.y, 0.03, true) }
             ?: a["label_border"]?.placeOnTable(0.0, 0.0, 0.0, false)
         val pp = layout.panels
-        a["panel_left"]?.place(pp.left, true, pp.pitchDeg)
-        a["panel_right"]?.place(pp.right, true, pp.pitchDeg)
+        a["panel_left"]?.place(pp.left, true, pp.pitchDeg, pp.scale)
+        a["panel_right"]?.place(pp.right, true, pp.pitchDeg, pp.scale)
     } else {
         listOf("label_gap", "label_border").forEach { a[it]?.placeOnTable(0.0, 0.0, 0.0, false) }
         listOf("panel_left", "panel_right").forEach { a[it]?.place(V3(0.0, 0.0, 0.0), false) }
