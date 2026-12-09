@@ -97,7 +97,7 @@ function Labels({ escale, active }: { escale: Escale; active: boolean }) {
   return (
     <>
       <Html position={[geo.stop[0], geo.stop[1], 0.01]} zIndexRange={[29, 20]} style={{ pointerEvents: "none" }}>
-        {active && <div data-testid="harbour-stop-label" className={labelBox} style={{ ...labelStyle, transform: "translate(18px, -30%)" }}>
+        {active && <div data-testid="harbour-stop-label" className={labelBox} style={{ ...labelStyle, transform: "translate(18px, -85%)" }}>
           <div className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: C.sky.hex }}>NAVIGUIDE route stop</div>
           <div className="text-[14px] font-semibold">{escale.route_stop.name}</div>
           <ZoneChip zone={escale.stop_zone} />

@@ -123,7 +123,11 @@ function Waypoints({ showLabels }: { showLabels: boolean }) {
             </mesh>
             {LABELLED_WAYPOINTS.has(w.name) && (
               <Html position={[0, 0, 0.004]} zIndexRange={[29, 20]} style={{ pointerEvents: "none" }}>
-                {showLabels && <span className="fade-in block whitespace-nowrap text-[12px] font-medium" style={{ color: C.muted.hex, transform: "translate(8px, -50%)" }}>
+                {showLabels && <span className="fade-in block whitespace-nowrap text-[12px] font-medium" style={{
+                  color: C.muted.hex,
+                  // La Rochelle sits immediately west of the Ajaccio button.
+                  transform: w.name === "La Rochelle" ? "translate(calc(-100% - 8px), -50%)" : "translate(8px, -50%)",
+                }}>
                   {w.name === "Point intermédiaire Cap Verde" ? "Cap Verde (waypoint)" : w.name}
                 </span>}
               </Html>
