@@ -51,6 +51,7 @@ import org.berrymappemonde.harborspatial.data.Zone
 import org.berrymappemonde.harborspatial.R
 import org.berrymappemonde.harborspatial.domain.Evaluation
 import org.berrymappemonde.harborspatial.domain.ReasonCode
+import org.berrymappemonde.harborspatial.domain.ReviewNotes
 import org.berrymappemonde.harborspatial.domain.Verdict
 import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
@@ -289,13 +290,17 @@ private fun ClearanceSection(e: Escale, locale: Locale) {
  * than the panel. The comparison replaces this content inside the same spatial attachment.
  */
 @Composable
-fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onSelect: (String) -> Unit, onBack: () -> Unit) {
+internal fun DetailPanel(
+    e: Escale, ev: Evaluation, bundle: Bundle,
+    notes: ReviewNotes, updateNotes: (ReviewNotes) -> Unit,
+    onSelect: (String) -> Unit, onBack: () -> Unit,
+) {
     val language = LocalContext.current.resources.configuration.locales[0].language
     val locale = panelLocale(language)
     var open by remember(e.id) { mutableIntStateOf(0) } // 0 = diagnosis, 1 = clearance, -1 = both closed
     var comparing by remember(e.id) { mutableStateOf(false) }
     if (comparing) {
-        PortComparison(bundle, e.id, locale, close = { comparing = false }, onSelect = onSelect)
+        PortComparison(bundle, e.id, locale, notes, updateNotes, close = { comparing = false }, onSelect = onSelect)
         return
     }
     Column(

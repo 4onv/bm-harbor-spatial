@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -29,6 +30,7 @@ import org.berrymappemonde.harborspatial.data.Bundle
 import org.berrymappemonde.harborspatial.data.BundleParser
 import org.berrymappemonde.harborspatial.domain.Evaluation
 import org.berrymappemonde.harborspatial.domain.HarborEvaluator
+import org.berrymappemonde.harborspatial.domain.ReviewNotes
 import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 
@@ -54,10 +56,20 @@ private fun ComparisonRow(label: String, values: List<String>) {
 
 @Composable
 internal fun PortComparison(
-    bundle: Bundle, current: String, locale: Locale, close: () -> Unit, onSelect: (String) -> Unit,
+    bundle: Bundle, current: String, locale: Locale,
+    notes: ReviewNotes, updateNotes: (ReviewNotes) -> Unit,
+    close: () -> Unit, onSelect: (String) -> Unit,
 ) {
     var days by remember { mutableIntStateOf(0) }
     val comparison = remember(bundle, days) { comparePorts(bundle, days) }
+    var planning by remember(current) { mutableStateOf(false) }
+    if (planning) {
+        ReviewPanel(
+            bundle, bundle.escales.first { it.id == current }, locale,
+            LocalDate.parse(comparison.date), notes, updateNotes,
+        ) { planning = false }
+        return
+    }
     val other = bundle.escales.first { it.id != current }
     val na = stringResource(R.string.not_available)
     Column(
@@ -108,6 +120,7 @@ internal fun PortComparison(
         HText(stringResource(R.string.compare_limits, bundle.thresholds.reviewAgeDays.toInt(), bundle.thresholds.blockAgeDays.toInt()), Harbor.type.meta, Harbor.fg2)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
             PanelAction(stringResource(R.string.compare_diagnosis), Modifier.weight(1f), close)
+            PanelAction(stringResource(R.string.plan_open), Modifier.weight(1f)) { planning = true }
             PanelAction(stringResource(R.string.compare_view, other.name), Modifier.weight(1f)) { onSelect(other.id) }
         }
     }

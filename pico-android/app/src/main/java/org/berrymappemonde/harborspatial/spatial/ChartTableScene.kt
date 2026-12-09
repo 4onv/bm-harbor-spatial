@@ -28,6 +28,7 @@ import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.platform.metersToDp
 import org.berrymappemonde.harborspatial.data.LoadedBundle
+import org.berrymappemonde.harborspatial.domain.ReviewNotes
 import org.berrymappemonde.harborspatial.geo.Projection
 import org.berrymappemonde.harborspatial.geo.View
 import org.berrymappemonde.harborspatial.ui.SafetyBanner
@@ -47,6 +48,7 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     var view by remember { mutableStateOf(layout.overview) }
     val progress = remember { Animatable(1f) }
     val attached = remember { HashMap<String, Entity>() }
+    var notes by remember(data) { mutableStateOf(ReviewNotes()) }
 
     // Runtime dp<->metre ratio, logged once for the emulator check (README "dp <-> metre verification").
     val oneMetreDp = 1.0f.metersToDp
@@ -116,7 +118,11 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
                 AttachmentPanel(id = "panel_detail", size = evidenceSize) {
                     CompositionLocalProvider(LocalDensity provides panelDensity) {
                         settledEscale?.let {
-                            DetailPanel(it, data.evaluations.getValue(it.id), data.bundle, onSelect = { id -> target = id }) { target = null }
+                            DetailPanel(
+                                it, data.evaluations.getValue(it.id), data.bundle,
+                                notes = notes, updateNotes = { next -> notes = next },
+                                onSelect = { id -> target = id }, onBack = { target = null },
+                            )
                         }
                     }
                 }
