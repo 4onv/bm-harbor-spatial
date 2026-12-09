@@ -123,7 +123,7 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
                 AttachmentPanel(id = "guide") {
                     ChartGuide(settled == "overview", data.bundle.escales.firstOrNull { it.id == target }?.name)
                 }
-                AttachmentPanel(id = "banner") { SafetyBanner(data.bundle.safetyBanner) }
+                AttachmentPanel(id = "banner") { SafetyBanner(spatial = true) }
             },
         )
     }

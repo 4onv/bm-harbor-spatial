@@ -70,4 +70,10 @@
     <string name="compare_simulation">Simulation. La carte garde sa date initiale.</string>
     <string name="compare_diagnosis">← Diagnostic</string>
     <string name="compare_view">Voir %1$s →</string>
+    <string name="safety_notice">Préparation des escales et médiation scientifique — ne pas utiliser pour la navigation. Ne remplace pas les cartes officielles ENC.</string>
+    <string name="profile_directions">Instructions nautiques illustrées</string>
+    <string name="profile_sketch">Guide nautique / croquis de mouillage</string>
+    <string name="profile_ortho">Orthophotographie aérienne verticale récente</string>
+    <string name="profile_historical">Carte hydrographique ancienne (ex. XIXᵉ siècle)</string>
+    <string name="profile_oblique">Photographie aérienne oblique</string>
 </resources>

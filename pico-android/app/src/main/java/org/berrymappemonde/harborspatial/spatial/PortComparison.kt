@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.res.stringResource
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.ButtonDefaults
@@ -60,15 +61,19 @@ internal fun PortComparison(
     val other = bundle.escales.first { it.id != current }
     val na = stringResource(R.string.not_available)
     Column(
-        Modifier.fillMaxSize().background(Harbor.panel, RoundedCornerShape(sp(10))).padding(sp(12)),
-        verticalArrangement = Arrangement.spacedBy(sp(6)),
+        Modifier.fillMaxSize().background(Harbor.panel, RoundedCornerShape(sp(10))).padding(horizontal = sp(12), vertical = sp(8)),
+        verticalArrangement = Arrangement.spacedBy(sp(4)),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             HText(stringResource(R.string.compare_ports), Harbor.type.panelTitle, Harbor.fg)
             val dateLabel = if (days == 0) R.string.compare_reference_date else R.string.compare_simulated_date
             HText(stringResource(dateLabel, formatDate(comparison.date, locale)), Harbor.type.body, Harbor.text)
         }
-        HText(stringResource(R.string.compare_prompt), Harbor.type.meta, Harbor.fg2)
+        // Keep the same space for both states. Never take a row away from the table on a simulated date.
+        HText(
+            stringResource(if (days == 0) R.string.compare_prompt else R.string.compare_simulation),
+            Harbor.type.meta, if (days == 0) Harbor.fg2 else Harbor.amber,
+        )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
             listOf(0, 90, 365).forEach { offset ->
                 val selected = offset == days
@@ -82,7 +87,7 @@ internal fun PortComparison(
                 }
             }
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(sp(4))) {
+        Column(Modifier.weight(1f).fillMaxWidth().clipToBounds().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(sp(2))) {
             ComparisonRow(stringResource(R.string.compare_port), bundle.escales.map { it.name })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
                 Column(Modifier.weight(1f)) { HText(stringResource(R.string.compare_record), Harbor.type.meta, Harbor.fg2) }
@@ -91,7 +96,7 @@ internal fun PortComparison(
                 }
             }
             ComparisonRow(stringResource(R.string.metric_gap), comparison.results.map {
-                it.gapKmDisplay?.let { gap -> stringResource(R.string.value_km, gap) } ?: na
+                it.gapKmDisplay?.let { gap -> stringResource(R.string.value_km, localizedGap(gap, locale)) } ?: na
             })
             ComparisonRow(stringResource(R.string.compare_zone), comparison.results.map {
                 when (it.zoneMatch) { true -> stringResource(R.string.yes); false -> stringResource(R.string.no); null -> na }
@@ -99,9 +104,8 @@ internal fun PortComparison(
             ComparisonRow(stringResource(R.string.metric_source_age), comparison.results.map {
                 it.ageDays?.takeIf { age -> age >= 0 }?.let { age -> stringResource(R.string.value_days, age) } ?: na
             })
-            HText(stringResource(R.string.compare_limits, bundle.thresholds.reviewAgeDays.toInt(), bundle.thresholds.blockAgeDays.toInt()), Harbor.type.meta, Harbor.fg2)
         }
-        if (days != 0) HText(stringResource(R.string.compare_simulation), Harbor.type.meta, Harbor.amber)
+        HText(stringResource(R.string.compare_limits, bundle.thresholds.reviewAgeDays.toInt(), bundle.thresholds.blockAgeDays.toInt()), Harbor.type.meta, Harbor.fg2)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
             PanelAction(stringResource(R.string.compare_diagnosis), Modifier.weight(1f), close)
             PanelAction(stringResource(R.string.compare_view, other.name), Modifier.weight(1f)) { onSelect(other.id) }

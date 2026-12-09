@@ -40,6 +40,7 @@ import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import java.net.URI
 import java.net.URLDecoder
+import java.text.DecimalFormatSymbols
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -67,6 +68,20 @@ fun titleOf(url: String): String = runCatching {
 
 /** English keeps the UK style ("26 Aug 2026"); French follows the device locale ("26 août 2026"). */
 fun panelLocale(language: String): Locale = if (language == "fr") Locale.FRANCE else Locale.UK
+
+// The evaluator already rounded to tenths. Keep its canonical string for shared tests.
+internal fun localizedGap(value: String, locale: Locale): String =
+    value.replace('.', DecimalFormatSymbols.getInstance(locale).decimalSeparator)
+
+@Composable
+private fun profileLabel(id: String, fallback: String): String = when (id) {
+    "illustrated_sailing_directions" -> stringResource(R.string.profile_directions)
+    "pilot_sketch" -> stringResource(R.string.profile_sketch)
+    "aerial_imagery" -> stringResource(R.string.profile_ortho)
+    "historical_chart" -> stringResource(R.string.profile_historical)
+    "oblique_aerial" -> stringResource(R.string.profile_oblique)
+    else -> fallback
+}
 
 fun formatDate(iso: String, locale: Locale = Locale.UK): String = runCatching {
     val d = if (iso.length == 10) java.time.LocalDate.parse(iso) else OffsetDateTime.parse(iso).withOffsetSameInstant(ZoneOffset.UTC).toLocalDate()
@@ -146,6 +161,7 @@ fun ChartGuide(atOverview: Boolean, destination: String?) {
 
 @Composable
 fun GapLabel(ev: Evaluation) {
+    val locale = panelLocale(LocalContext.current.resources.configuration.locales[0].language)
     Column(
         Modifier.background(Harbor.abyss, RoundedCornerShape(14.dp))
             .border(2.dp, Harbor.status(ev.verdict), RoundedCornerShape(14.dp))
@@ -153,7 +169,7 @@ fun GapLabel(ev: Evaluation) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         HText(stringResource(R.string.gap_caption), Harbor.type.meta, Harbor.text)
-        HText(stringResource(R.string.value_km, ev.gapKmDisplay ?: "?"), Harbor.type.panelTitle, Harbor.statusFg(ev.verdict))
+        HText(stringResource(R.string.value_km, localizedGap(ev.gapKmDisplay ?: "?", locale)), Harbor.type.panelTitle, Harbor.statusFg(ev.verdict))
     }
 }
 
@@ -199,11 +215,11 @@ private fun SectionHeader(title: String, open: Boolean, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun DiagnosisSection(e: Escale, ev: Evaluation, bundle: Bundle) {
+private fun DiagnosisSection(e: Escale, ev: Evaluation, bundle: Bundle, locale: Locale) {
     val th = bundle.thresholds
     val km = stringResource(R.string.unit_km)
     val days = stringResource(R.string.unit_days)
-    ev.gapKm?.let { Metric(stringResource(R.string.metric_gap), stringResource(R.string.value_km, ev.gapKmDisplay ?: "?"), bandText(it, th.reviewGapKm, th.blockGapKm, km)) }
+    ev.gapKm?.let { Metric(stringResource(R.string.metric_gap), stringResource(R.string.value_km, localizedGap(ev.gapKmDisplay ?: "?", locale)), bandText(it, th.reviewGapKm, th.blockGapKm, km)) }
     if (e.primaryRecord != null) {
         Metric(
             stringResource(R.string.metric_source_age),
@@ -228,7 +244,7 @@ private fun DiagnosisSection(e: Escale, ev: Evaluation, bundle: Bundle) {
     ev.reasons.forEach { HText("• " + reasonLabel(it), Harbor.type.body, Harbor.fg) }
     bundle.navimapProfiles.profiles[e.uncertaintyProfile.id]?.let { p ->
         Card {
-            HText(stringResource(R.string.navimap_header, p.label), Harbor.type.meta, Harbor.fg3)
+            HText(stringResource(R.string.navimap_header, profileLabel(e.uncertaintyProfile.id, p.label)), Harbor.type.meta, Harbor.fg3)
             HText(stringResource(R.string.navimap_sigma, p.sigmaXyM.typical.toInt(), p.sigmaXyM.min.toInt(), p.sigmaXyM.max.toInt(), p.s57.catzoc.toString(), p.s57.quapos.toString()), Harbor.type.body, Harbor.fg)
             HText(stringResource(R.string.navimap_demo_note), Harbor.type.meta, Harbor.fg3)
         }
@@ -313,7 +329,7 @@ fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onSelect: (String) ->
             verticalArrangement = Arrangement.spacedBy(sp(8)),
         ) {
             SectionHeader(stringResource(R.string.section_diagnosis), open == 0) { open = if (open == 0) -1 else 0 }
-            if (open == 0) DiagnosisSection(e, ev, bundle)
+            if (open == 0) DiagnosisSection(e, ev, bundle, locale)
             SectionHeader(stringResource(R.string.section_clearance), open == 1) { open = if (open == 1) -1 else 1 }
             if (open == 1) ClearanceSection(e, locale)
         }

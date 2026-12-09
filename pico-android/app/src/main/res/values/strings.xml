@@ -73,4 +73,10 @@
     <string name="compare_simulation">Simulation only. The chart keeps its original date.</string>
     <string name="compare_diagnosis">← Diagnosis</string>
     <string name="compare_view">View %1$s →</string>
+    <string name="safety_notice">Harbour-call preparation and science outreach tool — not for navigation. Does not replace official ENC charts.</string>
+    <string name="profile_directions">Illustrated sailing directions</string>
+    <string name="profile_sketch">Nautical guide / anchorage sketch</string>
+    <string name="profile_ortho">Modern nadir aerial orthophoto</string>
+    <string name="profile_historical">Historical hydrographic chart (e.g. 19th century)</string>
+    <string name="profile_oblique">Oblique aerial photograph</string>
 </resources>
