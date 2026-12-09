@@ -59,6 +59,8 @@
     <string name="compare_ports">Comparer les ports</string>
     <string name="compare_prompt">Et si les deux fiches restaient inchangées ?</string>
     <string name="compare_base">Référence</string>
+    <string name="compare_reference_date">Référence : %1$s</string>
+    <string name="compare_simulated_date">Date simulée : %1$s</string>
     <string name="compare_days">+%1$d jours</string>
     <string name="compare_port">Port</string>
     <string name="compare_record">Fiche</string>

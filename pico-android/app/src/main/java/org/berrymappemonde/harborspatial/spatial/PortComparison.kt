@@ -65,7 +65,8 @@ internal fun PortComparison(
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             HText(stringResource(R.string.compare_ports), Harbor.type.panelTitle, Harbor.fg)
-            HText(formatDate(comparison.date, locale), Harbor.type.title, Harbor.text)
+            val dateLabel = if (days == 0) R.string.compare_reference_date else R.string.compare_simulated_date
+            HText(stringResource(dateLabel, formatDate(comparison.date, locale)), Harbor.type.body, Harbor.text)
         }
         HText(stringResource(R.string.compare_prompt), Harbor.type.meta, Harbor.fg2)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {

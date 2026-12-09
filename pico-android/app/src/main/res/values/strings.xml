@@ -62,6 +62,8 @@
     <string name="compare_ports">Compare ports</string>
     <string name="compare_prompt">What if neither record is updated?</string>
     <string name="compare_base">Reference</string>
+    <string name="compare_reference_date">Reference: %1$s</string>
+    <string name="compare_simulated_date">Simulated: %1$s</string>
     <string name="compare_days">+%1$d days</string>
     <string name="compare_port">Port</string>
     <string name="compare_record">Record</string>

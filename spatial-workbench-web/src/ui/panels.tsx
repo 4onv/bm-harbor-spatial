@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, Columns2, ShieldCheck, ScanSearch } from "lucide-react";
 import { PortComparison } from "./PortComparison";
+import { comparison } from "./workbenchCopy";
 import { useStore } from "../state/store";
 import { formatDate, hostOf, titleOf } from "../domain/format";
 import { REASON_LABELS, type Evaluation, type Verdict } from "../domain/harborEvaluator";
@@ -226,7 +227,7 @@ export function SpatialDiagnosisPanel({ escale, evaluation, bundle }: { escale: 
           <ArrowLeft className="size-4" aria-hidden="true" /> Back to overview
         </button>
         <button type="button" onClick={() => setCompare(true)} className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-sky-300/10 px-4 py-1.5 text-[15px] font-semibold text-sky-200 hover:border-sky-300">
-          <Columns2 className="size-4" aria-hidden="true" /> Compare ports
+          <Columns2 className="size-4" aria-hidden="true" /> {comparison.title}
         </button>
         </div>
       </div>

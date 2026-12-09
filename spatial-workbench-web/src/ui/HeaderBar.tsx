@@ -1,5 +1,6 @@
 import { MousePointer2 } from "lucide-react";
 import { useStore } from "../state/store";
+import { guide } from "./workbenchCopy";
 
 export function HeaderBar() {
   const data = useStore((s) => s.data)!;
@@ -10,11 +11,12 @@ export function HeaderBar() {
   const destination = target.kind === "harbour" ? target.id : hovered;
   const port = data.bundle.escales.find((e) => e.id === destination);
   if (target.kind === "harbour" && settled?.kind === "harbour" && settled.id === target.id) return null;
-  const hint = target.kind === "harbour" ? `Opening ${port?.name ?? "port record"}…`
-    : !entered && !settled ? "Loading the route…"
-    : settled?.kind !== "overview" ? "Returning to the route…"
-    : port ? `Inspect the port record for ${port.name}` : "Select a beacon to check its port record";
-  const where = settled ? (settled.kind === "overview" ? "Corridor scale · NAVIGUIDE 2027 La Rochelle → Marigot" : `Harbour scale · ${data.bundle.escales.find((e) => e.id === settled.id)?.name}`) : "Zooming…";
+  const hint = target.kind === "harbour" ? guide.opening(port?.name)
+    : entered && settled?.kind !== "overview" ? guide.returning
+    : port ? guide.inspect(port.name) : guide.start;
+  const where = !entered || settled?.kind === "overview" ? guide.corridor
+    : settled ? guide.harbour(data.bundle.escales.find((e) => e.id === settled.id)?.name ?? settled.id)
+    : guide.zooming;
   return (
     <header className="pointer-events-none absolute left-5 top-12 z-[50] text-left">
       <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-sky-300/90">Berry-Mappemonde · PICO spatial twin</div>
