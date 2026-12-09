@@ -187,6 +187,20 @@ class BundleEscalesTest {
     }
 
     @Test
+    fun overviewGuideClearsTheChartAndFitsInsideTheVolume() {
+        val layout = SceneLayout(loaded.bundle)
+        val top = layout.tableToWorld(0.0, layout.d / 2 + Dimensions.Table.BEZEL_M)
+        val guide = layout.guideCentre
+        val volume = layout.volumeSizeM()
+        // Allow two lines plus padding at the calibrated 1250 dp/m.
+        val halfHeight = (2 * 42 + 32) / 2500.0
+        assertTrue(guide.y - halfHeight > top.y)
+        assertTrue(guide.y + halfHeight < volume.y / 2)
+        assertTrue(kotlin.math.abs(guide.z) + halfHeight < volume.z / 2)
+        assertTrue(kotlin.math.abs(guide.x) + 1100 / 2500.0 < volume.x / 2)
+    }
+
+    @Test
     fun englishAndFrenchStringsHaveTheSameKeysAndPlaceholders() {
         fun parse(path: String): Map<String, String> {
             val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(java.io.File(path))

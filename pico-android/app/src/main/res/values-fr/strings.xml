@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BM Harbor Spatial</string>
+    <string name="guide_select">Visez une balise et pincez pour vérifier la fiche du port</string>
+    <string name="guide_opening">%1$s · Ouverture de la fiche…</string>
+    <string name="guide_returning">Retour à la vue d’ensemble…</string>
+    <string name="gap_caption">Escale prévue → fiche officielle</string>
 
     <string name="verdict_ready">PRÊT</string>
     <string name="verdict_needs_review">À REVOIR</string>

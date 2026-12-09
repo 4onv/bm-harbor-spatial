@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
@@ -126,8 +127,31 @@ fun BeaconLabel(e: Escale, ev: Evaluation, onSelect: () -> Unit) {
 }
 
 @Composable
+fun ChartGuide(atOverview: Boolean, destination: String?) {
+    val message = when {
+        atOverview -> stringResource(R.string.guide_select)
+        destination != null -> stringResource(R.string.guide_opening, destination)
+        else -> stringResource(R.string.guide_returning)
+    }
+    Row(
+        Modifier.widthIn(max = 1100.dp)
+            .background(Harbor.abyss, RoundedCornerShape(24.dp))
+            .border(2.dp, Harbor.text.copy(alpha = 0.35f), RoundedCornerShape(24.dp))
+            .padding(horizontal = 32.dp, vertical = 16.dp),
+    ) {
+        HText(message, Harbor.type.panelTitle.copy(size = 32f, lineHeight = 42f), Harbor.text)
+    }
+}
+
+@Composable
 fun GapLabel(ev: Evaluation) {
-    Row(Modifier.background(Harbor.abyss, RoundedCornerShape(50)).border(2.dp, Harbor.status(ev.verdict), RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 6.dp)) {
+    Column(
+        Modifier.background(Harbor.abyss, RoundedCornerShape(14.dp))
+            .border(2.dp, Harbor.status(ev.verdict), RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        HText(stringResource(R.string.gap_caption), Harbor.type.meta, Harbor.text)
         HText(stringResource(R.string.value_km, ev.gapKmDisplay ?: "?"), Harbor.type.panelTitle, Harbor.statusFg(ev.verdict))
     }
 }

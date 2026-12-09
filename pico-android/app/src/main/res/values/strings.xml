@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BM Harbor Spatial</string>
+    <string name="guide_select">Point at a beacon and pinch to check its port record</string>
+    <string name="guide_opening">Opening %1$s…</string>
+    <string name="guide_returning">Returning to the route…</string>
+    <string name="gap_caption">Route stop to official record</string>
 
     <!-- Verdict badges (data codes READY / NEEDS_REVIEW / BLOCKED stay unchanged in the evaluator). -->
     <string name="verdict_ready">READY</string>

@@ -84,6 +84,8 @@ function Beacon({ escale, verdict, showLabel }: { escale: Escale; verdict: Verdi
             data-hovered={hovered ? "true" : "false"}
             onMouseEnter={over}
             onMouseLeave={out}
+            onFocus={() => setHovered(escale.id)}
+            onBlur={() => { if (useStore.getState().hovered === escale.id) setHovered(null); }}
             onClick={() => select(escale.id)}
             className="fade-in pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-semibold tracking-wide"
             style={{

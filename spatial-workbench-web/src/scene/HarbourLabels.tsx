@@ -117,9 +117,10 @@ function Labels({ escale, active }: { escale: Escale; active: boolean }) {
         {active && <div
           ref={gapRef}
           data-testid="gap-label"
-          className="fade-in whitespace-nowrap rounded-full px-3 py-1 text-[16px] font-bold tabular-nums"
+          className="fade-in whitespace-nowrap rounded-xl px-3 py-1.5 text-center text-[16px] font-bold tabular-nums"
           style={{ transform: "translate(calc(-100% - 16px), -50%)", background: "rgb(15 23 42 / 0.92)", border: `1.5px solid ${col.hex}`, color: col.fg }}
         >
+          <span className="block text-xs font-medium text-slate-200">Route stop to official record</span>
           {ev.gap_km_display} km
         </div>}
       </Html>
