@@ -66,7 +66,7 @@
     <string name="compare_record">Fiche</string>
     <string name="compare_zone">Même zone</string>
     <string name="zone_unavailable">Aucune fiche officielle pour comparer les zones.</string>
-    <string name="compare_limits">Source à revoir dès %1$d jours, fiche bloquée au-delà de %2$d jours.</string>
+    <string name="compare_limits">Âge : révision dès %1$d jours, blocage après %2$d jours.</string>
     <string name="compare_simulation">Simulation. La carte garde sa date initiale.</string>
     <string name="compare_diagnosis">← Diagnostic</string>
     <string name="compare_view">Voir %1$s →</string>
@@ -79,7 +79,7 @@
     <string name="plan_open">Suivi</string>
     <string name="plan_title">Suivi · %1$s</string>
     <string name="plan_timeline">Dates</string>
-    <string name="plan_refresh">Test de mise à jour</string>
+    <string name="plan_refresh">Simulation</string>
     <string name="plan_checks">Vérifications</string>
     <string name="plan_back">← Comparaison</string>
     <string name="plan_reset">Date initiale</string>

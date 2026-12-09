@@ -15,8 +15,8 @@ export const guide = {
 export const comparison = {
   title: "Compare ports",
   description: "Compare port records",
-  date: (days: Offset, iso: string) =>
-    `${days === 0 ? "Reference" : "Simulated"}: ${formatDate(iso) ?? "n/a"}`,
+  date: (simulated: boolean, iso: string) =>
+    `${simulated ? "Simulated" : "Reference"}: ${formatDate(iso) ?? "n/a"}`,
   prompt: "What if neither record is updated?",
   offsets: "Days after the reference date",
   offset: (days: Offset) => days ? `+${days} days` : "Reference",

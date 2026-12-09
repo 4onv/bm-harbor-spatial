@@ -3,21 +3,28 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Bundle } from "../data/bundleSchema";
 import { comparePorts, offsets, type Offset } from "../domain/comparePorts";
 import { comparison as copy } from "./workbenchCopy";
+import { ReviewPanel } from "./ReviewPanel";
+import { review } from "./reviewCopy";
 import { useStore } from "../state/store";
 import { statusColor } from "../theme";
 
 export function PortComparison({ bundle, current, close }: { bundle: Bundle; current: string; close: () => void }) {
   const [days, setDays] = useState<Offset>(0);
+  const [planning, setPlanning] = useState(false);
   const select = useStore((s) => s.select);
   const { reference, ports } = comparePorts(bundle, days);
   const other = ports.find((p) => p.id !== current);
+  const port = bundle.escales.find((p) => p.id === current);
+  if (planning && port) {
+    return <ReviewPanel bundle={bundle} port={port} initialDate={reference} back={() => setPlanning(false)} />;
+  }
   const button = "inline-flex items-center justify-center gap-1.5 rounded-full border border-m-line-strong px-3 py-1.5 text-sm font-semibold hover:border-sky-300 focus-visible:outline-sky-300";
 
   return (
     <section data-testid="comparison" className="px-5 py-3 text-m-fg" aria-label={copy.description}>
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">{copy.title}</h2>
-        <span className="text-sm tabular-nums text-sky-200" data-testid="comparison-date" aria-live="polite" aria-atomic="true">{copy.date(days, reference)}</span>
+        <span className="text-sm tabular-nums text-sky-200" data-testid="comparison-date" aria-live="polite" aria-atomic="true">{copy.date(days !== 0, reference)}</span>
       </div>
       <p className="mt-1 text-sm text-m-fg2">{copy.prompt}</p>
       <div className="my-2.5 flex gap-1 rounded-lg bg-black/30 p-1" role="group" aria-label={copy.offsets}>
@@ -56,6 +63,7 @@ export function PortComparison({ bundle, current, close }: { bundle: Bundle; cur
       </p>
       <div className="flex justify-between gap-2">
         <button type="button" onClick={close} className={button}><ArrowLeft size={16} /> {copy.diagnosis}</button>
+        {port && <button type="button" className={button + " bg-sky-200 text-slate-950"} onClick={() => setPlanning(true)}>{review.open}</button>}
         {other && <button type="button" className={button + " text-sky-200"} onClick={() => select(other.id)}>{copy.view(other.name)}<ArrowUpRight size={16} /></button>}
       </div>
     </section>

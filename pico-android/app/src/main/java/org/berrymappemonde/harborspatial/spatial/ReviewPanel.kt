@@ -96,7 +96,7 @@ internal fun ReviewPanel(
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
             PanelAction(stringResource(R.string.plan_back), Modifier.weight(1f), back)
-            if (page == Page.CHECKS && notes[noteKey].isNotEmpty()) {
+            if (page == Page.CHECKS) {
                 PanelAction(stringResource(R.string.plan_clear), Modifier.weight(1f)) {
                     updateNotes(notes.clear(noteKey))
                 }
@@ -145,7 +145,9 @@ private fun Timeline(plan: ReviewPlan, locale: Locale, select: (LocalDate) -> Un
         ReasonList(R.string.plan_remaining, plan.original.reasons)
         return
     }
-    StatusLine(stringResource(R.string.plan_age, plan.selected.ageDays!!), plan.selected)
+    plan.selected.ageDays?.let { age ->
+        StatusLine(stringResource(R.string.plan_age, age), plan.selected)
+    }
     plan.events.forEach { event ->
         val label = if (event.kind == AgeBoundary.REVIEW) R.string.plan_review else R.string.plan_expiry
         Row(
@@ -157,9 +159,16 @@ private fun Timeline(plan: ReviewPlan, locale: Locale, select: (LocalDate) -> Un
                 stringResource(R.string.plan_event, stringResource(label), formatDate(event.date.toString(), locale)),
                 plan.date == event.date, Modifier.weight(1f),
             ) { select(event.date) }
+            val before = event.before.ageDays
+            val after = event.after.ageDays
+            if (before != null && after != null) {
+                HText(stringResource(R.string.plan_step, before, after), Harbor.type.meta, Harbor.fg2)
+            }
+        }
+        if (plan.date == event.date) {
             HText(
-                stringResource(R.string.plan_step, event.before.ageDays!!, event.after.ageDays!!),
-                Harbor.type.meta, Harbor.fg2,
+                verdictLabel(event.before.verdict) + " → " + verdictLabel(event.after.verdict),
+                Harbor.type.meta, Harbor.statusFg(event.after.verdict),
             )
         }
     }

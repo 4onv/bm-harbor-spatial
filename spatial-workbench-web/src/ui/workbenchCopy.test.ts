@@ -7,7 +7,7 @@ it("labels both simulated dates and restores the reference label on reset", () =
   const loaded = loadEmbeddedBundle();
   if (!loaded.ok) throw new Error(loaded.error);
   const labels = ([0, 90, 365, 0] as const).map((days) =>
-    comparison.date(days, comparePorts(loaded.data.bundle, days).reference),
+    comparison.date(days !== 0, comparePorts(loaded.data.bundle, days).reference),
   );
   expect(labels).toEqual([
     "Reference: 6 Dec 2026",
