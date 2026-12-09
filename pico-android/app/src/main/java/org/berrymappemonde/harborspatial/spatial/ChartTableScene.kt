@@ -115,7 +115,9 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
                 AttachmentPanel(id = "label_border") { if (settled == "marigot") BorderLabel(data.bundle.zoneBorders.first().label) }
                 AttachmentPanel(id = "panel_detail", size = evidenceSize) {
                     CompositionLocalProvider(LocalDensity provides panelDensity) {
-                        settledEscale?.let { DetailPanel(it, data.evaluations.getValue(it.id), data.bundle) { target = null } }
+                        settledEscale?.let {
+                            DetailPanel(it, data.evaluations.getValue(it.id), data.bundle, onSelect = { id -> target = id }) { target = null }
+                        }
                     }
                 }
                 AttachmentPanel(id = "guide") {
@@ -164,11 +166,11 @@ private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: 
         }
         crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.placeOnTable(it.x + 0.16, it.y, 0.03, true) }
             ?: a["label_border"]?.placeOnTable(0.0, 0.0, 0.0, false)
-        val pp = layout.panel
-        a["panel_detail"]?.place(pp.centre, true, pp.pitchDeg, pp.scale, pp.yawDeg)
     } else {
         listOf("label_gap", "label_border").forEach { a[it]?.placeOnTable(0.0, 0.0, 0.0, false) }
-        a["panel_detail"]?.place(V3(0.0, 0.0, 0.0), false)
     }
+    // A missing record still needs its diagnosis and a way back to overview.
+    val pp = layout.panel
+    a["panel_detail"]?.place(pp.centre, esc != null, pp.pitchDeg, pp.scale, pp.yawDeg)
     a["banner"]?.place(layout.tableToWorld(0.0, -layout.d / 2, 0.0).let { V3(it.x, it.y - SceneLayout.BANNER_DROP_M, it.z + 0.05) }, true)
 }

@@ -59,4 +59,16 @@
         <item quantity="other">%1$d other records hidden: %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Back to overview</string>
+    <string name="compare_ports">Compare ports</string>
+    <string name="compare_prompt">What if neither record is updated?</string>
+    <string name="compare_base">Reference</string>
+    <string name="compare_days">+%1$d days</string>
+    <string name="compare_port">Port</string>
+    <string name="compare_record">Record</string>
+    <string name="compare_zone">Zone match</string>
+    <string name="zone_unavailable">No official record to compare zones.</string>
+    <string name="compare_limits">Source age: review at %1$d days, block after %2$d days.</string>
+    <string name="compare_simulation">Simulation only. The chart keeps its original date.</string>
+    <string name="compare_diagnosis">← Diagnosis</string>
+    <string name="compare_view">View %1$s →</string>
 </resources>

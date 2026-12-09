@@ -56,4 +56,16 @@
         <item quantity="other">%1$d autres enregistrements masqués : %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Retour à la vue d’ensemble</string>
+    <string name="compare_ports">Comparer les ports</string>
+    <string name="compare_prompt">Et si les deux fiches restaient inchangées ?</string>
+    <string name="compare_base">Référence</string>
+    <string name="compare_days">+%1$d jours</string>
+    <string name="compare_port">Port</string>
+    <string name="compare_record">Fiche</string>
+    <string name="compare_zone">Même zone</string>
+    <string name="zone_unavailable">Aucune fiche officielle pour comparer les zones.</string>
+    <string name="compare_limits">Source à revoir dès %1$d jours, fiche bloquée au-delà de %2$d jours.</string>
+    <string name="compare_simulation">Simulation. La carte garde sa date initiale.</string>
+    <string name="compare_diagnosis">← Diagnostic</string>
+    <string name="compare_view">Voir %1$s →</string>
 </resources>

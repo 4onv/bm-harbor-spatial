@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clipToBounds
@@ -108,7 +109,7 @@ private fun bandText(value: Double?, review: Double, block: Double, unit: String
 
 /** Panel scale: sizes in dp below are written for scale 1 and multiplied by this token (type is scaled through the panel density). */
 private val U: Float get() = Dimensions.Easel.PANEL_TEXT_SCALE
-private fun sp(v: Int): Dp = (v * U).dp
+internal fun sp(v: Int): Dp = (v * U).dp
 
 @Composable
 fun VerdictChip(verdict: Verdict) {
@@ -212,12 +213,16 @@ private fun DiagnosisSection(e: Escale, ev: Evaluation, bundle: Bundle) {
     }
     val zm = ev.zoneMatch
     HText(
-        stringResource(
+        if (zm == null) stringResource(R.string.zone_unavailable) else stringResource(
             R.string.zone_match_line,
-            stringResource(if (zm == null) R.string.not_available else if (zm) R.string.yes else R.string.no),
-            e.stopZone?.mrgid?.toString() ?: "?", if (zm == true) "=" else "≠", e.primaryRecord?.mrgid?.toString() ?: "?",
+            stringResource(if (zm) R.string.yes else R.string.no),
+            e.stopZone?.mrgid?.toString() ?: "?", if (zm) "=" else "≠", e.primaryRecord?.mrgid?.toString() ?: "?",
         ),
-        Harbor.type.body, if (zm == true) Harbor.statusFg(Verdict.READY) else Harbor.statusFg(Verdict.BLOCKED),
+        Harbor.type.body, when (zm) {
+            true -> Harbor.statusFg(Verdict.READY)
+            false -> Harbor.statusFg(Verdict.BLOCKED)
+            null -> Harbor.fg2
+        },
     )
     if (ev.reasons.isEmpty()) HText(stringResource(R.string.no_reasons), Harbor.type.body, Harbor.fg2)
     ev.reasons.forEach { HText("• " + reasonLabel(it), Harbor.type.body, Harbor.fg) }
@@ -265,13 +270,18 @@ private fun ClearanceSection(e: Escale, locale: Locale) {
 /**
  * The single detail panel of a port. Top: port name + status badge (+ reference date). Middle: two accordion sections, key diagnosis
  * (open by default) then official sources and clearance (one tap to open); a vertical scroll is the fallback if a section is longer
- * than the panel. Bottom: the large "Back to overview" button, always visible.
+ * than the panel. The comparison replaces this content inside the same spatial attachment.
  */
 @Composable
-fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
+fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onSelect: (String) -> Unit, onBack: () -> Unit) {
     val language = LocalContext.current.resources.configuration.locales[0].language
     val locale = panelLocale(language)
     var open by remember(e.id) { mutableIntStateOf(0) } // 0 = diagnosis, 1 = clearance, -1 = both closed
+    var comparing by remember(e.id) { mutableStateOf(false) }
+    if (comparing) {
+        PortComparison(bundle, e.id, locale, close = { comparing = false }, onSelect = onSelect)
+        return
+    }
     Column(
         Modifier.fillMaxSize()
             .background(Harbor.panel, RoundedCornerShape(sp(10)))
@@ -307,12 +317,18 @@ fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
             SectionHeader(stringResource(R.string.section_clearance), open == 1) { open = if (open == 1) -1 else 1 }
             if (open == 1) ClearanceSection(e, locale)
         }
-        Button(
-            onClick = onBack,
-            modifier = Modifier.fillMaxWidth().heightIn(min = sp(30)).spatialHoverEffect(),
-            colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
-        ) {
-            HText(stringResource(R.string.back_to_overview), Harbor.type.title, Harbor.fg)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(sp(6))) {
+            PanelAction(stringResource(R.string.back_to_overview), Modifier.weight(1f), onBack)
+            PanelAction(stringResource(R.string.compare_ports), Modifier.weight(1f)) { comparing = true }
         }
     }
+}
+
+@Composable
+internal fun PanelAction(label: String, modifier: Modifier, action: () -> Unit) {
+    Button(
+        onClick = action,
+        modifier = modifier.heightIn(min = sp(30)).spatialHoverEffect(),
+        colors = ButtonDefaults.buttonColors(containerColor = Harbor.raised, contentColor = Harbor.fg),
+    ) { HText(label, Harbor.type.body, Harbor.fg) }
 }
