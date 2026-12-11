@@ -1,4 +1,128 @@
 {
+  "pins": {
+    "en": "Saved experiments",
+    "fr": "Expériences enregistrées"
+  },
+  "savecase": {
+    "en": "Save these inputs",
+    "fr": "Enregistrer ces données"
+  },
+  "saved": {
+    "en": "Experiment saved",
+    "fr": "Expérience enregistrée"
+  },
+  "pinhelp": {
+    "en": "Save a result to compare two sets of inputs on this port.",
+    "fr": "Enregistrez un résultat pour comparer deux jeux de données sur cette escale."
+  },
+  "pinlimit": {
+    "en": "Eight experiments are saved. Remove one to save another.",
+    "fr": "Huit expériences enregistrées. Effacez-en une pour continuer."
+  },
+  "pinlabel": {
+    "en": "Experiment",
+    "fr": "Expérience"
+  },
+  "left": {
+    "en": "First experiment",
+    "fr": "Première expérience"
+  },
+  "right": {
+    "en": "Second experiment",
+    "fr": "Deuxième expérience"
+  },
+  "load": {
+    "en": "Open these inputs",
+    "fr": "Ouvrir ces données"
+  },
+  "remove": {
+    "en": "Remove selected experiment",
+    "fr": "Effacer l’expérience choisie"
+  },
+  "diff": {
+    "en": "Compare saved inputs",
+    "fr": "Comparer les expériences"
+  },
+  "identical": {
+    "en": "Same inputs",
+    "fr": "Données identiques"
+  },
+  "changed": {
+    "en": "Changed inputs",
+    "fr": "Données modifiées"
+  },
+  "plane": {
+    "en": "Evidence map",
+    "fr": "Carte des preuves"
+  },
+  "stop": {
+    "en": "Planned stop",
+    "fr": "Escale prévue"
+  },
+  "primaryrecord": {
+    "en": "Official primary",
+    "fr": "Fiche principale officielle"
+  },
+  "separation": {
+    "en": "Separation from stop",
+    "fr": "Distance à l’escale"
+  },
+  "bearing": {
+    "en": "Bearing from stop",
+    "fr": "Relèvement depuis l’escale"
+  },
+  "east": {
+    "en": "East offset",
+    "fr": "Écart est"
+  },
+  "north": {
+    "en": "North offset",
+    "fr": "Écart nord"
+  },
+  "zones": {
+    "en": "Stop / record zone",
+    "fr": "Zones escale / fiche"
+  },
+  "sourcesoverlap": {
+    "en": "Citations shared by records",
+    "fr": "Citations communes aux fiches"
+  },
+  "unique": {
+    "en": "Distinct citations",
+    "fr": "Références distinctes"
+  },
+  "noShared": {
+    "en": "No shared citations",
+    "fr": "Aucune citation commune"
+  },
+  "displayed": {
+    "en": "Selected record",
+    "fr": "Fiche sélectionnée"
+  },
+  "scope": {
+    "en": "Stored on this device for this port and bundle.",
+    "fr": "Enregistré sur cet appareil pour cette escale et ce lot."
+  },
+  "groupresult": {
+    "en": "Performance by topic",
+    "fr": "Résultats par thème"
+  },
+  "solvedall": {
+    "en": "Completed",
+    "fr": "Terminé"
+  },
+  "unseen": {
+    "en": "Unattempted cases",
+    "fr": "Cas inédits"
+  },
+  "weak": {
+    "en": "Needs another attempt",
+    "fr": "À réessayer"
+  },
+  "best": {
+    "en": "Correct attempts",
+    "fr": "Réponses correctes"
+  },
   "launch": {
     "en": "Evidence lab",
     "fr": "Atelier des preuves"

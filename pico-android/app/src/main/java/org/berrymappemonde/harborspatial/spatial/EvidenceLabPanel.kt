@@ -23,11 +23,11 @@ import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
 
-private fun unit(value: Int) = (value * HarborTokens.Dimensions.Easel.PANEL_TEXT_SCALE).dp
-private enum class LabPage { HOME, RECORDS, CASES, PREDICT, RESULT, EDIT, HISTORY }
+internal fun unit(value: Int) = (value * HarborTokens.Dimensions.Easel.PANEL_TEXT_SCALE).dp
+private enum class LabPage { HOME, RECORDS, CASES, PREDICT, RESULT, EDIT, HISTORY, PINS, DIFFERENCE, MAP }
 
 @Composable
-private fun LabButton(label: String, modifier: Modifier = Modifier.fillMaxWidth(), action: () -> Unit) {
+internal fun LabButton(label: String, modifier: Modifier = Modifier.fillMaxWidth(), action: () -> Unit) {
     Button(
         onClick = action,
         modifier = modifier.heightIn(min = unit(28)).spatialHoverEffect(),
@@ -36,7 +36,7 @@ private fun LabButton(label: String, modifier: Modifier = Modifier.fillMaxWidth(
 }
 
 @Composable
-private fun LabLine(label: String, value: String) {
+internal fun LabLine(label: String, value: String) {
     Column(Modifier.fillMaxWidth().background(Harbor.raised, RoundedCornerShape(unit(5))).padding(unit(6))) {
         HText(label, Harbor.type.meta, Harbor.text)
         HText(value, Harbor.type.body, Harbor.fg)
@@ -56,6 +56,11 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
     val prefs = remember { context.getSharedPreferences("harbor-evidence-lab-v1", Context.MODE_PRIVATE) }
     val prefix = "${bundle.bundleVersion}/${bundle.referenceDate}/${port.id}/"
     var revision by remember { mutableIntStateOf(0) }
+    val shelf = remember(prefix) { LabShelf(prefs,prefix + "pins") }
+    val pins = remember(revision, prefix) { shelf.read() }
+    var first by remember { mutableIntStateOf(0) }
+    var second by remember { mutableIntStateOf(1) }
+    var pinMessage by remember { mutableStateOf("") }
     fun count(id: String, field: String): Int = prefs.getInt(prefix + id + "/" + field, 0)
     var page by remember(port.id) { mutableStateOf(LabPage.HOME) }
     var group by remember { mutableStateOf("all") }
@@ -85,12 +90,16 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
         LabPage.RESULT -> "result"
         LabPage.EDIT -> "sandbox"
         LabPage.HISTORY -> "history"
+        LabPage.PINS -> "pins"
+        LabPage.DIFFERENCE -> "diff"
+        LabPage.MAP -> "plane"
     }
     fun back() {
         page = when (page) {
             LabPage.HOME -> { close(); return }
             LabPage.PREDICT -> LabPage.CASES
             LabPage.RESULT -> if (caseId.isEmpty()) LabPage.EDIT else LabPage.CASES
+            LabPage.DIFFERENCE -> LabPage.PINS
             else -> LabPage.HOME
         }
         confirming = false
@@ -120,6 +129,8 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
                             caseId = ""; changes = LabChanges(); answer = null; page = LabPage.EDIT
                         }
                         LabButton(t("history")) { page = LabPage.HISTORY }
+                        LabButton(t("plane")) { page = LabPage.MAP }
+                        LabButton(t("pins") + " · " + pins.size) { page = LabPage.PINS }
                     }
                     LabPage.RECORDS -> {
                         HText("${recordIndex + 1}/${records.size} · " + t(if (recordIndex == 0) "primary" else "hidden"), Harbor.type.title, Harbor.fg)
@@ -195,15 +206,57 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
                         LabLine(t("age"), ev.ageDays?.toString()?.plus(" " + t("days")) ?: t("unavailable"))
                         LabLine(t("limits"), "${bundle.thresholds.reviewGapKm} / ${bundle.thresholds.blockGapKm} km · ${bundle.thresholds.reviewAgeDays.toInt()} / ${bundle.thresholds.blockAgeDays.toInt()} " + t("days"))
                         LabButton(t("edit")) { caseId = ""; answer = null; page = LabPage.EDIT }
+                        LabButton(t("savecase")) {
+                            pinMessage = if (shelf.pin(changes)) "saved" else "pinlimit"
+                            revision++
+                        }
+                        if (pinMessage.isNotEmpty()) HText(t(pinMessage),Harbor.type.meta,Harbor.text)
+                        LabButton(t("pins")) { page = LabPage.PINS }
+                    }
+                    LabPage.MAP -> LabMap(port,locale,t)
+                    LabPage.PINS, LabPage.DIFFERENCE -> {
+                        if (pins.isEmpty()) HText(t("pinhelp"), Harbor.type.body, Harbor.fg)
+                        else {
+                            val left = pins[first.coerceIn(pins.indices)]
+                            val right = pins[second.coerceIn(pins.indices)]
+                            if (page == LabPage.PINS) {
+                                LabButton(t("left") + " · #" + left.serial) { first = (first+1)%pins.size }
+                                if (pins.size > 1) {
+                                    LabButton(t("right") + " · #" + right.serial) { second = (second+1)%pins.size }
+                                    LabButton(t("diff")) { page = LabPage.DIFFERENCE }
+                                }
+                                labOptions.keys.forEach { field -> LabLine(t(field),t(left.changes.option(field))) }
+                                LabButton(t("load")) {
+                                    changes = left.changes; caseId = ""; answer = null; page = LabPage.EDIT
+                                }
+                                LabButton(t("remove")) { shelf.remove(left.id); revision++ }
+                            } else {
+                                val a = experiment(bundle,port,left.changes).result
+                                val b = experiment(bundle,port,right.changes).result
+                                LabLine("#${left.serial} → #${right.serial}", verdictLabel(a.verdict) + " → " + verdictLabel(b.verdict))
+                                val different = labOptions.keys.filter { left.changes.option(it) != right.changes.option(it) }
+                                if (different.isEmpty()) HText(t("identical"),Harbor.type.body,Harbor.text)
+                                different.forEach { field ->
+                                    LabLine(t(field),t(left.changes.option(field)) + " → " + t(right.changes.option(field)))
+                                }
+                                HText(t("added"),Harbor.type.meta,Harbor.text)
+                                (b.reasons-a.reasons.toSet()).forEach { HText(reasonLabel(it),Harbor.type.body,Harbor.fg) }
+                                HText(t("cleared"),Harbor.type.meta,Harbor.text)
+                                (a.reasons-b.reasons.toSet()).forEach { HText(reasonLabel(it),Harbor.type.body,Harbor.fg) }
+                            }
+                        }
                     }
                     LabPage.HISTORY -> {
                         LabLine(t("attempts"), cases.sumOf { count(it.id,"tries") }.toString())
                         LabLine(t("solved"), "${cases.count { count(it.id,"wins") > 0 }}/${cases.size}")
+                        cases.groupBy { it.group }.forEach { (groupName, members) ->
+                            LabLine(t(groupName), "${members.count { count(it.id,"wins") > 0 }}/${members.size}")
+                        }
                         LabButton(t("retrylist")) { practiceMisses = true; idx = 0; group = "all"; page = LabPage.CASES }
                         LabButton(t(if (confirming) "confirm" else "clear")) {
                             if (confirming) {
                                 val edit = prefs.edit()
-                                prefs.all.keys.filter { it.startsWith(prefix) }.forEach { edit.remove(it) }
+                                prefs.all.keys.filter { it.startsWith(prefix) && it != prefix + "pins" }.forEach { edit.remove(it) }
                                 edit.apply(); revision++
                             }
                             confirming = !confirming
