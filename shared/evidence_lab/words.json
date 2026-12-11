@@ -1,4 +1,72 @@
 {
+  "assessment": {
+    "en": "Five-case assessment",
+    "fr": "Évaluation en cinq cas"
+  },
+  "startassessment": {
+    "en": "Begin assessment",
+    "fr": "Commencer l’évaluation"
+  },
+  "assessmenthelp": {
+    "en": "Predict five verdicts from different topics. Each answer is scored once. Results show where to practise next.",
+    "fr": "Prévoyez cinq verdicts de thèmes différents. Chaque réponse compte une fois. Le bilan indique les points à revoir."
+  },
+  "finish": {
+    "en": "Finish assessment",
+    "fr": "Terminer l’évaluation"
+  },
+  "scorelabel": {
+    "en": "Correct answers",
+    "fr": "Bonnes réponses"
+  },
+  "continue": {
+    "en": "Next question",
+    "fr": "Question suivante"
+  },
+  "missed": {
+    "en": "Review this case",
+    "fr": "Revoir ce cas"
+  },
+  "assessmentresult": {
+    "en": "Assessment results",
+    "fr": "Bilan de l’évaluation"
+  },
+  "question": {
+    "en": "Question",
+    "fr": "Question"
+  },
+  "completeassessment": {
+    "en": "Assessment complete",
+    "fr": "Évaluation terminée"
+  },
+  "repeat": {
+    "en": "New assessment",
+    "fr": "Nouvelle évaluation"
+  },
+  "noresult": {
+    "en": "Complete the assessment to see the result.",
+    "fr": "Terminez l’évaluation pour voir le bilan."
+  },
+  "quitassessment": {
+    "en": "Leave assessment",
+    "fr": "Quitter l’évaluation"
+  },
+  "noalternate": {
+    "en": "This port has no hidden alternative.",
+    "fr": "Cette escale ne possède aucune autre fiche."
+  },
+  "interrupted": {
+    "en": "Leave this unfinished assessment?",
+    "fr": "Quitter cette évaluation en cours ?"
+  },
+  "remaining": {
+    "en": "Remaining questions",
+    "fr": "Questions restantes"
+  },
+  "evidence": {
+    "en": "Evidence",
+    "fr": "Preuves"
+  },
   "pins": {
     "en": "Saved experiments",
     "fr": "Expériences enregistrées"

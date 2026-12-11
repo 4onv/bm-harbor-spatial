@@ -24,7 +24,7 @@ import org.berrymappemonde.harborspatial.ui.theme.Harbor
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
 
 internal fun unit(value: Int) = (value * HarborTokens.Dimensions.Easel.PANEL_TEXT_SCALE).dp
-private enum class LabPage { HOME, RECORDS, CASES, PREDICT, RESULT, EDIT, HISTORY, PINS, DIFFERENCE, MAP }
+private enum class LabPage { HOME, RECORDS, CASES, PREDICT, RESULT, EDIT, HISTORY, PINS, DIFFERENCE, MAP, ASSESSMENT }
 
 @Composable
 internal fun LabButton(label: String, modifier: Modifier = Modifier.fillMaxWidth(), action: () -> Unit) {
@@ -93,6 +93,7 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
         LabPage.PINS -> "pins"
         LabPage.DIFFERENCE -> "diff"
         LabPage.MAP -> "plane"
+        LabPage.ASSESSMENT -> "assessment"
     }
     fun back() {
         page = when (page) {
@@ -131,6 +132,7 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
                         LabButton(t("history")) { page = LabPage.HISTORY }
                         LabButton(t("plane")) { page = LabPage.MAP }
                         LabButton(t("pins") + " · " + pins.size) { page = LabPage.PINS }
+                        LabButton(t("assessment")) { page = LabPage.ASSESSMENT }
                     }
                     LabPage.RECORDS -> {
                         HText("${recordIndex + 1}/${records.size} · " + t(if (recordIndex == 0) "primary" else "hidden"), Harbor.type.title, Harbor.fg)
@@ -214,6 +216,16 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
                         LabButton(t("pins")) { page = LabPage.PINS }
                     }
                     LabPage.MAP -> LabMap(port,locale,t)
+                    LabPage.ASSESSMENT -> {
+                        val missed = cases.filter { prefs.getBoolean(prefix + it.id + "/miss",false) }.map { it.id }.toSet()
+                        LabAssessment(bundle,port,cases,locale,t,missed) { scored ->
+                            val id = scored.item.id
+                            val edit = prefs.edit().putInt(prefix + id + "/tries",count(id,"tries")+1)
+                                .putBoolean(prefix + id + "/miss",!scored.correct)
+                            if (scored.correct) edit.putInt(prefix + id + "/wins",count(id,"wins")+1)
+                            edit.apply(); revision++
+                        }
+                    }
                     LabPage.PINS, LabPage.DIFFERENCE -> {
                         if (pins.isEmpty()) HText(t("pinhelp"), Harbor.type.body, Harbor.fg)
                         else {

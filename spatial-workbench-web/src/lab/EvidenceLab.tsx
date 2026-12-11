@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Assessment } from "./Assessment";
 import { SpatialEvidence } from "./SpatialEvidence";
 import { addPin, loadPins, SavedExperiments, type Pin } from "./SavedExperiments";
 import type { Bundle, Escale } from "../data/bundleSchema";
@@ -6,7 +7,7 @@ import type { Verdict } from "../domain/harborEvaluator";
 import { cases, defaults, experiment, fields, options, text, type Changes, type Exercise, type Language } from "./experiment";
 import { inspect, readNotebook, submit, writeNotebook, type Notebook } from "./progress";
 
-type Page = "home" | "records" | "cases" | "predict" | "result" | "edit" | "history" | "pins" | "map";
+type Page = "home" | "records" | "cases" | "predict" | "result" | "edit" | "history" | "pins" | "map" | "assessment";
 const button = "rounded-lg border border-m-line-strong bg-m-raised px-3 py-1.5 text-sm font-semibold focus-visible:outline-sky-300 hover:border-sky-300";
 const list = "grid gap-2";
 const groups = ["all", ...new Set(cases.map(c => c.group))];
@@ -83,8 +84,11 @@ export function EvidenceLab({ bundle, port, close }: Props) {
           {btn(t("history"),() => setPage("history"))}
           {btn(t("plane"),()=>setPage("map"))}
           {btn(t("pins")+" · "+pins.length,()=>setPage("pins"))}
+          {btn(t("assessment"),()=>setPage("assessment"))}
         </div>}
         {page==="map" && <SpatialEvidence port={port} language={language}/>}
+        {page==="assessment" && <Assessment port={port} bundle={bundle} book={book} language={language}
+          record={(id,choice,truth)=>update(submit(book,id,choice,truth))}/>}
         {page==="pins" && <SavedExperiments pins={pins} setPins={storePins} bundle={bundle} port={port}
           language={language} open={c=>{setChanges(c);openEditor();}}/>}
         {page === "records" && <div className={list}>
