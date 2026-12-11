@@ -20,6 +20,12 @@ The audit groups records by cited URL. Pass `--trace URL` to look up a particula
 
 ## Verification
 
+Two reviewers can combine notes exported from the same register. A shared review mark requires both readers to have marked the citation. Differing comments carry the supplied reader names. Open the combined file in the original HTML register.
+
+```sh
+python scripts/reconcile_notes.py first.json second.json --labels Kesh Clément --output combined.json
+```
+
 ```sh
 python -m unittest discover -s scripts -p test_source_register.py
 ```
