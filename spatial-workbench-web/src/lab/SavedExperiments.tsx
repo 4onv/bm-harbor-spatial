@@ -18,6 +18,15 @@ export function loadPins(key:string):Pin[] {
     return Array.isArray(value)?value.filter(valid).slice(0,8):[];
   } catch { return []; }
 }
+export function writePins(key: string, pins: Pin[]): boolean {
+  try {
+    localStorage.setItem(key, JSON.stringify(pins));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function addPin(pins:Pin[], changes:Changes):Pin[] {
   if (pins.some(p=>fields.every(f=>p.changes[f]===changes[f]))) return pins;
   if (pins.length>=8) return pins;

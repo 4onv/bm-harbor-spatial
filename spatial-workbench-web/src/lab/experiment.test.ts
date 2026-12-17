@@ -1,7 +1,7 @@
-import { it, expect, describe } from "vitest";
+import { it, expect, describe, vi } from "vitest";
 import { loadEmbeddedBundle } from "../data/loadBundle";
 import { cases, defaults, experiment, fields, options, text } from "./experiment";
-import { addPin } from "./SavedExperiments";
+import { addPin, loadPins, writePins } from "./SavedExperiments";
 import { makeDeck } from "./Assessment";
 import { relativePosition } from "./SpatialEvidence";
 import { submit, inspect, type Notebook } from "./progress";
@@ -89,5 +89,36 @@ describe("saved investigations",()=>{
     expect(new Set(deck.map(x=>x.group)).size).toBe(4);
     expect(deck.map(x=>x.id)).toContain(key);
     expect(deck.some(x=>x.changes.record==="alternate")).toBe(false);
+  });
+});
+
+describe("saved experiments", () => {
+  it("allows retry after quota errors, including when removing a pin", () => {
+    const stored = new Map<string,string>();
+    let reject = true;
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => stored.get(key) ?? null,
+      setItem(key: string, value: string) {
+        if (reject) throw new Error("quota");
+        stored.set(key, value);
+      },
+    });
+    try {
+      const pins = addPin([], defaults);
+      expect(writePins("port-a", pins)).toBe(false);
+      expect(loadPins("port-a")).toEqual([]);
+      reject = false;
+      expect(writePins("port-a", pins)).toBe(true);
+      expect(loadPins("port-a")).toEqual(pins);
+      expect(loadPins("port-b")).toEqual([]);
+      reject = true;
+      expect(writePins("port-a", [])).toBe(false);
+      expect(loadPins("port-a")).toEqual(pins);
+      reject = false;
+      expect(writePins("port-a", [])).toBe(true);
+      expect(loadPins("port-a")).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

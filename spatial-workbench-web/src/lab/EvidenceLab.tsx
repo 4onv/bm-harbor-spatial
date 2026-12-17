@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Assessment } from "./Assessment";
 import { SpatialEvidence } from "./SpatialEvidence";
-import { addPin, loadPins, SavedExperiments, type Pin } from "./SavedExperiments";
+import { addPin, loadPins, writePins, SavedExperiments, type Pin } from "./SavedExperiments";
 import type { Bundle, Escale } from "../data/bundleSchema";
 import type { Verdict } from "../domain/harborEvaluator";
 import { cases, defaults, experiment, fields, options, text, type Changes, type Exercise, type Language } from "./experiment";
@@ -30,12 +30,15 @@ export function EvidenceLab({ bundle, port, close }: Props) {
   const [book, setBook] = useState(() => readNotebook(key));
   const [pins,setPins] = useState(()=>loadPins(key+"/pins"));
   const [pinMessage,setPinMessage]=useState("");
-  function storePins(next:Pin[]) {
+  const [pinsPending, setPinsPending] = useState(false);
+  const [bookPending, setBookPending] = useState(false);
+  function storePins(next: Pin[]) {
     setPins(next);
-    try {localStorage.setItem(key+"/pins",JSON.stringify(next));}
-    catch {setStorageOk(false);}
+    const saved = writePins(key + "/pins", next);
+    setPinsPending(!saved);
+    setPinMessage("");
+    return saved;
   }
-  const [storageOk, setStorageOk] = useState(true);
   const [language, setLanguage] = useState<Language>("en");
   const [page, setPage] = useState<Page>("home");
   const [recordIndex, setRecordIndex] = useState(0);
@@ -54,13 +57,27 @@ export function EvidenceLab({ bundle, port, close }: Props) {
   const fmt = (value: number, precision = 0) => value.toLocaleString(language, {
     maximumFractionDigits: precision, minimumFractionDigits: precision,
   });
-  const update = (next: Notebook) => { setBook(next); setStorageOk(writeNotebook(key,next)); };
+  const update = (next: Notebook) => {
+    setBook(next);
+    setBookPending(!writeNotebook(key, next));
+  };
+  const retrySave = () => {
+    if (pinsPending && writePins(key + "/pins", pins)) {
+      setPinsPending(false);
+      if (page === "result" && pins.some(p => fields.every(f => p.changes[f] === changes[f]))) {
+        setPinMessage("saved");
+      }
+    }
+    if (bookPending) update(book);
+  };
   const btn = (label: string, action: () => void) => <button type="button" className={button} onClick={action}>{label}</button>;
   const start = (item: Exercise) => {
+    setPinMessage("");
     setExercise(item); setChanges({ ...defaults, ...item.changes }); setAnswer(null); setPage("predict");
   };
-  const openEditor = () => { setExercise(null); setAnswer(null); setPage("edit"); };
+  const openEditor = () => { setPinMessage(""); setExercise(null); setAnswer(null); setPage("edit"); };
   const back = () => {
+    setPinMessage("");
     setResetting(false);
     if (page === "home") close();
     else if (page === "result") setPage(exercise ? "cases" : "edit");
@@ -153,7 +170,8 @@ export function EvidenceLab({ bundle, port, close }: Props) {
           {btn(t("savecase"),()=>{
             const next=addPin(pins,changes);
             const exists=next.some(p=>fields.every(f=>p.changes[f]===changes[f]));
-            storePins(next);setPinMessage(exists?"saved":"pinlimit");
+            if (!exists) setPinMessage("pinlimit");
+            else if (storePins(next)) setPinMessage("saved");
           })}
           {pinMessage && <span role="status">{t(pinMessage)}</span>}
           {btn(t("pins"),()=>setPage("pins"))}
@@ -166,7 +184,14 @@ export function EvidenceLab({ bundle, port, close }: Props) {
           {resetting && btn(t("cancel"),()=>setResetting(false))}
         </div>}
       </div>
-      {!storageOk && <p role="status">{language==="fr"?"Progression disponible dans cette session.":"Progress available for this session."}</p>}
+      {(pinsPending || bookPending) && <div className="flex items-center gap-2 text-sm">
+        <div role="status" className="flex-1 text-amber-200">
+          {pinsPending && <p>{language === "fr" ? "Expériences non enregistrées." : "Experiments not saved."}</p>}
+          {bookPending && <p>{language === "fr" ? "Progression non enregistrée." : "Progress not saved."}</p>}
+          <p>{language === "fr" ? "Réessayez avant de quitter le labo." : "Retry before leaving the lab."}</p>
+        </div>
+        {btn(language === "fr" ? "Réessayer" : "Retry save", retrySave)}
+      </div>}
       {btn(t("back"),back)}
     </section>
   );
