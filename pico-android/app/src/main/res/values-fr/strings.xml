@@ -93,8 +93,9 @@
     <string name="plan_preview">Et si la fiche était vérifiée à cette date ? Seul son âge change.</string>
     <string name="plan_stored">Fiche inchangée</string>
     <string name="plan_fresh">Simulation · 0 jour</string>
+    <string name="plan_hypothetical_verdict">Si une nouvelle vérification officielle confirme cette fiche : %1$s (hypothétique)</string>
     <string name="plan_remaining">Points à vérifier</string>
-    <string name="plan_cleared">Motifs levés par la mise à jour</string>
+    <string name="plan_cleared">Motifs levés par la simulation</string>
     <string name="plan_none">Aucun</string>
     <string name="plan_notes">%1$d/%2$d examinés pour cette session. Le verdict reste inchangé.</string>
     <string name="plan_clear">Effacer les marques</string>

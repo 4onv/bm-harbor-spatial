@@ -124,10 +124,18 @@ private fun ReviewButton(label: String, selected: Boolean, modifier: Modifier, c
 }
 
 @Composable
-private fun StatusLine(label: String, result: Evaluation) {
+private fun StatusLine(label: String, result: Evaluation, hypothetical: Boolean = false) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         HText(label, Harbor.type.body, Harbor.fg2)
-        HText(verdictLabel(result.verdict), Harbor.type.body, Harbor.statusFg(result.verdict))
+        if (hypothetical) {
+            HText(
+                stringResource(R.string.plan_hypothetical_verdict, verdictLabel(result.verdict)),
+                Harbor.type.body,
+                Harbor.fg,
+            )
+        } else {
+            HText(verdictLabel(result.verdict), Harbor.type.body, Harbor.statusFg(result.verdict))
+        }
     }
 }
 
@@ -186,7 +194,7 @@ private fun RefreshPreview(plan: ReviewPlan) {
     }
     HText(stringResource(R.string.plan_preview), Harbor.type.meta, Harbor.amber)
     StatusLine(stringResource(R.string.plan_stored), plan.selected)
-    StatusLine(stringResource(R.string.plan_fresh), fresh)
+    StatusLine(stringResource(R.string.plan_fresh), fresh, hypothetical = true)
     ReasonList(R.string.plan_remaining, fresh.reasons)
     ReasonList(R.string.plan_cleared, plan.removedByRefresh)
 }

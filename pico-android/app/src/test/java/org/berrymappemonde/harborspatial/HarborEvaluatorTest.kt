@@ -264,6 +264,21 @@ class BundleEscalesTest {
     }
 
     @Test
+    fun englishSafetyNoticeMatchesBundleBanner() {
+        val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(java.io.File("src/main/res/values/strings.xml"))
+        val strings = doc.getElementsByTagName("string")
+        var notice: String? = null
+        for (i in 0 until strings.length) {
+            if (strings.item(i).attributes.getNamedItem("name").nodeValue == "safety_notice") {
+                notice = strings.item(i).textContent
+                break
+            }
+        }
+        assertEquals(loaded.bundle.safetyBanner, notice)
+    }
+
+    @Test
     fun biPortRecordsAttributionIsTheAssociationOnly() {
         // sources[] is carried in the shipped JSON (the Bundle model ignores unknown keys); check the raw asset.
         val root = kotlinx.serialization.json.Json.parseToJsonElement(loaded.raw) as kotlinx.serialization.json.JsonObject

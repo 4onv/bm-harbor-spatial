@@ -6,7 +6,7 @@ import type { Evaluation, ReasonCode } from "../domain/harborEvaluator";
 import { reviewPlan, type ReviewPlan } from "../domain/reviewPlan";
 import { useStore } from "../state/store";
 import { statusColor } from "../theme";
-import { checkText, reasonText, review, reviewReport, verdictText } from "./reviewCopy";
+import { checkText, hypotheticalVerdictText, reasonText, review, reviewReport, verdictText } from "./reviewCopy";
 import { comparison } from "./workbenchCopy";
 
 type Page = keyof typeof review.pages;
@@ -20,6 +20,10 @@ function Verdict({ result }: { result: Evaluation }) {
       {verdictText(result)}
     </span>
   );
+}
+
+function HypotheticalVerdict({ result }: { result: Evaluation }) {
+  return <span className="font-semibold text-m-fg">{hypotheticalVerdictText(result)}</span>;
 }
 
 function Reasons({ title, reasons }: { title: string; reasons: ReasonCode[] }) {
@@ -82,7 +86,7 @@ function RefreshPreview({ plan }: { plan: ReviewPlan }) {
         </div>
         <div className="rounded-lg border border-sky-300/40 bg-sky-300/10 p-2">
           <p className="mb-1 text-sky-200">{review.simulated}</p>
-          <Verdict result={plan.refreshed} />
+          <HypotheticalVerdict result={plan.refreshed} />
         </div>
       </div>
       <Reasons title={review.remaining} reasons={plan.refreshed.reasons} />

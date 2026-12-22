@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { inputFromEscale } from "../data/bundleSchema";
 import { loadEmbeddedBundle } from "../data/loadBundle";
-import { reviewReport } from "../ui/reviewCopy";
+import { hypotheticalVerdictText, reviewReport } from "../ui/reviewCopy";
 import { reviewPlan, updateMarks } from "./reviewPlan";
 
 const loaded = loadEmbeddedBundle();
@@ -62,6 +62,7 @@ describe("source refresh preview", () => {
     expect(plan.cleared).toEqual(["SOURCE_EXPIRED"]);
     expect(ajaccio).toEqual(copy);
     expect(plan.original).toEqual(loaded.data.evaluations.ajaccio);
+    expect(hypotheticalVerdictText(plan.refreshed!)).toContain("(hypothetical)");
   });
 
   it("cannot repair zone, gap or validation problems", () => {
@@ -104,7 +105,7 @@ describe("review notes", () => {
     expect(report).toContain("Official record: Road Bay");
     expect(report).toContain("Original chart — BLOCKED · 102 days");
     expect(report).toContain("Simulated date: 2027-12-06");
-    expect(report).toContain("Simulated · age 0 — BLOCKED");
+    expect(report).toContain("Simulated · age 0 — If a new official check confirms this record: BLOCKED (hypothetical)");
     expect(report).toContain("[x] Compare zone IDs");
     expect(report).toContain("[ ] Verify stop and record positions · 12.9 km");
     expect(report).toContain("https://www.gov.uk/");

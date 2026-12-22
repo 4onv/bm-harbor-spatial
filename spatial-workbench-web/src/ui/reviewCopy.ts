@@ -57,6 +57,11 @@ export function verdictText(result: Evaluation) {
   return result.verdict.replace("_", " ");
 }
 
+/** Hypothetical refresh preview — never use verdict status colours (no source was checked). */
+export function hypotheticalVerdictText(result: Evaluation) {
+  return `If a new official check confirms this record: ${verdictText(result)} (hypothetical)`;
+}
+
 /** Plain text keeps the review portable without loading sources or sending data off device. */
 export function reviewReport(bundle: Bundle, port: Escale, plan: ReviewPlan, marks: readonly ReviewCheck[]) {
   const line = (label: string, result: Evaluation) =>
@@ -77,7 +82,9 @@ export function reviewReport(bundle: Bundle, port: Escale, plan: ReviewPlan, mar
     ...plan.events.map((e) => `${review[e.kind]}: ${e.date} · ${verdictText(e.before)} → ${verdictText(e.after)}`),
     "",
     "Hypothetical source check only. No source was fetched or updated.",
-    plan.refreshed ? line(review.simulated, plan.refreshed) : review.unavailable,
+    plan.refreshed
+      ? `${review.simulated} — ${hypotheticalVerdictText(plan.refreshed)} · ${comparison.ageDays(plan.refreshed.age_days)}\nFlags: ${reasonText(plan.refreshed.reasons)}`
+      : review.unavailable,
     "",
     review.progress(marks.length, plan.checks.length),
     ...plan.checks.map((check) => `[${marks.includes(check) ? "x" : " "}] ${checkText(check, port, plan.selected)}`),

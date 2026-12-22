@@ -96,6 +96,7 @@
     <string name="plan_preview">What if the same record were checked on this date? Only its age changes.</string>
     <string name="plan_stored">Unchanged record</string>
     <string name="plan_fresh">Simulated · age 0</string>
+    <string name="plan_hypothetical_verdict">If a new official check confirms this record: %1$s (hypothetical)</string>
     <string name="plan_remaining">Still flagged</string>
     <string name="plan_cleared">Cleared by age reset</string>
     <string name="plan_none">None</string>
