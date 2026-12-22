@@ -61,6 +61,7 @@ internal fun LabAssessment(
             LabButton(t("missed") + " · " + attempt.item.title.local(locale)) { inspecting = attempt }
         }
         inspecting?.let {
+            HText(t("exercisenotstatus"), Harbor.type.meta, Harbor.fg2)
             LabLine(t("your"),verdictLabel(it.predicted))
             LabLine(t("model"),verdictLabel(it.actual))
             val result = experiment(bundle,port,it.item.changes)
@@ -88,6 +89,7 @@ internal fun LabAssessment(
             }
         }
     } else {
+        HText(t("exercisenotstatus"), Harbor.type.meta, Harbor.fg2)
         HText(t(if (answer.correct) "correct" else "miss"),Harbor.type.body,Harbor.text)
         LabLine(t("model"),verdictLabel(answer.actual))
         if (result.result.reasons.isEmpty()) HText(t("empty"),Harbor.type.body,Harbor.fg2)

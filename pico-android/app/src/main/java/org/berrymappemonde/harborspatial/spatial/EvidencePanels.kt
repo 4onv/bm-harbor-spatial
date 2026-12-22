@@ -288,7 +288,7 @@ fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
             if (open == 0) DiagnosisSection(e, ev, bundle)
             SectionHeader(stringResource(R.string.section_clearance), open == 1) { open = if (open == 1) -1 else 1 }
             if (open == 1) ClearanceSection(e, locale)
-            SectionHeader(if (language == "fr") "Atelier des preuves" else "Evidence lab", false) { labOpen = true }
+            SectionHeader(stringResource(R.string.section_evidence_lab), false) { labOpen = true }
         }
         Button(
             onClick = onBack,

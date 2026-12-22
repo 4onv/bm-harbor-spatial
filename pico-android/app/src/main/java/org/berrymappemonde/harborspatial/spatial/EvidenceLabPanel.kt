@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.ButtonDefaults
@@ -22,6 +23,7 @@ import org.berrymappemonde.harborspatial.domain.Verdict
 import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
+import org.berrymappemonde.harborspatial.R
 
 internal fun unit(value: Int) = (value * HarborTokens.Dimensions.Easel.PANEL_TEXT_SCALE).dp
 private enum class LabPage { HOME, RECORDS, CASES, PREDICT, RESULT, EDIT, HISTORY, PINS, DIFFERENCE, MAP, ASSESSMENT }
@@ -43,15 +45,34 @@ internal fun LabLine(label: String, value: String) {
     }
 }
 
+private data class LabAssets(val cases: List<LabCase>, val words: Map<String, LabText>)
+
 @Composable
 internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, close: () -> Unit) {
     val context = LocalContext.current
-    val cases = remember(context) {
-        Json.decodeFromString<List<LabCase>>(context.assets.open("cases.json").bufferedReader().use { it.readText() })
+    val assets = remember(context) {
+        runCatching {
+            val cases = Json.decodeFromString<List<LabCase>>(
+                context.assets.open("cases.json").bufferedReader().use { it.readText() },
+            )
+            val words = Json.decodeFromString<Map<String, LabText>>(
+                context.assets.open("words.json").bufferedReader().use { it.readText() },
+            )
+            LabAssets(cases, words)
+        }.getOrNull()
     }
-    val words = remember(context) {
-        Json.decodeFromString<Map<String, LabText>>(context.assets.open("words.json").bufferedReader().use { it.readText() })
+    if (assets == null) {
+        Column(
+            Modifier.fillMaxSize().background(Harbor.panel, RoundedCornerShape(unit(10))).padding(unit(10)),
+            verticalArrangement = Arrangement.spacedBy(unit(5)),
+        ) {
+            HText(stringResource(R.string.lab_assets_unavailable), Harbor.type.body, Harbor.amber)
+            LabButton(stringResource(R.string.back_to_overview), action = close)
+        }
+        return
     }
+    val cases = assets.cases
+    val words = assets.words
     val t: (String) -> String = { key -> words[key]?.local(locale) ?: key }
     val prefs = remember { context.getSharedPreferences("harbor-evidence-lab-v1", Context.MODE_PRIVATE) }
     val prefix = "${bundle.bundleVersion}/${bundle.referenceDate}/${port.id}/"
@@ -192,6 +213,7 @@ internal fun EvidenceLabPanel(bundle: Bundle, port: Escale, locale: Locale, clos
                         LabButton(t("reset")) { changes = LabChanges() }
                     }
                     LabPage.RESULT -> {
+                        HText(t("exercisenotstatus"), Harbor.type.meta, Harbor.fg2)
                         answer?.let {
                             HText(t(if (it == lab.result.verdict) "correct" else "miss"), Harbor.type.body, Harbor.text)
                             LabLine(t("your"), verdictLabel(it))

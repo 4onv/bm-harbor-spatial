@@ -156,6 +156,7 @@ export function EvidenceLab({ bundle, port, close }: Props) {
           {btn(t("reset"),()=>setChanges(defaults))}
         </div>}
         {page === "result" && <div className={list} aria-live="polite">
+          <p className="text-sm text-m-fg3">{t("exercisenotstatus")}</p>
           {answer && <strong>{t(answer===lab.result.verdict?"correct":"miss")}</strong>}
           <dl className={list}>
             {answer && <Fact label={t("your")} value={t(answer)}/>}

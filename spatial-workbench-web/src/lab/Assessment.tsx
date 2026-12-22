@@ -53,6 +53,7 @@ export function Assessment({port,bundle,book,language,record}:{
         {t("missed")} · {a.exercise.title[language]}
       </button>)}
       {inspect && <section aria-live="polite">
+        <p className="text-sm text-m-fg3">{t("exercisenotstatus")}</p>
         <p>{t("your")} · {t(inspect.answer)}</p>
         <p>{t("model")} · {t(inspect.truth)}</p>
         <p>{experiment(bundle,port,{...defaults,...inspect.exercise.changes}).result.reasons.map(t).join(" · ")||t("empty")}</p>
@@ -68,6 +69,7 @@ export function Assessment({port,bundle,book,language,record}:{
     <h3>{item.title[language]}</h3>
     <p>{item.brief[language]}</p>
     {response ? <>
+      <p className="text-sm text-m-fg3">{t("exercisenotstatus")}</p>
       <strong>{t(response.answer===response.truth?"correct":"miss")}</strong>
       <p>{t("model")} · {t(result.verdict)}</p>
       <p>{result.reasons.map(t).join(" · ")||t("empty")}</p>

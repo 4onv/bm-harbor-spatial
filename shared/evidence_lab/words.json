@@ -479,6 +479,10 @@
     "en": "Exercise inputs apply only inside the lab.",
     "fr": "Les modifications s’appliquent uniquement dans l’atelier."
   },
+  "exercisenotstatus": {
+    "en": "Exercise — not this port's status",
+    "fr": "Exercice — pas l'état réel de ce port"
+  },
   "recordtip": {
     "en": "Inspect every distinct record and its cited sources, including hidden alternatives.",
     "fr": "Examinez chaque fiche et ses sources, y compris les alternatives masquées."
